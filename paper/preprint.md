@@ -183,3 +183,7 @@ A passively prepared two-photon reference can orient the analyzer phase in the i
 ## v11.92–v12.01 revision note
 
 Paired blocks and a simultaneously measured control variate suppress common drift under explicit assumptions. Beta-binomial overdispersion raises a nominal tail probability to 0.10210 at concentration four, while repeated uncorrected interim looks raise a nominal 5% false-positive rate to 0.28063. Correlated material and instrument phases invalidate factorized reset inference, and calibration-data reuse can create an exactly vanishing residual. Most decisively, the candidate cosine curve has numerical distance zero from the complete ordinary phase-nuisance family. These are fixed-seed synthetic calculations and conditional error bounds, not experimental evidence for permanent photon identity.
+
+## v12.02–v12.11 revision note
+
+Exact block randomization, conservative alpha spending, profile bootstrap, independent data lineage, joint calibration envelopes, full-rank reset designs, forward-time coverage, negative controls and adversarial nuisance expansion form a preregistered inference gate. A restricted profile test detects a synthetic second harmonic, but the expanded ordinary harmonic family fits it to floating-point precision. Label-only unitaries leave every accessible reduced state invariant. Permanent identity therefore still lacks an exchange-symmetric accessible coupling and an observation separated from the complete ordinary family.

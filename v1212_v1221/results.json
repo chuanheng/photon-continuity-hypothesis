@@ -1,0 +1,5 @@
+{
+  "systematic_mde": {"systematic_half_width": 0.033, "target": 0.08, "stochastic_margin": 0.047, "n": 36, "two_model_separation_floor": 0.066},
+  "paired_power": {"experiments": 20000, "paired_power": 0.6527, "unpaired_power": 0.3458},
+  "ar1_sequential": {"rho": 0.65, "experiments": 30000, "naive_false_positive": 0.4957, "corrected_false_positive": 0.030966666666666667, "boundary": 2.5758293035489004}
+}

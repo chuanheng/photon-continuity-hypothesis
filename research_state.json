@@ -4,15 +4,15 @@
   "repository": "chuanheng/photon-continuity-hypothesis",
   "default_branch": "main",
   "reviewed_on": "2026-11-29",
-  "checkpoint_kind": "complete_batch",
+  "checkpoint_kind": "partial_batch",
   "research_base_commit_sha": "ab2aea9b46d462e2e3aacd914d65bf340a0fe4d2",
   "latest_completed_version": "v12.11",
   "latest_completed_version_evidence": "v1202_v1211/README.md",
   "next_batch": {
     "first_version": "v12.12",
     "last_version": "v12.21",
-    "first_unfinished_version": "v12.12",
-    "status": "planned",
+    "first_unfinished_version": "v12.15",
+    "status": "partial_v12.12-v12.14_verified",
     "roadmap": "docs/research_roadmap.md"
   },
   "completed_batches": [
@@ -894,6 +894,17 @@
     "index": "docs/historical_backfill_index_v087.md",
     "status": "partial_historical_audit"
   },
+  "partial_checkpoint": {
+    "first_version": "v12.12",
+    "last_completed_version": "v12.14",
+    "first_unfinished_version": "v12.15",
+    "source_parent_sha": "c2f6dc625932ff2484ded05af0e48bbe59946567",
+    "index": "v1212_v1221/README.md",
+    "verification": "v1212_v1221/verification.json",
+    "seed": 121221,
+    "passed": 128,
+    "notebook_required_at_full_batch": true
+  },
   "science_status": {
     "hypothesis": "unverified",
     "real_optical_experiment": "none_in_reviewed_material",
@@ -1219,6 +1230,10 @@
     }
   },
   "commit_history": [
+    {
+      "sha": "c2f6dc625932ff2484ded05af0e48bbe59946567",
+      "role": "remote verified complete v12.02-v12.11 and partial checkpoint parent"
+    },
     {
       "sha": "ab2aea9b46d462e2e3aacd914d65bf340a0fe4d2",
       "role": "remote verified partial v12.02-v12.05 and completion parent"

@@ -179,3 +179,7 @@ An explicit inaccessible label reduces to ordinary partial distinguishability in
 ## v11.82–v11.91 revision note
 
 A passively prepared two-photon reference can orient the analyzer phase in the ideal calibrated model. Correlated beta-binomial drift raises the nominal low-mirror tail probability from 0.003547 to 0.074100, while a reference-to-signal dispersive phase gap of 0.5 rad shifts the left-bunching probability by 0.012079. A curvature bound can certify a conditional positive margin, but an expanded ordinary response family interpolates all finite synthetic points. No real optical data or identity-specific observable is supplied.
+
+## v11.92–v12.01 revision note
+
+Paired blocks and a simultaneously measured control variate suppress common drift under explicit assumptions. Beta-binomial overdispersion raises a nominal tail probability to 0.10210 at concentration four, while repeated uncorrected interim looks raise a nominal 5% false-positive rate to 0.28063. Correlated material and instrument phases invalidate factorized reset inference, and calibration-data reuse can create an exactly vanishing residual. Most decisively, the candidate cosine curve has numerical distance zero from the complete ordinary phase-nuisance family. These are fixed-seed synthetic calculations and conditional error bounds, not experimental evidence for permanent photon identity.

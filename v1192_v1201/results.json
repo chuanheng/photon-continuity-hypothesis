@@ -1,0 +1,12 @@
+{
+  "paired_blocks": {"paired_rmse": 0.042938748364514674, "unpaired_rmse": 0.05391233560657112},
+  "control_variate": {"beta": 0.941246459196366, "variance_ratio": 0.1766783573154702},
+  "composite_tail": {"concentrations": [4.0, 8.0, 20.0, 100.0], "tails": [0.10209950502070209, 0.07409953567133098, 0.0367931089465795, 0.009084822427653183], "worst": 0.10209950502070209},
+  "spectral_envelope": {"calibration_error": 0.01, "total_bound": 0.03},
+  "crosstalk_interval": {"left_bounds": [0.4348936170212766, 0.4418181818181817], "width": 0.006924564796905119},
+  "reset_interaction": {"visibility": 0.9303448082414207, "factorized": 0.953658154848316, "log_interaction": -0.024750000000000064},
+  "holdout_order": {"ordered_error": 0.059616666666666665, "random_error": 0.02759351585014408},
+  "calibration_leakage": {"shared_rmse": 5.729316581377743e-18, "independent_rmse": 0.11518305277117458},
+  "optional_stopping": {"fixed": 0.05006666666666667, "optional": 0.28063333333333335, "experiments": 30000},
+  "compound_null": {"full_distance": 1.1102230246251565e-16, "restricted_distance": 0.02712210739196569}
+}

@@ -5,13 +5,13 @@
   "default_branch": "main",
   "reviewed_on": "2026-11-29",
   "checkpoint_kind": "complete_batch",
-  "research_base_commit_sha": "8e1eb1df5d35846741fe2e507f472019f576c378",
-  "latest_completed_version": "v11.91",
-  "latest_completed_version_evidence": "v1182_v1191/README.md",
+  "research_base_commit_sha": "26ecf7e9be6090eb7caf25ff78c13e715e177bcb",
+  "latest_completed_version": "v12.01",
+  "latest_completed_version_evidence": "v1192_v1201/README.md",
   "next_batch": {
-    "first_version": "v11.92",
-    "last_version": "v12.01",
-    "first_unfinished_version": "v11.92",
+    "first_version": "v12.02",
+    "last_version": "v12.11",
+    "first_unfinished_version": "v12.02",
     "status": "planned",
     "roadmap": "docs/research_roadmap.md"
   },
@@ -871,6 +871,14 @@
       "index": "v1182_v1191/README.md",
       "notebook": "v1182_v1191/reproduce.ipynb",
       "verification": "v1182_v1191/verification.json"
+    },
+    {
+      "first_version": "v11.92",
+      "last_version": "v12.01",
+      "source_parent_sha": "26ecf7e9be6090eb7caf25ff78c13e715e177bcb",
+      "index": "v1192_v1201/README.md",
+      "notebook": "v1192_v1201/reproduce.ipynb",
+      "verification": "v1192_v1201/verification.json"
     }
   ],
   "early_history": {
@@ -885,8 +893,8 @@
     "open_questions": [
       {
         "versions": [
-          "v11.92",
-          "v12.01"
+          "v12.02",
+          "v12.11"
         ],
         "status": "planned",
         "roadmap": "docs/research_roadmap.md"
@@ -1139,13 +1147,13 @@
     },
     "github_combined_status": "no_reported_statuses_at_research_base",
     "current_batch": {
-      "parent": "8e1eb1df5d35846741fe2e507f472019f576c378",
+      "parent": "26ecf7e9be6090eb7caf25ff78c13e715e177bcb",
       "commands": [
-        "python -m v1182_v1191.model",
-        "python -m unittest -q v1182_v1191.test_model v1172_v1181.test_model v1162_v1171.test_model v1152_v1161.test_model v1142_v1151.test_model v1132_v1141.test_model v1122_v1131.test_model v1112_v1121.test_model v1102_v1111.test_model v1092_v1101.test_model v1082_v1091.test_model",
-        "PYTHONPATH=.:/tmp/pchrun python -Xfrozen_modules=off tools/execute_research_notebook.py v1182_v1191/reproduce.ipynb"
+        "python -m v1192_v1201.model",
+        "python -m unittest -q v1192_v1201.test_model v1182_v1191.test_model v1172_v1181.test_model v1162_v1171.test_model v1152_v1161.test_model v1142_v1151.test_model v1132_v1141.test_model v1122_v1131.test_model v1112_v1121.test_model v1102_v1111.test_model v1092_v1101.test_model v1082_v1091.test_model",
+        "PYTHONPATH=.:/tmp/pchrun python -Xfrozen_modules=off tools/execute_research_notebook.py v1192_v1201/reproduce.ipynb"
       ],
-      "passed": 105,
+      "passed": 115,
       "exit_codes": [
         0,
         0,
@@ -1155,8 +1163,8 @@
       "numpy": "2.3.5",
       "scipy": "1.17.0",
       "batch_tests": 10,
-      "regressions": 95,
-      "seed": null,
+      "regressions": 105,
+      "seed": 119201,
       "environment": "PYTHONPATH=.:/tmp/pchrun OPENBLAS_NUM_THREADS=1",
       "ci": "not run",
       "notebook_matches": true,
@@ -1176,13 +1184,13 @@
       "command": "python -m unittest -v v372_v381.test_model v382_v391.test_model v392_v401.test_model v402_v411.test_model v412_v421.test_model v422_v431.test_model v432_v441.test_model"
     },
     "latest_checkpoint": {
-      "parent": "8e1eb1df5d35846741fe2e507f472019f576c378",
+      "parent": "26ecf7e9be6090eb7caf25ff78c13e715e177bcb",
       "commands": [
-        "python -m v1182_v1191.model",
-        "python -m unittest -q v1182_v1191.test_model v1172_v1181.test_model v1162_v1171.test_model v1152_v1161.test_model v1142_v1151.test_model v1132_v1141.test_model v1122_v1131.test_model v1112_v1121.test_model v1102_v1111.test_model v1092_v1101.test_model v1082_v1091.test_model",
-        "PYTHONPATH=.:/tmp/pchrun python -Xfrozen_modules=off tools/execute_research_notebook.py v1182_v1191/reproduce.ipynb"
+        "python -m v1192_v1201.model",
+        "python -m unittest -q v1192_v1201.test_model v1182_v1191.test_model v1172_v1181.test_model v1162_v1171.test_model v1152_v1161.test_model v1142_v1151.test_model v1132_v1141.test_model v1122_v1131.test_model v1112_v1121.test_model v1102_v1111.test_model v1092_v1101.test_model v1082_v1091.test_model",
+        "PYTHONPATH=.:/tmp/pchrun python -Xfrozen_modules=off tools/execute_research_notebook.py v1192_v1201/reproduce.ipynb"
       ],
-      "passed": 105,
+      "passed": 115,
       "exit_codes": [
         0,
         0,
@@ -1192,8 +1200,8 @@
       "numpy": "2.3.5",
       "scipy": "1.17.0",
       "batch_tests": 10,
-      "regressions": 95,
-      "seed": null,
+      "regressions": 105,
+      "seed": 119201,
       "environment": "PYTHONPATH=.:/tmp/pchrun OPENBLAS_NUM_THREADS=1",
       "ci": "not run",
       "notebook_matches": true,
@@ -1202,6 +1210,10 @@
     }
   },
   "commit_history": [
+    {
+      "sha": "26ecf7e9be6090eb7caf25ff78c13e715e177bcb",
+      "role": "remote verified complete v11.82-v11.91 and parent"
+    },
     {
       "sha": "8e1eb1df5d35846741fe2e507f472019f576c378",
       "role": "remote verified partial parent completed by v11.82-v11.91"
@@ -1608,9 +1620,9 @@
     "executed_jupyter_required": true
   },
   "remote_verification": {
-    "source_main_sha": "8e1eb1df5d35846741fe2e507f472019f576c378",
-    "source_latest_completed_version": "v11.81",
-    "source_first_unfinished_version": "v11.86"
+    "source_main_sha": "26ecf7e9be6090eb7caf25ff78c13e715e177bcb",
+    "source_latest_completed_version": "v11.91",
+    "source_first_unfinished_version": "v11.92"
   },
   "publication_provenance": {
     "v6.72-v6.81": [

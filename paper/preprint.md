@@ -176,3 +176,6 @@ An explicit inaccessible label reduces to ordinary partial distinguishability in
 [v11.62–v11.71](../v1162_v1171/manuscript_zh.md)　U=8 时双占据慢拍频 .472136，瞬态分离概率最高 .10。占据轨迹不能区分 ±U，受信的相干分析却可区分；候选与材料非线性若共用同一算符，则连相干分析也只识别总系数。已对双粒子损失独立积分，全部结果为合成计算。
 
 [v11.72–v11.81](../v1172_v1181/manuscript_zh.md)　上一批理想投影与可实现的单一计数事件的最大保真度为 .933013。只用平衡分束器，两个相互作用符号的左聚束概率已分别为 .440640 和 .059360；相位镜像又可精确重拟合符号。五种混合角的理想计数可以重建完整三维态，归因仍需独立校准。
+## v11.82–v11.91 revision note
+
+A passively prepared two-photon reference can orient the analyzer phase in the ideal calibrated model. Correlated beta-binomial drift raises the nominal low-mirror tail probability from 0.003547 to 0.074100, while a reference-to-signal dispersive phase gap of 0.5 rad shifts the left-bunching probability by 0.012079. A curvature bound can certify a conditional positive margin, but an expanded ordinary response family interpolates all finite synthetic points. No real optical data or identity-specific observable is supplied.

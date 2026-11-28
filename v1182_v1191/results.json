@@ -16,5 +16,37 @@
     "threshold": 7,
     "worst_false_positive": 0.003546986231696769,
     "minimum_power": 0.999470689629592
+  },
+  "correlated_drift": {
+    "concentration": 8.0,
+    "tail_probability": 0.07409953567133098
+  },
+  "spectral_transfer": {
+    "phase_gap": 0.5,
+    "probability_bias": -0.012079260190061891
+  },
+  "crosstalk": {
+    "condition_number": 1.098901098901099,
+    "recovery_error": 6.938893903907228e-18
+  },
+  "factorial_reset": {
+    "visibilities": [
+      0.953658154848316,
+      0.9839305142725083,
+      0.9692332344763441,
+      1.0
+    ],
+    "recovered_sigmas": [
+      0.2499999999999998,
+      0.18000000000000016
+    ]
+  },
+  "coverage": {
+    "interpolation_bound": 0.02,
+    "certified_margin": 0.08
+  },
+  "holdout_family": {
+    "degree5_error": 7.002958521062919e-05,
+    "expanded_error": 2.1094237467877974e-15
   }
 }

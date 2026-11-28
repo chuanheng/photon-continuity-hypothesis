@@ -1,0 +1,6 @@
+{
+  "exact_randomization": {"blocks": 12, "contrast": 0.06333333333333334, "exact_p": 0.0009765625},
+  "alpha_spending": {"experiments": 30000, "looks": [20, 40, 60, 80, 100], "naive": 0.1398, "spent": 0.033433333333333336, "boundary": 2.5758293035489004},
+  "profile_bootstrap": {"a_hat": 0.06419442039591122, "q_hat": 0.21899999999999997, "profile_lr": 6.375991271850125, "bootstrap_p": 0.00749375520399667, "replicates": 1200},
+  "lineage_holdout": {"candidates": 60, "chosen": 18, "reused_score": 0.2930678900746317, "independent_score": -0.15300609314178362, "hash_overlap_detected": true}
+}

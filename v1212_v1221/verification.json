@@ -1,19 +1,26 @@
 {
   "parent": "c2f6dc625932ff2484ded05af0e48bbe59946567",
-  "checkpoint": "partial_v12.12-v12.14",
+  "checkpoint": "complete_v12.12-v12.21",
   "commands": [
-    "python -m v1212_v1221.model",
+    "python -m v1212_v1221.model && python -m unittest -q v1212_v1221.test_model (initial extended model; failed assertions)",
+    "python -m v1212_v1221.model && python -m unittest -q v1212_v1221.test_model (corrected design)",
+    "PYTHONPATH=.:/tmp/pchrun OPENBLAS_NUM_THREADS=1 python -Xfrozen_modules=off tools/execute_research_notebook.py v1212_v1221/reproduce.ipynb",
     "python -m unittest -q v1212_v1221.test_model v1202_v1211.test_model v1192_v1201.test_model v1182_v1191.test_model v1172_v1181.test_model v1162_v1171.test_model v1152_v1161.test_model v1142_v1151.test_model v1132_v1141.test_model v1122_v1131.test_model v1112_v1121.test_model v1102_v1111.test_model v1092_v1101.test_model v1082_v1091.test_model"
   ],
-  "exit_codes": [0, 0],
-  "passed": 128,
-  "batch_tests": 3,
+  "exit_codes": [1, 0, 0, 0],
+  "failed_attempt": "first extended batch test found two prespecified assertion failures: 40-versus-8 replicate power margin narrowly missed because 32 replicates were used, and CUSUM threshold 5 had excessive 200-point false alarms; design was corrected to 40 replicates and threshold 10, then model, 10 batch tests, regressions and notebook all passed",
+  "passed": 135,
+  "batch_tests": 10,
   "regressions": 125,
   "python": "3.12.14",
   "numpy": "2.3.5",
   "scipy": "1.17.0",
   "seed": 121221,
-  "counts": {"paired_power_experiments": 20000, "ar1_experiments": 30000},
-  "notebook": "deferred until full ten-round checkpoint",
+  "counts": {"paired_power_experiments": 20000, "ar1_experiments": 30000, "profile_bootstrap_trials": 1600, "factorial_experiments": 16000, "cusum_experiments": 6000},
+  "ipykernel": "7.4.0",
+  "nbformat": "5.11.1",
+  "environment": "PYTHONPATH=.:/tmp/pchrun OPENBLAS_NUM_THREADS=1",
+  "notebook_matches": true,
+  "ci": "not run",
   "evidence_scope": "fixed-seed synthetic calculations; no real data"
 }

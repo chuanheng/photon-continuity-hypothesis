@@ -1,5 +1,12 @@
 {
   "systematic_mde": {"systematic_half_width": 0.033, "target": 0.08, "stochastic_margin": 0.047, "n": 36, "two_model_separation_floor": 0.066},
   "paired_power": {"experiments": 20000, "paired_power": 0.6527, "unpaired_power": 0.3458},
-  "ar1_sequential": {"rho": 0.65, "experiments": 30000, "naive_false_positive": 0.4957, "corrected_false_positive": 0.030966666666666667, "boundary": 2.5758293035489004}
+  "ar1_sequential": {"rho": 0.65, "experiments": 30000, "naive_false_positive": 0.4957, "corrected_false_positive": 0.030966666666666667, "boundary": 2.5758293035489004},
+  "profile_bootstrap_coverage": {"trials": 1600, "a_true": 0.05, "mean_hat": 0.0482484097445162, "bootstrap_error_quantiles": [-0.06279763586354513, 0.048881778009329066], "coverage": 0.95},
+  "negative_control_contamination": {"theta": 0.05, "clean_estimate": 0.04987886673131704, "contaminated_estimate": 0.03112793167340742, "attenuation": 0.6240705475744777},
+  "replicated_factorial_power": {"experiments": 16000, "interaction": 0.04, "power_by_replicates": {"8": 0.169, "40": 0.4805}},
+  "cusum_monitor": {"experiments": 6000, "null_false_alarm": 0.08283333333333333, "detected_within_50": 0.8068333333333333, "threshold": 10.0, "reference": 0.25},
+  "lineage_guard": {"stable_id_overlap": 7, "overlap_ids": ["evt-0093", "evt-0094", "evt-0095", "evt-0096", "evt-0097", "evt-0098", "evt-0099"], "raw_hash_overlap": 0, "reject": true, "pipeline_hash_match": false},
+  "symmetric_coupling": {"symmetric_spectrum": [-0.6, -1.9081958235744878e-17, 0.5999999999999999], "ordinary_residual": 0.0, "slot_odd_singlet_leakage": 0.5999999999999999},
+  "downgrade_gate": {"criteria": {"exchange_symmetric_accessible_coupling": false, "positive_distance_from_complete_ordinary_family": false, "independent_calibration": true, "real_experimental_replication": false}, "operational_ready": false, "classification": "non_empirical_until_new_coupling"}
 }

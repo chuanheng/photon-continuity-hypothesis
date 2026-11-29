@@ -4,15 +4,15 @@
   "repository": "chuanheng/photon-continuity-hypothesis",
   "default_branch": "main",
   "reviewed_on": "2026-11-30",
-  "checkpoint_kind": "complete_batch",
+  "checkpoint_kind": "partial_batch",
   "research_base_commit_sha": "a2bf2ce22bac5ab78b42648257dcfb2c1ed1e47e",
   "latest_completed_version": "v12.31",
   "latest_completed_version_evidence": "v1222_v1231/README.md",
   "next_batch": {
     "first_version": "v12.32",
     "last_version": "v12.41",
-    "first_unfinished_version": "v12.32",
-    "status": "planned",
+    "first_unfinished_version": "v12.35",
+    "status": "partial_v12.32-v12.34_verified",
     "roadmap": "docs/research_roadmap.md"
   },
   "completed_batches": [
@@ -911,6 +911,17 @@
     "index": "docs/historical_backfill_index_v087.md",
     "status": "partial_historical_audit"
   },
+  "partial_checkpoint": {
+    "first_version": "v12.32",
+    "last_completed_version": "v12.34",
+    "first_unfinished_version": "v12.35",
+    "source_parent_sha": "bddef958001083621f580b016f1abd1614c352fc",
+    "index": "v1232_v1241/README.md",
+    "verification": "v1232_v1241/verification.json",
+    "seed": 123241,
+    "passed": 148,
+    "notebook_required_at_full_batch": true
+  },
   "science_status": {
     "hypothesis": "unverified",
     "empirical_status": "non_empirical_until_new_coupling",
@@ -1244,6 +1255,10 @@
     }
   },
   "commit_history": [
+    {
+      "sha": "bddef958001083621f580b016f1abd1614c352fc",
+      "role": "remote verified complete v12.22-v12.31 and partial checkpoint parent"
+    },
     {
       "sha": "a2bf2ce22bac5ab78b42648257dcfb2c1ed1e47e",
       "role": "remote verified complete v12.12-v12.21 and next batch parent"

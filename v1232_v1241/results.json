@@ -1,0 +1,5 @@
+{
+  "quadratic_field_coupling": {"modes": 3, "hermiticity_error": 0.0, "standard_linear_optics_residual": 0.0, "eigenvalues": [-1.3684240510521726, 0.6720772825408869, 2.2756022234741664]},
+  "microcausality_audit": {"spacelike_local_commutator": 0.0, "bridge_remote_commutator": 4.0},
+  "null_proper_time": {"photon_proper_time": 0.0, "massive_proper_time": 5.999999999999998, "coordinate_time": 10.0, "null_interval_max": 0.0}
+}

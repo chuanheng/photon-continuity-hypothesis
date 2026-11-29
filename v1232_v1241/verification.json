@@ -1,0 +1,18 @@
+{
+  "parent": "bddef958001083621f580b016f1abd1614c352fc",
+  "checkpoint": "partial_v12.32-v12.34",
+  "commands": [
+    "python -m v1232_v1241.model",
+    "python -m unittest -q v1232_v1241.test_model v1222_v1231.test_model v1212_v1221.test_model v1202_v1211.test_model v1192_v1201.test_model v1182_v1191.test_model v1172_v1181.test_model v1162_v1171.test_model v1152_v1161.test_model v1142_v1151.test_model v1132_v1141.test_model v1122_v1131.test_model v1112_v1121.test_model v1102_v1111.test_model v1092_v1101.test_model v1082_v1091.test_model"
+  ],
+  "exit_codes": [0, 0],
+  "passed": 148,
+  "batch_tests": 3,
+  "regressions": 145,
+  "python": "3.12.14",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "seed": 123241,
+  "notebook": "deferred until full ten-round checkpoint",
+  "evidence_scope": "finite mathematical models; no real data"
+}

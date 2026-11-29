@@ -1,0 +1,12 @@
+{
+  "gauge_audit": {"bare_open_path_change": 0.2999999999999999, "endpoint_phase": 0.3, "compensated_residual": -1.1102230246251565e-16},
+  "no_signalling_audit": {"unconditional_trace_distance": 0.0, "postselected_trace_distance": 0.10606060606060605, "damping": 0.35},
+  "excitation_swap": {"middle_populations": [0.0, 1.0, 0.0], "final_populations": [0.0, 0.0, 1.0], "number_error": 0.0, "ordinary_swap_fidelity": 1.0},
+  "partial_distinguishability": {"overlaps": [0.0, 0.25, 0.5, 0.75, 1.0], "coincidences": [0.5, 0.46875, 0.375, 0.21875, 0.0], "max_identity_residual": 0.0},
+  "memory_equivalence": {"controls": [[0, 0], [0, 1], [1, 0], [1, 1]], "static_memory": [0.63, 0.37, 0.37, 0.63], "identity_memory": [0.63, 0.37, 0.37, 0.63], "max_difference": 0.0},
+  "convex_ordinary_fit": {"candidate": [0.275, 0.355, 0.37], "weights": [0.19999999999999996, 0.35000000000000003, 0.45000000000000007], "residual": 9.614813431917819e-17, "weight_sum": 1.0},
+  "calibration_support": {"nominal_distance": 0.04, "uncertainty_radius": 0.05, "robust_lower": 0.0, "large_signal_lower": 0.03},
+  "realistic_power": {"experiments": 12000, "blocks": 80, "retention": 0.9, "nominal_power": 0.9151666666666667, "systematic_robust_power": 0.15558333333333332, "mean_retained": 71.94375},
+  "preregistration_guard": {"complete_valid": true, "incomplete_valid": false, "digest": "94ecc51f90a6e07dca9849a1dd4632f9911eeb4122e86c1ce2a25bfe2b014745", "mutation_detected": true},
+  "reopen_decision": {"gates": {"consistent_coupling": false, "ordinary_family_separation": false, "independent_calibration": true, "adequate_power": false, "real_replication": false}, "reopen": false, "recommendation": "pause_identity_claims_continue_methods_only"}
+}

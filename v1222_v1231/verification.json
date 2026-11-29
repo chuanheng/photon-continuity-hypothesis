@@ -1,0 +1,25 @@
+{
+  "parent": "a2bf2ce22bac5ab78b42648257dcfb2c1ed1e47e",
+  "checkpoint": "complete_v12.22-v12.31",
+  "commands": [
+    "python -m v1222_v1231.model",
+    "python -m unittest -q v1222_v1231.test_model",
+    "PYTHONPATH=.:/tmp/pchrun OPENBLAS_NUM_THREADS=1 python -Xfrozen_modules=off tools/execute_research_notebook.py v1222_v1231/reproduce.ipynb",
+    "python -m unittest -q v1222_v1231.test_model v1212_v1221.test_model v1202_v1211.test_model v1192_v1201.test_model v1182_v1191.test_model v1172_v1181.test_model v1162_v1171.test_model v1152_v1161.test_model v1142_v1151.test_model v1132_v1141.test_model v1122_v1131.test_model v1112_v1121.test_model v1102_v1111.test_model v1092_v1101.test_model v1082_v1091.test_model"
+  ],
+  "exit_codes": [0, 0, 0, 0],
+  "passed": 145,
+  "batch_tests": 10,
+  "regressions": 135,
+  "python": "3.12.14",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "ipykernel": "7.4.0",
+  "nbformat": "5.11.1",
+  "seed": 122231,
+  "counts": {"power_experiments": 12000, "blocks_per_experiment": 80, "gauge_grid": 1001},
+  "environment": "PYTHONPATH=.:/tmp/pchrun OPENBLAS_NUM_THREADS=1",
+  "notebook_matches": true,
+  "ci": "not run",
+  "evidence_scope": "conditional mathematical proofs and fixed-seed synthetic calculations; no real data"
+}

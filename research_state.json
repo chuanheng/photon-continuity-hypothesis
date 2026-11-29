@@ -5,13 +5,13 @@
   "default_branch": "main",
   "reviewed_on": "2026-11-30",
   "checkpoint_kind": "complete_batch",
-  "research_base_commit_sha": "5db68b7effdb26fc1ce4c8cfca4c50560772030c",
-  "latest_completed_version": "v12.21",
-  "latest_completed_version_evidence": "v1212_v1221/README.md",
+  "research_base_commit_sha": "a2bf2ce22bac5ab78b42648257dcfb2c1ed1e47e",
+  "latest_completed_version": "v12.31",
+  "latest_completed_version_evidence": "v1222_v1231/README.md",
   "next_batch": {
-    "first_version": "v12.22",
-    "last_version": "v12.31",
-    "first_unfinished_version": "v12.22",
+    "first_version": "v12.32",
+    "last_version": "v12.41",
+    "first_unfinished_version": "v12.32",
     "status": "planned",
     "roadmap": "docs/research_roadmap.md"
   },
@@ -897,6 +897,14 @@
       "index": "v1212_v1221/README.md",
       "notebook": "v1212_v1221/reproduce.ipynb",
       "verification": "v1212_v1221/verification.json"
+    },
+    {
+      "first_version": "v12.22",
+      "last_version": "v12.31",
+      "source_parent_sha": "a2bf2ce22bac5ab78b42648257dcfb2c1ed1e47e",
+      "index": "v1222_v1231/README.md",
+      "notebook": "v1222_v1231/reproduce.ipynb",
+      "verification": "v1222_v1231/verification.json"
     }
   ],
   "early_history": {
@@ -906,6 +914,7 @@
   "science_status": {
     "hypothesis": "unverified",
     "empirical_status": "non_empirical_until_new_coupling",
+    "research_recommendation": "pause_identity_claims_continue_methods_only",
     "reopen_conditions": [
       "exchange-symmetric accessible identity-specific coupling consistent with conservation and locality",
       "strictly positive operational distance from the independently calibrated complete ordinary model family",
@@ -918,8 +927,8 @@
     "open_questions": [
       {
         "versions": [
-          "v12.22",
-          "v12.31"
+          "v12.32",
+          "v12.41"
         ],
         "status": "planned",
         "roadmap": "docs/research_roadmap.md"
@@ -1172,13 +1181,13 @@
     },
     "github_combined_status": "no_reported_statuses_at_research_base",
     "current_batch": {
-      "parent": "5db68b7effdb26fc1ce4c8cfca4c50560772030c",
+      "parent": "a2bf2ce22bac5ab78b42648257dcfb2c1ed1e47e",
       "commands": [
-        "python -m v1212_v1221.model",
-        "python -m unittest -q v1212_v1221.test_model v1202_v1211.test_model v1192_v1201.test_model v1182_v1191.test_model v1172_v1181.test_model v1162_v1171.test_model v1152_v1161.test_model v1142_v1151.test_model v1132_v1141.test_model v1122_v1131.test_model v1112_v1121.test_model v1102_v1111.test_model v1092_v1101.test_model v1082_v1091.test_model",
-        "PYTHONPATH=.:/tmp/pchrun OPENBLAS_NUM_THREADS=1 python -Xfrozen_modules=off tools/execute_research_notebook.py v1212_v1221/reproduce.ipynb"
+        "python -m v1222_v1231.model",
+        "python -m unittest -q v1222_v1231.test_model v1212_v1221.test_model v1202_v1211.test_model v1192_v1201.test_model v1182_v1191.test_model v1172_v1181.test_model v1162_v1171.test_model v1152_v1161.test_model v1142_v1151.test_model v1132_v1141.test_model v1122_v1131.test_model v1112_v1121.test_model v1102_v1111.test_model v1092_v1101.test_model v1082_v1091.test_model",
+        "PYTHONPATH=.:/tmp/pchrun OPENBLAS_NUM_THREADS=1 python -Xfrozen_modules=off tools/execute_research_notebook.py v1222_v1231/reproduce.ipynb"
       ],
-      "passed": 135,
+      "passed": 145,
       "exit_codes": [
         0,
         0,
@@ -1188,8 +1197,8 @@
       "numpy": "2.3.5",
       "scipy": "1.17.0",
       "batch_tests": 10,
-      "regressions": 125,
-      "seed": 121221,
+      "regressions": 135,
+      "seed": 122231,
       "environment": "PYTHONPATH=.:/tmp/pchrun OPENBLAS_NUM_THREADS=1",
       "ci": "not run",
       "notebook_matches": true,
@@ -1209,13 +1218,13 @@
       "command": "python -m unittest -v v372_v381.test_model v382_v391.test_model v392_v401.test_model v402_v411.test_model v412_v421.test_model v422_v431.test_model v432_v441.test_model"
     },
     "latest_checkpoint": {
-      "parent": "5db68b7effdb26fc1ce4c8cfca4c50560772030c",
+      "parent": "a2bf2ce22bac5ab78b42648257dcfb2c1ed1e47e",
       "commands": [
-        "python -m v1212_v1221.model",
-        "python -m unittest -q v1212_v1221.test_model v1202_v1211.test_model v1192_v1201.test_model v1182_v1191.test_model v1172_v1181.test_model v1162_v1171.test_model v1152_v1161.test_model v1142_v1151.test_model v1132_v1141.test_model v1122_v1131.test_model v1112_v1121.test_model v1102_v1111.test_model v1092_v1101.test_model v1082_v1091.test_model",
-        "PYTHONPATH=.:/tmp/pchrun OPENBLAS_NUM_THREADS=1 python -Xfrozen_modules=off tools/execute_research_notebook.py v1212_v1221/reproduce.ipynb"
+        "python -m v1222_v1231.model",
+        "python -m unittest -q v1222_v1231.test_model v1212_v1221.test_model v1202_v1211.test_model v1192_v1201.test_model v1182_v1191.test_model v1172_v1181.test_model v1162_v1171.test_model v1152_v1161.test_model v1142_v1151.test_model v1132_v1141.test_model v1122_v1131.test_model v1112_v1121.test_model v1102_v1111.test_model v1092_v1101.test_model v1082_v1091.test_model",
+        "PYTHONPATH=.:/tmp/pchrun OPENBLAS_NUM_THREADS=1 python -Xfrozen_modules=off tools/execute_research_notebook.py v1222_v1231/reproduce.ipynb"
       ],
-      "passed": 135,
+      "passed": 145,
       "exit_codes": [
         0,
         0,
@@ -1225,8 +1234,8 @@
       "numpy": "2.3.5",
       "scipy": "1.17.0",
       "batch_tests": 10,
-      "regressions": 125,
-      "seed": 121221,
+      "regressions": 135,
+      "seed": 122231,
       "environment": "PYTHONPATH=.:/tmp/pchrun OPENBLAS_NUM_THREADS=1",
       "ci": "not run",
       "notebook_matches": true,
@@ -1235,6 +1244,10 @@
     }
   },
   "commit_history": [
+    {
+      "sha": "a2bf2ce22bac5ab78b42648257dcfb2c1ed1e47e",
+      "role": "remote verified complete v12.12-v12.21 and next batch parent"
+    },
     {
       "sha": "5db68b7effdb26fc1ce4c8cfca4c50560772030c",
       "role": "remote verified partial v12.12-v12.14 and completion parent"
@@ -1661,9 +1674,9 @@
     "executed_jupyter_required": true
   },
   "remote_verification": {
-    "source_main_sha": "5db68b7effdb26fc1ce4c8cfca4c50560772030c",
-    "source_latest_completed_version": "v12.11",
-    "source_first_unfinished_version": "v12.15"
+    "source_main_sha": "a2bf2ce22bac5ab78b42648257dcfb2c1ed1e47e",
+    "source_latest_completed_version": "v12.21",
+    "source_first_unfinished_version": "v12.22"
   },
   "publication_provenance": {
     "v6.72-v6.81": [

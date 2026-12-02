@@ -4,15 +4,15 @@
   "repository": "chuanheng/photon-continuity-hypothesis",
   "default_branch": "main",
   "reviewed_on": "2026-12-02",
-  "checkpoint_kind": "complete_batch",
-  "research_base_commit_sha": "ddd09269613c65d0fa36cc9426a1f67150207358",
+  "checkpoint_kind": "partial_batch",
+  "research_base_commit_sha": "61c4812c54762c841e6c58855f5dbd9401c3f2bb",
   "latest_completed_version": "v12.51",
   "latest_completed_version_evidence": "v1242_v1251/README.md",
   "next_batch": {
     "first_version": "v12.52",
     "last_version": "v12.61",
-    "first_unfinished_version": "v12.52",
-    "status": "planned",
+    "first_unfinished_version": "v12.55",
+    "status": "partial_v12.52-v12.54_verified",
     "roadmap": "docs/research_roadmap.md"
   },
   "completed_batches": [
@@ -1245,39 +1245,33 @@
       "command": "python -m unittest -v v372_v381.test_model v382_v391.test_model v392_v401.test_model v402_v411.test_model v412_v421.test_model v422_v431.test_model v432_v441.test_model"
     },
     "latest_checkpoint": {
-      "parent": "ddd09269613c65d0fa36cc9426a1f67150207358",
+      "parent": "61c4812c54762c841e6c58855f5dbd9401c3f2bb",
       "commands": [
-        "python -m v1242_v1251.model",
-        "python -m unittest -q v1242_v1251.test_model",
-        "PYTHONPATH=.:/tmp/pchrun OPENBLAS_NUM_THREADS=1 python -Xfrozen_modules=off tools/execute_research_notebook.py v1242_v1251/reproduce.ipynb",
-        "python -m unittest -q v1242_v1251.test_model v1232_v1241.test_extension v1232_v1241.test_model v1222_v1231.test_model v1212_v1221.test_model v1202_v1211.test_model v1192_v1201.test_model v1182_v1191.test_model"
+        "python -m v1252_v1261.model",
+        "python -m unittest -q v1252_v1261.test_model v1242_v1251.test_model v1232_v1241.test_extension v1232_v1241.test_model v1222_v1231.test_model v1212_v1221.test_model v1202_v1211.test_model v1192_v1201.test_model v1182_v1191.test_model"
       ],
       "exit_codes": [
         0,
-        0,
-        0,
         0
       ],
-      "passed": 70,
-      "batch_tests": 10,
-      "regressions": 60,
+      "passed": 73,
+      "batch_tests": 3,
+      "regressions": 70,
       "python": "3.12.16",
       "numpy": "2.3.5",
       "scipy": "1.17.0",
-      "ipykernel": "7.4.0",
-      "nbformat": "5.11.1",
       "seed": [
-        124251,
-        124252,
-        124253
+        125261,
+        125262
       ],
       "counts": {
-        "detector_gates": 160000,
-        "drift_blocks": 20000,
-        "homodyne_draws": 80000
+        "monitor_trials": 4000,
+        "phase_blocks": 4096,
+        "recovery_gates": 140000
       },
+      "anomalies": [],
       "ci": "not run",
-      "notes": "Notebook emitted a network interface warning and exited 0. Numeric errors are recorded by estimated/reference pairs in results.json."
+      "notebook": "pending full ten-round checkpoint"
     }
   },
   "commit_history": [
@@ -1715,9 +1709,9 @@
     "executed_jupyter_required": true
   },
   "remote_verification": {
-    "source_main_sha": "ddd09269613c65d0fa36cc9426a1f67150207358",
-    "source_latest_completed_version": "v12.41",
-    "source_first_unfinished_version": "v12.42"
+    "source_main_sha": "61c4812c54762c841e6c58855f5dbd9401c3f2bb",
+    "source_latest_completed_version": "v12.51",
+    "source_first_unfinished_version": "v12.52"
   },
   "publication_provenance": {
     "v6.72-v6.81": [
@@ -1732,5 +1726,29 @@
       "f8dd632",
       "31dd2bbb4f8f99880b8f692cfa2a45dee2fb1a06"
     ]
+  },
+  "partial_checkpoint": {
+    "first_version": "v12.52",
+    "last_completed_version": "v12.54",
+    "first_unfinished_version": "v12.55",
+    "remaining": [
+      "v12.55",
+      "v12.56",
+      "v12.57",
+      "v12.58",
+      "v12.59",
+      "v12.60",
+      "v12.61"
+    ],
+    "source_parent_sha": "61c4812c54762c841e6c58855f5dbd9401c3f2bb",
+    "index": "v1252_v1261/README.md",
+    "verification": "v1252_v1261/verification.json",
+    "seeds": [
+      125261,
+      125262
+    ],
+    "passed": 73,
+    "anomalies": [],
+    "notebook_required_at_full_batch": true
   }
 }

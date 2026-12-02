@@ -1,0 +1,23 @@
+{
+  "bypass_bound": {
+    "trials": 4000,
+    "leakage_limit": 0.0009358158600222249,
+    "cross_limit": 0.03869503037904945,
+    "signal_shift_limit": 0.039630846239071676,
+    "direct_phase_scan_error": 8.326672684688674e-17
+  },
+  "common_phase_reference": {
+    "blocks": 4096,
+    "corrected_phase": 0.31688460274459757,
+    "corrected_visibility": 0.7876841775632248,
+    "stale_visibility": 0.0064639673388189895,
+    "expected_visibility": 0.78710505518135
+  },
+  "detector_recovery": {
+    "gates_per_delay": 20000,
+    "delay_count": 7,
+    "tau_fit": 2.012944609395916,
+    "max_profile_residual": 0.002748331827157835,
+    "max_step_residual": 0.36339999999999995
+  }
+}

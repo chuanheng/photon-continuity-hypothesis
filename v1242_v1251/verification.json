@@ -1,0 +1,35 @@
+{
+  "parent": "ddd09269613c65d0fa36cc9426a1f67150207358",
+  "commands": [
+    "python -m v1242_v1251.model",
+    "python -m unittest -q v1242_v1251.test_model",
+    "PYTHONPATH=.:/tmp/pchrun OPENBLAS_NUM_THREADS=1 python -Xfrozen_modules=off tools/execute_research_notebook.py v1242_v1251/reproduce.ipynb",
+    "python -m unittest -q v1242_v1251.test_model v1232_v1241.test_extension v1232_v1241.test_model v1222_v1231.test_model v1212_v1221.test_model v1202_v1211.test_model v1192_v1201.test_model v1182_v1191.test_model"
+  ],
+  "exit_codes": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "passed": 70,
+  "batch_tests": 10,
+  "regressions": 60,
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "ipykernel": "7.4.0",
+  "nbformat": "5.11.1",
+  "seed": [
+    124251,
+    124252,
+    124253
+  ],
+  "counts": {
+    "detector_gates": 160000,
+    "drift_blocks": 20000,
+    "homodyne_draws": 80000
+  },
+  "ci": "not run",
+  "notes": "Notebook emitted a network interface warning and exited 0. Numeric errors are recorded by estimated/reference pairs in results.json."
+}

@@ -1,0 +1,104 @@
+{
+  "coherent_loss_return": {
+    "return_amplitude": 1.0,
+    "fresh_amplitude": 0.6400000000000001,
+    "fresh_added_thermal": 0.1476
+  },
+  "detector_dead_time": {
+    "trials": 160000,
+    "stationary": 0.18641875,
+    "exact": 0.1869918699186992,
+    "next_given_click": 0.0,
+    "next_given_quiet": 0.22912761576990442
+  },
+  "entanglement_witness": {
+    "rows": [
+      [
+        0.3,
+        0.4749999999999998,
+        0.025000000000000036
+      ],
+      [
+        0.36,
+        0.5199999999999998,
+        -0.019999999999999962
+      ],
+      [
+        0.8,
+        0.8499999999999996,
+        -0.3499999999999999
+      ]
+    ],
+    "separable_fidelity_bound": 0.5
+  },
+  "imperfect_reset": {
+    "reset_failure": 0.15,
+    "recovered_x": 0.15,
+    "coherent_leakage": 0.05
+  },
+  "non_gaussian_phase": {
+    "variance": 0.6400000000000001,
+    "gaussian": [
+      0.7261490370736908,
+      0.2780373004531941,
+      0.05613476283413368,
+      0.0059760228950059375
+    ],
+    "binary": [
+      0.6967067093471654,
+      -0.029199522301288815,
+      -0.7373937155412458,
+      -0.9982947757947531
+    ]
+  },
+  "order_carryover": {
+    "alternating": [
+      1,
+      0.07999999999999999,
+      [
+        0.039999999999999994,
+        -0.040000000000000015
+      ]
+    ],
+    "balanced_lags": [
+      2,
+      0.21999999999999997,
+      [
+        0.22000000000000003,
+        0.13999999999999996
+      ]
+    ]
+  },
+  "drift_reference_budget": {
+    "draws": 20000,
+    "same_block_rms": 0.03600028445587934,
+    "stale_rms": 0.14615568042733518
+  },
+  "finite_local_oscillator": {
+    "draws": 80000,
+    "quadrature_mean": 3.9944625,
+    "quadrature_variance": 1.4433846138715276,
+    "exact_variance": 1.4444444444444444
+  },
+  "saturation_g2": {
+    "incident_g2": 0.9999999999999996,
+    "click_g2": [
+      0.9999999999999998,
+      1.0000000000000233
+    ],
+    "saturated_count_proxy": 0.6264198863513214
+  },
+  "heldout_decay": {
+    "lags": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "one_mode_error": 0.18215418239999995,
+    "two_mode_hankel": 0.08639999999999998,
+    "lag2_variance_formula": 0.08639999999999999
+  }
+}

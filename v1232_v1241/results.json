@@ -1,5 +1,60 @@
 {
-  "quadratic_field_coupling": {"modes": 3, "hermiticity_error": 0.0, "standard_linear_optics_residual": 0.0, "eigenvalues": [-1.3684240510521726, 0.6720772825408869, 2.2756022234741664]},
-  "microcausality_audit": {"spacelike_local_commutator": 0.0, "bridge_remote_commutator": 4.0},
-  "null_proper_time": {"photon_proper_time": 0.0, "massive_proper_time": 5.999999999999998, "coordinate_time": 10.0, "null_interval_max": 0.0}
+  "quadratic_field_coupling": {
+    "modes": 3,
+    "hermiticity_error": 0.0,
+    "standard_linear_optics_residual": 0.0,
+    "eigenvalues": [
+      -1.3684240510521726,
+      0.6720772825408869,
+      2.2756022234741664
+    ]
+  },
+  "microcausality_audit": {
+    "spacelike_local_commutator": 0.0,
+    "bridge_remote_commutator": 4.0
+  },
+  "null_proper_time": {
+    "photon_proper_time": 0.0,
+    "massive_proper_time": 5.999999999999998,
+    "coordinate_time": 10.0,
+    "null_interval_max": 0.0
+  },
+  "dilation_memory": {
+    "first_dephasing_error": 1.1102230246251565e-16,
+    "persistent": 0.9999999999999998,
+    "refreshed": 0.0
+  },
+  "detuned_transfer": {
+    "peak": 0.3076923076923077,
+    "max_error": 2.220446049250313e-16,
+    "resonant_peak": 1.0
+  },
+  "instrument_span": {
+    "branch_rank": 16,
+    "tp_rank": 13,
+    "tp_invisible": 0.0,
+    "branch_visible": 1.0
+  },
+  "bounded_mixture": {
+    "radius": 0.05500000000000002,
+    "witness": 0.05500000000000001,
+    "primal_dual_gap": 1.3877787807814457e-17,
+    "individually_in_range": true
+  },
+  "erasure_identification": {
+    "conditioned_distance": 0.0,
+    "full_distance": 0.29999999999999993
+  },
+  "correlated_calibration": {
+    "draws": 40000,
+    "differential_variance": 0.1992334728320231,
+    "common_variance": 3.8218059348653974,
+    "differential_theory": 0.19999999999999996,
+    "common_theory": 3.8
+  },
+  "multiphoton_phase": {
+    "single_sector_phase": 0.0,
+    "vacuum_two_fringe": 0.9040137541560757,
+    "standard_residual": 0.0
+  }
 }

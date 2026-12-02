@@ -2,6 +2,7 @@
 from __future__ import annotations
 import json
 import numpy as np
+from .extension import run_extension
 
 SEED=123241
 
@@ -22,5 +23,8 @@ def null_proper_time():
     photon_tau=float(np.sum(np.sqrt(np.maximum(ds2,0)))); v=.8; massive_tau=float(np.sum(np.sqrt(np.diff(t)**2-(v*np.diff(t))**2)))
     return {"photon_proper_time":photon_tau,"massive_proper_time":massive_tau,"coordinate_time":10.0,"null_interval_max":float(np.max(abs(ds2)))}
 
-def run(): return {"quadratic_field_coupling":quadratic_field_coupling(),"microcausality_audit":microcausality_audit(),"null_proper_time":null_proper_time()}
+def run():
+    return {"quadratic_field_coupling": quadratic_field_coupling(),
+            "microcausality_audit": microcausality_audit(),
+            "null_proper_time": null_proper_time(), **run_extension()}
 if __name__=='__main__': print(json.dumps(run(),indent=2))

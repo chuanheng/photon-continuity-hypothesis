@@ -1,0 +1,25 @@
+{
+  "parent": "3944da1f68512b50693b61673ca696232337b3da",
+  "commands": [
+    "python -m v1272_v1281.model",
+    "python -m unittest -q v1272_v1281.test_model v1262_v1271.test_model v1252_v1261.test_model v1252_v1261.test_extension v1242_v1251.test_model v1232_v1241.test_model v1232_v1241.test_extension v1222_v1231.test_model v1212_v1221.test_model v1202_v1211.test_model v1192_v1201.test_model v1182_v1191.test_model"
+  ],
+  "exit_codes": [
+    0,
+    0
+  ],
+  "passed": 93,
+  "batch_tests": 3,
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "seed": [
+    127281
+  ],
+  "counts": {
+    "delay_draws": 120000
+  },
+  "ci": "not run",
+  "notes": "部分恢复点。余下七轮与整批笔记本待实跑。首次打包误用完整批次校验，因没有笔记本退出 1。修正为部分状态后重新核对模型、JSON 与首个未完成版本。",
+  "regressions": 90
+}

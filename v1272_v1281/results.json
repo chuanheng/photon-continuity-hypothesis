@@ -1,0 +1,22 @@
+{
+  "phase_transfer": {
+    "draws": 120000,
+    "mean_overlap2": [
+      0.9112742882880145,
+      0.5938563567713293
+    ],
+    "theory": [
+      0.9110506463487544,
+      0.5930568066504781
+    ]
+  },
+  "phase_cycle": {
+    "unpaired_error": 0.014142135623730944,
+    "paired_error": 4.3885418357208765e-17
+  },
+  "rearm_rank": {
+    "full_rank": 4,
+    "joint_prediction_error": 0.015000000000000013,
+    "joint_interaction": -0.015000000000000003
+  }
+}

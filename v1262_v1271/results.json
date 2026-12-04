@@ -1,0 +1,57 @@
+{
+  "detection_window": {
+    "count": 180000,
+    "measured": 0.2424,
+    "analytic": 0.24045412298890562,
+    "ideal": 0.3934693402873666
+  },
+  "independent_dephasing": {
+    "population": 0.5488116360940265,
+    "coherence": 0.3499377491111554,
+    "coherence_no_dephasing": 0.7408182206817179,
+    "trace_error": 0.0
+  },
+  "reference_reversal": {
+    "odd_real": 0.23,
+    "even_real": 0.11000000000000001,
+    "single_setting_real": 0.34,
+    "power_odd": 0.03380000000000001
+  },
+  "shared_background": {
+    "count": 150000,
+    "covariance": 0.08068416426666666,
+    "independently_shifted": 0.0010041642666666678,
+    "exact": 0.08
+  },
+  "reversal_hysteresis": {
+    "naive": 0.24,
+    "direct": 0.17999999999999997,
+    "slew": 0.05999999999999999
+  },
+  "chirped_overlap": {
+    "overlap2": 0.6097107608496923,
+    "theory": 0.6097107608496923,
+    "hom_coincidence": 0.19514461957515383
+  },
+  "dark_loss_inversion": {
+    "click": 0.10336000000000012,
+    "inverse": 0.30000000000000054,
+    "naive": 0.46981818181818236,
+    "sensitivity": 4.734848484848485
+  },
+  "monitor_conditioning": {
+    "unconditional": 0.13999999999999999,
+    "conditioned": 0.27499999999999997,
+    "bright_weight": 0.75
+  },
+  "extinction_bound": {
+    "power_leak": 7e-05,
+    "maximum_shift": 0.01407,
+    "minimum_shift": -0.013929999999999998
+  },
+  "joint_heldout_fit": {
+    "restricted_holdout": 0.04500000004677818,
+    "expanded_holdout": 2.7755575615628914e-16,
+    "fitted_leakage": 0.0349999999999999
+  }
+}

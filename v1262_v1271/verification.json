@@ -1,0 +1,33 @@
+{
+  "parent": "2829fee198b8616b36e9a93ea7607734ea681af2",
+  "commands": [
+    "python -m v1262_v1271.model",
+    "PYTHONPATH=.:/tmp/pchrun OPENBLAS_NUM_THREADS=1 python -Xfrozen_modules=off tools/execute_research_notebook.py v1262_v1271/reproduce.ipynb",
+    "python -m unittest -q v1262_v1271.test_model v1252_v1261.test_model v1252_v1261.test_extension v1242_v1251.test_model v1232_v1241.test_model v1232_v1241.test_extension v1222_v1231.test_model v1212_v1221.test_model v1202_v1211.test_model v1192_v1201.test_model v1182_v1191.test_model"
+  ],
+  "exit_codes": [
+    0,
+    0,
+    0
+  ],
+  "passed": 90,
+  "batch_tests": 10,
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "seed": [
+    126271,
+    126272
+  ],
+  "counts": {
+    "arrival_draws": 180000,
+    "background_draws": 150000,
+    "chirp_grid": 20001
+  },
+  "ci": "not run",
+  "notes": "Standalone batch: 10/10. Clean notebook emitted a network interface warning and exited 0.",
+  "regressions": 80,
+  "ipykernel": "7.4.0",
+  "nbformat": "5.11.1",
+  "notebook_matches": true
+}

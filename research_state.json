@@ -5,13 +5,13 @@
   "default_branch": "main",
   "reviewed_on": "2026-12-04",
   "checkpoint_kind": "complete_batch",
-  "research_base_commit_sha": "122c8ca03edc3962221bcba9d48d95d62d45f34a",
-  "latest_completed_version": "v12.61",
-  "latest_completed_version_evidence": "v1252_v1261/README.md",
+  "research_base_commit_sha": "2829fee198b8616b36e9a93ea7607734ea681af2",
+  "latest_completed_version": "v12.71",
+  "latest_completed_version_evidence": "v1262_v1271/README.md",
   "next_batch": {
-    "first_version": "v12.62",
-    "last_version": "v12.71",
-    "first_unfinished_version": "v12.62",
+    "first_version": "v12.72",
+    "last_version": "v12.81",
+    "first_unfinished_version": "v12.72",
     "status": "planned",
     "roadmap": "docs/research_roadmap.md"
   },
@@ -931,6 +931,14 @@
       "index": "v1252_v1261/README.md",
       "notebook": "v1252_v1261/reproduce.ipynb",
       "verification": "v1252_v1261/verification.json"
+    },
+    {
+      "first_version": "v12.62",
+      "last_version": "v12.71",
+      "source_parent_sha": "2829fee198b8616b36e9a93ea7607734ea681af2",
+      "index": "v1262_v1271/README.md",
+      "notebook": "v1262_v1271/reproduce.ipynb",
+      "verification": "v1262_v1271/verification.json"
     }
   ],
   "early_history": {
@@ -953,8 +961,8 @@
     "open_questions": [
       {
         "versions": [
-          "v12.62",
-          "v12.71"
+          "v12.72",
+          "v12.81"
         ],
         "status": "planned",
         "roadmap": "docs/research_roadmap.md"
@@ -1207,36 +1215,34 @@
     },
     "github_combined_status": "no_reported_statuses_at_research_base",
     "current_batch": {
-      "parent": "122c8ca03edc3962221bcba9d48d95d62d45f34a",
+      "parent": "2829fee198b8616b36e9a93ea7607734ea681af2",
       "commands": [
-        "python -m v1252_v1261.model",
-        "PYTHONPATH=.:/tmp/pchrun OPENBLAS_NUM_THREADS=1 python -Xfrozen_modules=off tools/execute_research_notebook.py v1252_v1261/reproduce.ipynb",
-        "python -m unittest -q v1252_v1261.test_model v1252_v1261.test_extension v1242_v1251.test_model v1232_v1241.test_model v1232_v1241.test_extension v1222_v1231.test_model v1212_v1221.test_model v1202_v1211.test_model v1192_v1201.test_model v1182_v1191.test_model"
+        "python -m v1262_v1271.model",
+        "PYTHONPATH=.:/tmp/pchrun OPENBLAS_NUM_THREADS=1 python -Xfrozen_modules=off tools/execute_research_notebook.py v1262_v1271/reproduce.ipynb",
+        "python -m unittest -q v1262_v1271.test_model v1252_v1261.test_model v1252_v1261.test_extension v1242_v1251.test_model v1232_v1241.test_model v1232_v1241.test_extension v1222_v1231.test_model v1212_v1221.test_model v1202_v1211.test_model v1192_v1201.test_model v1182_v1191.test_model"
       ],
       "exit_codes": [
         0,
         0,
         0
       ],
-      "passed": 80,
+      "passed": 90,
       "batch_tests": 10,
       "python": "3.12.16",
       "numpy": "2.3.5",
       "scipy": "1.17.0",
       "seed": [
-        125261,
-        125262,
-        125263,
-        125264
+        126271,
+        126272
       ],
       "counts": {
-        "afterpulse_gates": 240000,
-        "phase_trials": 24000,
-        "recovery_gates": 140000
+        "arrival_draws": 180000,
+        "background_draws": 150000,
+        "chirp_grid": 20001
       },
       "ci": "not run",
       "notes": "Standalone batch: 10/10. Clean notebook emitted a network interface warning and exited 0.",
-      "regressions": 70,
+      "regressions": 80,
       "ipykernel": "7.4.0",
       "nbformat": "5.11.1",
       "notebook_matches": true
@@ -1254,36 +1260,34 @@
       "command": "python -m unittest -v v372_v381.test_model v382_v391.test_model v392_v401.test_model v402_v411.test_model v412_v421.test_model v422_v431.test_model v432_v441.test_model"
     },
     "latest_checkpoint": {
-      "parent": "122c8ca03edc3962221bcba9d48d95d62d45f34a",
+      "parent": "2829fee198b8616b36e9a93ea7607734ea681af2",
       "commands": [
-        "python -m v1252_v1261.model",
-        "PYTHONPATH=.:/tmp/pchrun OPENBLAS_NUM_THREADS=1 python -Xfrozen_modules=off tools/execute_research_notebook.py v1252_v1261/reproduce.ipynb",
-        "python -m unittest -q v1252_v1261.test_model v1252_v1261.test_extension v1242_v1251.test_model v1232_v1241.test_model v1232_v1241.test_extension v1222_v1231.test_model v1212_v1221.test_model v1202_v1211.test_model v1192_v1201.test_model v1182_v1191.test_model"
+        "python -m v1262_v1271.model",
+        "PYTHONPATH=.:/tmp/pchrun OPENBLAS_NUM_THREADS=1 python -Xfrozen_modules=off tools/execute_research_notebook.py v1262_v1271/reproduce.ipynb",
+        "python -m unittest -q v1262_v1271.test_model v1252_v1261.test_model v1252_v1261.test_extension v1242_v1251.test_model v1232_v1241.test_model v1232_v1241.test_extension v1222_v1231.test_model v1212_v1221.test_model v1202_v1211.test_model v1192_v1201.test_model v1182_v1191.test_model"
       ],
       "exit_codes": [
         0,
         0,
         0
       ],
-      "passed": 80,
+      "passed": 90,
       "batch_tests": 10,
       "python": "3.12.16",
       "numpy": "2.3.5",
       "scipy": "1.17.0",
       "seed": [
-        125261,
-        125262,
-        125263,
-        125264
+        126271,
+        126272
       ],
       "counts": {
-        "afterpulse_gates": 240000,
-        "phase_trials": 24000,
-        "recovery_gates": 140000
+        "arrival_draws": 180000,
+        "background_draws": 150000,
+        "chirp_grid": 20001
       },
       "ci": "not run",
       "notes": "Standalone batch: 10/10. Clean notebook emitted a network interface warning and exited 0.",
-      "regressions": 70,
+      "regressions": 80,
       "ipykernel": "7.4.0",
       "nbformat": "5.11.1",
       "notebook_matches": true
@@ -1724,9 +1728,9 @@
     "executed_jupyter_required": true
   },
   "remote_verification": {
-    "source_main_sha": "122c8ca03edc3962221bcba9d48d95d62d45f34a",
-    "source_latest_completed_version": "v12.51",
-    "source_first_unfinished_version": "v12.55"
+    "source_main_sha": "2829fee198b8616b36e9a93ea7607734ea681af2",
+    "source_latest_completed_version": "v12.61",
+    "source_first_unfinished_version": "v12.62"
   },
   "publication_provenance": {
     "v6.72-v6.81": [

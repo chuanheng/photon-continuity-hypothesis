@@ -199,3 +199,7 @@ An open-path bare phase changes under a gauge transformation and is restored onl
 In v12.32–v12.41 an ordinary coherent material memory restores an optical echo despite complete first-pass dephasing. Trace-preserving controls span 13 of 16 single-slot qubit Choi directions. A finite shared-mixture model has a calibrated separation margin of 0.055 that vanishes when mixture weights vary by setting. A standard Kerr interaction evades one-photon calibration. These are conditional protocol constraints and synthetic counterexamples.
 
 In v12.42–v12.51 a passive coherent loss port restores unit amplitude, whereas a refreshed thermal port does not. Detector dead time, imperfect reset, setting carryover, finite local oscillators and inconsistent click normalization each change the interpretation of proposed memory observables. Ordinary two-rate decay accounts for a held-out single-rate fit error. These finite synthetic cases supply constraints on experimental attribution.
+
+### v12.52–v12.61
+
+普通两模寿命权重变化给出 0.09772 对 0.34592 的延迟读出，匹配权重后重拟合精度约 10⁻¹⁶。计数尾率因校准区间从 0.00585 升至 0.30436。 以上证据来自条件推导和合成计算。

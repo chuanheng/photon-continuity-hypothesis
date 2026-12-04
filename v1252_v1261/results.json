@@ -19,5 +19,78 @@
     "tau_fit": 2.012944609395916,
     "max_profile_residual": 0.002748331827157835,
     "max_step_residual": 0.36339999999999995
+  },
+  "lifetime_transfer": {
+    "delay": 4,
+    "transferred": 0.09772223896274777,
+    "observed": 0.34591522142472925,
+    "early_fit_weights": [
+      0.2500000000000006,
+      0.7499999999999996
+    ],
+    "holdout_error": 1.6653345369377348e-16
+  },
+  "empty_gate_afterpulse": {
+    "gates_per_delay": 30000,
+    "rates": [
+      0.052366666666666666,
+      0.03136666666666667,
+      0.020533333333333334,
+      0.0126,
+      0.008533333333333334,
+      0.005933333333333333,
+      0.004266666666666667,
+      0.0026
+    ],
+    "theory": [
+      0.05042540787145666,
+      0.03137149458312796,
+      0.019814711986250635,
+      0.012805169013611159,
+      0.008553666290132081,
+      0.0059749995384902575,
+      0.004410959092437909,
+      0.003462320608876537
+    ],
+    "max_error": 0.0019412587952100033,
+    "quiet": 0.002
+  },
+  "spectral_crosstalk": {
+    "reference_flip": 0.022000000000000002,
+    "signal_flip": 0.10600000000000001,
+    "inferred_with_reference": 0.6813389121338912,
+    "inferred_matched": 0.72,
+    "true": 0.72
+  },
+  "coherent_control_budget": {
+    "worst_intensity": 0.0081,
+    "incoherent_sum": 0.0029,
+    "triangle_error": 0.0
+  },
+  "composite_count_likelihood": {
+    "trials": 40,
+    "observed": 8,
+    "nominal_tail": 0.005849604636939305,
+    "worst_tail": 0.30435982560658825,
+    "fitted_null": 0.15999405037347833,
+    "analytic_null": 0.16,
+    "likelihood_ratio": 0.44772631418371134
+  },
+  "chronological_holdout": {
+    "fixed_rmse": 0.024919871588754226,
+    "linear_error": 1.3877787807814457e-17,
+    "heldout": [
+      0.041,
+      0.047,
+      0.053000000000000005,
+      0.059000000000000004
+    ]
+  },
+  "blind_phase_scan": {
+    "repeats": 24000,
+    "candidates": 12,
+    "reused_rate": 0.46270833333333333,
+    "frozen_rate": 0.052,
+    "reused_exact": 0.45963991233736334
   }
 }

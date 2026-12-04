@@ -2,6 +2,7 @@
 import json
 import numpy as np
 from scipy.optimize import curve_fit
+from .extension import run_extension
 
 SEED = 125261
 
@@ -53,7 +54,8 @@ def detector_recovery():
 
 
 def run():
-    return {model.__name__: model() for model in (bypass_bound, common_phase_reference, detector_recovery)}
+    baseline = {model.__name__: model() for model in (bypass_bound, common_phase_reference, detector_recovery)}
+    return {**baseline, **run_extension()}
 
 
 if __name__ == "__main__":

@@ -1,0 +1,25 @@
+{
+  "parent": "94aeb1f12640cd93249b3f4cc26d1c4718e7bf3b",
+  "commands": [
+    "python -m v1292_v1301.model",
+    "python -m unittest -q v1292_v1301.test_model v1282_v1291.test_model v1272_v1281.test_model v1272_v1281.test_extension v1262_v1271.test_model v1252_v1261.test_model v1252_v1261.test_extension v1242_v1251.test_model v1232_v1241.test_model v1232_v1241.test_extension v1222_v1231.test_model v1212_v1221.test_model v1202_v1211.test_model v1192_v1201.test_model v1182_v1191.test_model"
+  ],
+  "exit_codes": [
+    0,
+    0
+  ],
+  "passed": 113,
+  "batch_tests": 3,
+  "regressions": 110,
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "seed": [
+    129201
+  ],
+  "counts": {
+    "day_simulations": 10000
+  },
+  "ci": "not run",
+  "notes": "Partial checkpoint only; seven rounds and full notebook pending."
+}

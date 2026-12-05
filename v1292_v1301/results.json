@@ -1,0 +1,27 @@
+{
+  "audit_missing": {
+    "missing": 200,
+    "audited": 60,
+    "zero_positive_max": 8,
+    "maximum_noncoverage": 0.037254616578727924,
+    "next_value_zero_probability": 0.037254616578727924,
+    "fallback_for_positive_audit": 200
+  },
+  "shared_error_interval": {
+    "naive": 0.05818181818181818,
+    "interval": [
+      0.05284403669724771,
+      0.10666666666666666
+    ],
+    "compatible_shared_cov": 0.026999999999999996,
+    "compatible_slope": 0.08
+  },
+  "day_as_cluster": {
+    "replications": 10000,
+    "days": 8,
+    "blocks_per_day": 4,
+    "gates_per_block": 6,
+    "coverage_block": 0.6935,
+    "coverage_day": 0.9522
+  }
+}

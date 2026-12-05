@@ -1,0 +1,99 @@
+{
+  "missing_binary": {
+    "complete_case": 0.04000000000000001,
+    "min": -0.046400000000000254,
+    "max": 0.15360000000000007,
+    "missing_mass": 0.20000000000000007
+  },
+  "replicated_reset_measurement": {
+    "n": 200000,
+    "naive": 0.045720464010082305,
+    "replicate": 0.08019246556431259,
+    "with_shared_error": 0.058364118186238934,
+    "truth": 0.08
+  },
+  "block_hysteresis_randomization": {
+    "n": 40000,
+    "fixed": 0.010000000000000002,
+    "average_randomized": -2.1500000000000008e-05,
+    "average_with_label_carry": 0.011978499999999998
+  },
+  "block_coverage": {
+    "nrep": 16000,
+    "blocks": 12,
+    "repeats_per_block": 8,
+    "coverage_naive": 0.5620625,
+    "coverage_blocks": 0.949125
+  },
+  "calibrated_gate_bounds": {
+    "lo": [
+      0.01,
+      0.015476190476190478,
+      0.02444444444444445
+    ],
+    "hi": [
+      0.01846153846153846,
+      0.02428571428571429,
+      0.04027777777777779
+    ],
+    "combined": [
+      0.017071428571428574,
+      0.02791849816849817
+    ],
+    "point_plugin": 0.02375
+  },
+  "blind_instrument_migration": {
+    "src": [
+      0.9631051378159268,
+      0.8163066756642643
+    ],
+    "target": [
+      0.9461944842320269,
+      0.7152995304445241
+    ],
+    "max_migration_bias": 0.10100714521974019
+  },
+  "control_rank_after_stratification": {
+    "baseline_rank": 1,
+    "aux_rank": 2,
+    "uncontrolled_aux_rank": 1,
+    "identical_baseline_residual": 0.0,
+    "swap_aux_mismatch": 0.024649999999999995
+  },
+  "convex_instrument_envelope": {
+    "cases": [
+      {
+        "thirdmax": 0.012,
+        "residual": 0.00605238095238095,
+        "witness": [
+          0.025761904761904757,
+          0.05014285714285714,
+          0.012
+        ]
+      },
+      {
+        "thirdmax": 0.06,
+        "residual": 0.0,
+        "witness": [
+          0.020259740259740255,
+          0.03363636363636364,
+          0.028506493506493508
+        ]
+      }
+    ]
+  },
+  "effective_independent_blocks": {
+    "total_gates": 120,
+    "full_cluster_n": 6,
+    "perfectly_correlated_eff": 3.1858407079646023,
+    "variance_ratio": 37.66666666666666,
+    "max_cluster_weight": 0.5
+  },
+  "two_stage_error_allocation": {
+    "n": 200000,
+    "calibration_failure_rate": 0.0203,
+    "wrong_type1": 0.069985,
+    "corrected_type1": 0.049145,
+    "union_bound": 0.05
+  }
+}

@@ -18,5 +18,146 @@
     "full_rank": 4,
     "joint_prediction_error": 0.015000000000000013,
     "joint_interaction": -0.015000000000000003
+  },
+  "independent_resets": {
+    "independent_rank": 4,
+    "tied_rank": 2,
+    "additive_max_error": 0.003813706773574628,
+    "fitted": [
+      0.039999999999999994,
+      0.03500000000000002,
+      0.04500000000000001,
+      -0.020000000000000035
+    ],
+    "nominal_interaction": -0.01198200000000002,
+    "fitted_max_error": 3.469446951953614e-17
+  },
+  "reset_conditioning": {
+    "draws": 20000,
+    "cases": [
+      {
+        "contrast": 0.8,
+        "condition": 10.3288084108815,
+        "analytic_sd": 0.0015624999999999999,
+        "simulated_sd": 0.001557469901726746
+      },
+      {
+        "contrast": 0.08,
+        "condition": 1892.860371699027,
+        "analytic_sd": 0.15625000000000094,
+        "simulated_sd": 0.15574699017267557
+      }
+    ]
+  },
+  "correlated_certificate": {
+    "cases": [
+      {
+        "rho": 0.75,
+        "sd": 0.005656854249492379,
+        "half_width_95": 0.011087230594797421
+      },
+      {
+        "rho": 0.0,
+        "sd": 0.01131370849898476,
+        "half_width_95": 0.022174461189594846
+      },
+      {
+        "rho": -0.75,
+        "sd": 0.014966629547095765,
+        "half_width_95": 0.02933405488226072
+      }
+    ],
+    "deterministic_bound": 0.016
+  },
+  "heldout_clock": {
+    "matched_tau": 2.3189590524142827,
+    "calibration_mismatch": 0.0,
+    "hold_times": [
+      4.0,
+      7.0,
+      10.0
+    ],
+    "observed": [
+      0.2248602349562282,
+      0.11510344402858107,
+      0.06693367296401752
+    ],
+    "predicted": [
+      0.17818875451421679,
+      0.04886979434786915,
+      0.013402960282841407
+    ],
+    "max_heldout_residual": 0.06623364968071191
+  },
+  "detector_transfer": {
+    "source": 0.0144,
+    "target": 0.03191,
+    "transported": 0.03191,
+    "marginal_error": 0.01751,
+    "conditional_shift_error": 0.0048000000000000004,
+    "max_weight": 5.0
+  },
+  "profile_safe_margin": {
+    "cases": [
+      {
+        "ordinary_upper": 0.025,
+        "interval": [
+          0.011499999999999996,
+          0.04882352941176471
+        ],
+        "minimum_witness": [
+          0.025,
+          0.025,
+          0.011499999999999996
+        ]
+      },
+      {
+        "ordinary_upper": 0.05,
+        "interval": [
+          0.0,
+          0.04882352941176471
+        ],
+        "minimum_witness": [
+          0.019772727272727275,
+          0.03806818181818182,
+          0.0
+        ]
+      }
+    ],
+    "tolerance": [
+      0.004,
+      0.004
+    ]
+  },
+  "confirmation_power": {
+    "cases": [
+      {
+        "n": 48,
+        "critical": 0.02324485026446947,
+        "robust_power": 0.2014190549752814,
+        "simulated_power": 0.19957,
+        "nominal_power": 0.892862849096758,
+        "simulated_type1_at_bound": 0.04982
+      },
+      {
+        "n": 192,
+        "critical": 0.016122425132234733,
+        "robust_power": 0.4887222579911724,
+        "simulated_power": 0.48734,
+        "nominal_power": 0.9999817549579639,
+        "simulated_type1_at_bound": 0.04982
+      },
+      {
+        "n": 768,
+        "critical": 0.012561212566117367,
+        "robust_power": 0.9438916318085867,
+        "simulated_power": 0.94386,
+        "nominal_power": 1.0,
+        "simulated_type1_at_bound": 0.04982
+      }
+    ],
+    "draws": 100000,
+    "effect": 0.025,
+    "bias_bound": 0.009
   }
 }

@@ -3,16 +3,16 @@
   "project": "Photon Continuity Hypothesis",
   "repository": "chuanheng/photon-continuity-hypothesis",
   "default_branch": "main",
-  "reviewed_on": "2026-12-04",
-  "checkpoint_kind": "partial_batch",
-  "research_base_commit_sha": "3944da1f68512b50693b61673ca696232337b3da",
-  "latest_completed_version": "v12.71",
-  "latest_completed_version_evidence": "v1262_v1271/README.md",
+  "reviewed_on": "2026-12-05",
+  "checkpoint_kind": "complete_batch",
+  "research_base_commit_sha": "e1d01b67db157cf0355a58e00dcbd4fb3239c0da",
+  "latest_completed_version": "v12.81",
+  "latest_completed_version_evidence": "v1272_v1281/README.md",
   "next_batch": {
-    "first_version": "v12.72",
-    "last_version": "v12.81",
-    "first_unfinished_version": "v12.75",
-    "status": "partial_v12.72-v12.74_verified",
+    "first_version": "v12.82",
+    "last_version": "v12.91",
+    "first_unfinished_version": "v12.82",
+    "status": "planned",
     "roadmap": "docs/research_roadmap.md"
   },
   "completed_batches": [
@@ -939,6 +939,14 @@
       "index": "v1262_v1271/README.md",
       "notebook": "v1262_v1271/reproduce.ipynb",
       "verification": "v1262_v1271/verification.json"
+    },
+    {
+      "first_version": "v12.72",
+      "last_version": "v12.81",
+      "source_parent_sha": "e1d01b67db157cf0355a58e00dcbd4fb3239c0da",
+      "index": "v1272_v1281/README.md",
+      "notebook": "v1272_v1281/reproduce.ipynb",
+      "verification": "v1272_v1281/verification.json"
     }
   ],
   "early_history": {
@@ -961,8 +969,8 @@
     "open_questions": [
       {
         "versions": [
-          "v12.72",
-          "v12.81"
+          "v12.82",
+          "v12.91"
         ],
         "status": "planned",
         "roadmap": "docs/research_roadmap.md"
@@ -1215,37 +1223,40 @@
     },
     "github_combined_status": "no_reported_statuses_at_research_base",
     "current_batch": {
-      "parent": "2829fee198b8616b36e9a93ea7607734ea681af2",
+      "parent": "e1d01b67db157cf0355a58e00dcbd4fb3239c0da",
       "commands": [
-        "python -m v1262_v1271.model",
-        "PYTHONPATH=.:/tmp/pchrun OPENBLAS_NUM_THREADS=1 python -Xfrozen_modules=off tools/execute_research_notebook.py v1262_v1271/reproduce.ipynb",
-        "python -m unittest -q v1262_v1271.test_model v1252_v1261.test_model v1252_v1261.test_extension v1242_v1251.test_model v1232_v1241.test_model v1232_v1241.test_extension v1222_v1231.test_model v1212_v1221.test_model v1202_v1211.test_model v1192_v1201.test_model v1182_v1191.test_model"
+        "python -m v1272_v1281.model",
+        "PYTHONPATH=.:/tmp/pch-deps OPENBLAS_NUM_THREADS=1 python -Xfrozen_modules=off tools/execute_research_notebook.py v1272_v1281/reproduce.ipynb",
+        "python -m unittest -q v1272_v1281.test_model v1272_v1281.test_extension v1262_v1271.test_model v1252_v1261.test_model v1252_v1261.test_extension v1242_v1251.test_model v1232_v1241.test_model v1232_v1241.test_extension v1222_v1231.test_model v1212_v1221.test_model v1202_v1211.test_model v1192_v1201.test_model v1182_v1191.test_model",
+        "python -m unittest -q v1272_v1281.test_model v1272_v1281.test_extension"
       ],
       "exit_codes": [
         0,
         0,
+        0,
         0
       ],
-      "passed": 90,
+      "passed": 100,
       "batch_tests": 10,
+      "regressions": 90,
       "python": "3.12.16",
       "numpy": "2.3.5",
       "scipy": "1.17.0",
-      "seed": [
-        126271,
-        126272
-      ],
-      "counts": {
-        "arrival_draws": 180000,
-        "background_draws": 150000,
-        "chirp_grid": 20001
-      },
-      "ci": "not run",
-      "notes": "Standalone batch: 10/10. Clean notebook emitted a network interface warning and exited 0.",
-      "regressions": 80,
       "ipykernel": "7.4.0",
       "nbformat": "5.11.1",
-      "notebook_matches": true
+      "seed": [
+        127281,
+        127282,
+        127283
+      ],
+      "counts": {
+        "delay_draws": 120000,
+        "conditioning_draws": 20000,
+        "power_draws": 100000
+      },
+      "ci": "not run",
+      "notebook_matches": true,
+      "notes": "Clean notebook emitted nonfatal IPython path and interface warnings; model, notebook and 100 selected tests ran. Full legacy suite not rerun."
     },
     "latest_six_batches": {
       "command": "python -m unittest -v v372_v381.test_model v382_v391.test_model v392_v401.test_model v402_v411.test_model v412_v421.test_model v422_v431.test_model",
@@ -1260,32 +1271,47 @@
       "command": "python -m unittest -v v372_v381.test_model v382_v391.test_model v392_v401.test_model v402_v411.test_model v412_v421.test_model v422_v431.test_model v432_v441.test_model"
     },
     "latest_checkpoint": {
-      "parent": "3944da1f68512b50693b61673ca696232337b3da",
+      "parent": "e1d01b67db157cf0355a58e00dcbd4fb3239c0da",
       "commands": [
         "python -m v1272_v1281.model",
-        "python -m unittest -q v1272_v1281.test_model v1262_v1271.test_model v1252_v1261.test_model v1252_v1261.test_extension v1242_v1251.test_model v1232_v1241.test_model v1232_v1241.test_extension v1222_v1231.test_model v1212_v1221.test_model v1202_v1211.test_model v1192_v1201.test_model v1182_v1191.test_model"
+        "PYTHONPATH=.:/tmp/pch-deps OPENBLAS_NUM_THREADS=1 python -Xfrozen_modules=off tools/execute_research_notebook.py v1272_v1281/reproduce.ipynb",
+        "python -m unittest -q v1272_v1281.test_model v1272_v1281.test_extension v1262_v1271.test_model v1252_v1261.test_model v1252_v1261.test_extension v1242_v1251.test_model v1232_v1241.test_model v1232_v1241.test_extension v1222_v1231.test_model v1212_v1221.test_model v1202_v1211.test_model v1192_v1201.test_model v1182_v1191.test_model",
+        "python -m unittest -q v1272_v1281.test_model v1272_v1281.test_extension"
       ],
       "exit_codes": [
         0,
+        0,
+        0,
         0
       ],
-      "passed": 93,
-      "batch_tests": 3,
+      "passed": 100,
+      "batch_tests": 10,
+      "regressions": 90,
       "python": "3.12.16",
       "numpy": "2.3.5",
       "scipy": "1.17.0",
+      "ipykernel": "7.4.0",
+      "nbformat": "5.11.1",
       "seed": [
-        127281
+        127281,
+        127282,
+        127283
       ],
       "counts": {
-        "delay_draws": 120000
+        "delay_draws": 120000,
+        "conditioning_draws": 20000,
+        "power_draws": 100000
       },
       "ci": "not run",
-      "notes": "部分恢复点。余下七轮与整批笔记本待实跑。首次打包误用完整批次校验，因没有笔记本退出 1。修正为部分状态后重新核对模型、JSON 与首个未完成版本。",
-      "regressions": 90
+      "notebook_matches": true,
+      "notes": "Clean notebook emitted nonfatal IPython path and interface warnings; model, notebook and 100 selected tests ran. Full legacy suite not rerun."
     }
   },
   "commit_history": [
+    {
+      "sha": "e1d01b67db157cf0355a58e00dcbd4fb3239c0da",
+      "role": "verified v12.72–v12.74 remote parent of completed v12.72–v12.81"
+    },
     {
       "sha": "bddef958001083621f580b016f1abd1614c352fc",
       "role": "remote verified complete v12.22-v12.31 and partial checkpoint parent"
@@ -1712,7 +1738,7 @@
     }
   ],
   "checkpoint_commit_location": "Containing main commit",
-  "previous_research_base_commit_sha": "44eb87750735933d4aca9db1774827a0828ab9e0",
+  "previous_research_base_commit_sha": "3944da1f68512b50693b61673ca696232337b3da",
   "workflow": {
     "rounds_per_checkpoint": 10,
     "target_rounds_per_run": 20,
@@ -1720,9 +1746,9 @@
     "executed_jupyter_required": true
   },
   "remote_verification": {
-    "source_main_sha": "3944da1f68512b50693b61673ca696232337b3da",
+    "source_main_sha": "e1d01b67db157cf0355a58e00dcbd4fb3239c0da",
     "source_latest_completed_version": "v12.71",
-    "source_first_unfinished_version": "v12.72"
+    "source_first_unfinished_version": "v12.75"
   },
   "publication_provenance": {
     "v6.72-v6.81": [
@@ -1737,28 +1763,5 @@
       "f8dd632",
       "31dd2bbb4f8f99880b8f692cfa2a45dee2fb1a06"
     ]
-  },
-  "partial_checkpoint": {
-    "first_version": "v12.72",
-    "last_completed_version": "v12.74",
-    "first_unfinished_version": "v12.75",
-    "remaining": [
-      "v12.75",
-      "v12.76",
-      "v12.77",
-      "v12.78",
-      "v12.79",
-      "v12.80",
-      "v12.81"
-    ],
-    "source_parent_sha": "3944da1f68512b50693b61673ca696232337b3da",
-    "index": "v1272_v1281/README.md",
-    "verification": "v1272_v1281/verification.json",
-    "seeds": [
-      127281
-    ],
-    "passed": 93,
-    "notebook_required_at_full_batch": true,
-    "notes": "部分恢复点。余下七轮与整批笔记本待实跑。首次打包误用完整批次校验，因没有笔记本退出 1。修正为部分状态后重新核对模型、JSON 与首个未完成版本。"
   }
 }

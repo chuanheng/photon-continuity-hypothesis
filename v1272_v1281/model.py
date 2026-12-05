@@ -1,6 +1,7 @@
 """Independent calibration checks for phase transfer, quadrature drift and rearming."""
 import json
 import numpy as np
+from . import extension
 
 SEED = 127281
 
@@ -45,7 +46,11 @@ def rearm_rank():
 
 
 def run():
-    return {m.__name__:m() for m in (phase_transfer,phase_cycle,rearm_rank)}
+    models = (phase_transfer, phase_cycle, rearm_rank, extension.independent_resets,
+              extension.reset_conditioning, extension.correlated_certificate,
+              extension.heldout_clock, extension.detector_transfer,
+              extension.profile_safe_margin, extension.confirmation_power)
+    return {m.__name__: m() for m in models}
 
 
 if __name__ == "__main__":

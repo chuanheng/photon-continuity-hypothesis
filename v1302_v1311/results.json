@@ -1,0 +1,43 @@
+{
+  "rank_with_calibration_error": {
+    "cases": [
+      {
+        "nominal_smin": 0.05,
+        "robust_smin": 0,
+        "main_bound": 0.08,
+        "observed_norm": 0.0,
+        "witness_effect": 0.08
+      },
+      {
+        "nominal_smin": 0.25,
+        "robust_smin": 0.19,
+        "main_bound": 0.042105263157894736,
+        "observed_norm": 0.008,
+        "witness_effect": 0.042105263157894736
+      }
+    ],
+    "transfer_radius": 0.06
+  },
+  "antisymmetric_phase": {
+    "uncalibrated_bias": 0.006626158631532225,
+    "calibrated_bias": 4.9065389333867974e-18,
+    "amplitude_only_bias": 0.00538769249765612
+  },
+  "saturated_reference": {
+    "main": 0.045,
+    "nonlinear_reference": 0.009997532108480275,
+    "naive_linear_upper": 0.0099,
+    "inverse_upper": 0.026466524123622517,
+    "crossing": true,
+    "larger_ceiling": 0.0105
+  },
+  "simultaneous_rank_score": {
+    "replications": 30000,
+    "calibration": 19,
+    "joint": 0.9508333333333333,
+    "separate": 0.8573333333333333,
+    "separate_theory": 0.8573749999999999,
+    "shifted": 0.8601,
+    "shifted_scale": 1.55
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "parent": "c0e4c2775ab02315834e289fceaf299548f0766d",
+  "commands": [
+    "OPENBLAS_NUM_THREADS=1 python -m v1302_v1311.model > /tmp/v1305_again.json",
+    "cmp /tmp/v1305_again.json v1302_v1311/results.json",
+    "OPENBLAS_NUM_THREADS=1 python -m unittest -q v1302_v1311.test_model v1292_v1301.test_model v1282_v1291.test_model v1272_v1281.test_model v1272_v1281.test_extension v1262_v1271.test_model v1252_v1261.test_model v1252_v1261.test_extension v1242_v1251.test_model v1232_v1241.test_model v1232_v1241.test_extension v1222_v1231.test_model v1212_v1221.test_model v1202_v1211.test_model v1192_v1201.test_model v1182_v1191.test_model"
+  ],
+  "exit_codes": [
+    0,
+    0,
+    0
+  ],
+  "passed": 124,
+  "batch_tests": 4,
+  "regressions": 120,
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "seed": [
+    130205
+  ],
+  "counts": {
+    "joint_rank_replications": 30000
+  },
+  "ci": "not run",
+  "notes": "Partial checkpoint. Output verified byte-for-byte; six rounds and whole-batch notebook and internal review pending. Selected tests only."
+}

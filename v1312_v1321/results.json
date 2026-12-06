@@ -1,0 +1,48 @@
+{
+  "pilot_bandwidth_mismatch": {
+    "pilot_signal": [
+      0.9966320917351343,
+      0.4707348244193647
+    ],
+    "theory": [
+      0.9966320917351347,
+      0.47073482441934006
+    ],
+    "gap": 0.5258972673157696
+  },
+  "herald_audit": {
+    "case_a": [
+      0.42000000000000004,
+      0.08964285714285712,
+      0.06725
+    ],
+    "case_b": [
+      0.42000000000000004,
+      0.05480952380952381,
+      0.06725
+    ],
+    "postselected_gap": 0.03483333333333331,
+    "transported_propensity_gap": 0.016683333333333328,
+    "unconditional_gap": 0.0,
+    "full_support_min": 0.2
+  },
+  "allocate_noise_budget": {
+    "main_opt": 26,
+    "reference_opt": 94,
+    "equal_se": 0.0121833219334192,
+    "optimal_se": 0.010589343993813434,
+    "continuous_main": 25.86206896551724
+  },
+  "randomized_reset_order": {
+    "ab": 0.614,
+    "ba": 0.134,
+    "analytic_gap": 0.48,
+    "randomized_gap": 0.47909246768162383,
+    "column_sums": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ]
+  }
+}

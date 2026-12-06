@@ -1,8 +1,8 @@
 {
-  "parent": "aa81befce8ec7b209e477b3fcd080bdea1d07afc",
+  "parent": "0dac22826944f6f70453f5a3d44115fbfd09b05c",
   "commands": [
-    "OPENBLAS_NUM_THREADS=1 python -m v1312_v1321.model > /tmp/v1315_again.json",
-    "cmp /tmp/v1315_again.json v1312_v1321/results.json",
+    "OPENBLAS_NUM_THREADS=1 python -m v1312_v1321.model > v1312_v1321/results.json",
+    "PYTHONPATH=.:/tmp/pch-dec6d-deps OPENBLAS_NUM_THREADS=1 python -Xfrozen_modules=off tools/execute_research_notebook.py v1312_v1321/reproduce.ipynb",
     "OPENBLAS_NUM_THREADS=1 python -m unittest -q v1312_v1321.test_model v1302_v1311.test_model v1292_v1301.test_model v1282_v1291.test_model v1272_v1281.test_model v1272_v1281.test_extension v1262_v1271.test_model v1252_v1261.test_model v1252_v1261.test_extension v1242_v1251.test_model v1232_v1241.test_model v1232_v1241.test_extension v1222_v1231.test_model v1212_v1221.test_model v1202_v1211.test_model v1192_v1201.test_model v1182_v1191.test_model"
   ],
   "exit_codes": [
@@ -10,19 +10,25 @@
     0,
     0
   ],
-  "passed": 134,
-  "batch_tests": 4,
+  "passed": 140,
+  "batch_tests": 10,
   "regressions": 130,
   "python": "3.12.16",
   "numpy": "2.3.5",
   "scipy": "1.17.0",
   "seed": [
-    131215
+    131215,
+    131621
   ],
   "counts": {
-    "spectral_grid": 30001,
-    "order_trials": 50000
+    "spectral_quadrature": 30001,
+    "order_trials": 50000,
+    "phase_grid": 6001,
+    "paired_trials": 150000
   },
   "ci": "not run",
-  "notes": "Partial checkpoint only. Repeat model output was byte-identical. Six rounds, notebook and internal review pending; CI not run."
+  "ipykernel": "7.4.0",
+  "nbformat": "5.11.1",
+  "notebook_matches": true,
+  "notes": "Clean notebook output matches stored data. Nonfatal IPython path/network warnings. Selected tests only; CI not run."
 }

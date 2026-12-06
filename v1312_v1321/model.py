@@ -1,6 +1,7 @@
 """v13.12–v13.15: synthetic optical and instrumental counterexamples."""
 import json
 import numpy as np
+from . import calibration as q
 
 SEED=131215
 
@@ -73,7 +74,8 @@ def randomized_reset_order():
 
 def run():
     return {f.__name__:f() for f in (pilot_bandwidth_mismatch,herald_audit,
-                                     allocate_noise_budget,randomized_reset_order)}
+                                     allocate_noise_budget,randomized_reset_order,q.spectral_support_bound,
+        q.finite_grid_alias,q.selection_interval,q.paired_reference_variance,q.relaxed_order,q.joint_residual_profile)}
 
 
 if __name__=='__main__':

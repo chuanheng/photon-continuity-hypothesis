@@ -44,5 +44,101 @@
       1.0,
       1.0
     ]
+  },
+  "spectral_support_bound": {
+    "calibrated_mass": 0.9,
+    "phase_envelope": 0.2,
+    "lower_overlap2": 0.6116177185597451,
+    "attained_overlap2": 0.6116177185597451,
+    "full_band_bound_overlap2": 0.9605304970014426
+  },
+  "finite_grid_alias": {
+    "knot_error": 1.2148054239561046e-31,
+    "midpoint_peak": 0.9,
+    "nearest_node_bound": 1.413716694115407,
+    "overlap2": 0.9025230470934342
+  },
+  "selection_interval": {
+    "point_gap": 0.0018508958964575661,
+    "gap_interval": [
+      -0.027766450879658414,
+      0.03053571428571429
+    ]
+  },
+  "paired_reference_variance": {
+    "cases": [
+      {
+        "rho": 0.75,
+        "paired_theory": 0.0007000000000000001,
+        "paired_empirical": 0.0006958090017855815,
+        "unpaired_empirical": 0.002504309657151883
+      },
+      {
+        "rho": -0.75,
+        "paired_theory": 0.0043,
+        "paired_empirical": 0.004282692497019328,
+        "unpaired_empirical": 0.002504309657151883
+      }
+    ],
+    "samples": 150000
+  },
+  "relaxed_order": {
+    "between": [
+      0.48,
+      0.5512500000000001,
+      0.6224999999999999
+    ],
+    "after": [
+      0.48,
+      0.23999999999999996,
+      -8.43769498715119e-18
+    ]
+  },
+  "joint_residual_profile": {
+    "cases": [
+      {
+        "ref_limit": 0.004,
+        "time_loss_limit": 0.025,
+        "min_template": 0.004999999999999998,
+        "witness": [
+          0.025,
+          0.0020000000000000005,
+          0.004999999999999998
+        ],
+        "fit": [
+          0.031,
+          0.0030000000000000005
+        ]
+      },
+      {
+        "ref_limit": 0.018,
+        "time_loss_limit": 0.025,
+        "min_template": 0.004999999999999998,
+        "witness": [
+          0.025,
+          0.0020000000000000005,
+          0.004999999999999998
+        ],
+        "fit": [
+          0.031,
+          0.0030000000000000005
+        ]
+      },
+      {
+        "ref_limit": 0.018,
+        "time_loss_limit": 0.045,
+        "min_template": 0.0,
+        "witness": [
+          0.028260869565217395,
+          0.00547826086956521,
+          0.0
+        ],
+        "fit": [
+          0.031,
+          0.003000000000000008
+        ]
+      }
+    ],
+    "tolerance": 0.002
   }
 }

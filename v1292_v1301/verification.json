@@ -1,25 +1,30 @@
 {
-  "parent": "94aeb1f12640cd93249b3f4cc26d1c4718e7bf3b",
+  "parent": "7066e8b059c8b372ae567a63b55e40a4df0cb5e6",
   "commands": [
-    "python -m v1292_v1301.model",
+    "python -m v1292_v1301.model > /tmp/v1295_again.json",
+    "cmp /tmp/v1295_again.json v1292_v1301/results.json",
     "python -m unittest -q v1292_v1301.test_model v1282_v1291.test_model v1272_v1281.test_model v1272_v1281.test_extension v1262_v1271.test_model v1252_v1261.test_model v1252_v1261.test_extension v1242_v1251.test_model v1232_v1241.test_model v1232_v1241.test_extension v1222_v1231.test_model v1212_v1221.test_model v1202_v1211.test_model v1192_v1201.test_model v1182_v1191.test_model"
   ],
   "exit_codes": [
     0,
+    0,
     0
   ],
-  "passed": 113,
-  "batch_tests": 3,
+  "passed": 114,
+  "batch_tests": 4,
   "regressions": 110,
   "python": "3.12.16",
   "numpy": "2.3.5",
   "scipy": "1.17.0",
   "seed": [
-    129201
+    129201,
+    129501
   ],
   "counts": {
-    "day_simulations": 10000
+    "day_simulations": 10000,
+    "negative_control_paths_per_split": 100000,
+    "negative_control_distinct_splits": 8
   },
   "ci": "not run",
-  "notes": "Partial checkpoint only; seven rounds and full notebook pending."
+  "notes": "Partial checkpoint; repeat output byte-for-byte equal. Six rounds, batch notebook and internal review pending. CI not run."
 }

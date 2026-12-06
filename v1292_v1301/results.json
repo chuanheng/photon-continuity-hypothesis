@@ -23,5 +23,109 @@
     "gates_per_block": 6,
     "coverage_block": 0.6935,
     "coverage_day": 0.9522
+  },
+  "negative_control": {
+    "paths_per_split": 100000,
+    "days": 8,
+    "day_sd": 0.02589160095474979,
+    "charts": [
+      "daily",
+      "ewma"
+    ],
+    "thresholds_independent": [
+      2.737090384230123,
+      1.0640412976779412
+    ],
+    "thresholds_correlated": [
+      2.699304991909547,
+      1.4169013082219832
+    ],
+    "iid_false_alarm": [
+      0.04838,
+      0.04947
+    ],
+    "correlated_unadjusted": [
+      0.04448,
+      0.19227
+    ],
+    "correlated_adjusted": [
+      0.04963,
+      0.04855
+    ],
+    "envelope_training_rhos": [
+      0.0,
+      0.25,
+      0.5
+    ],
+    "envelope_limits": [
+      2.7728506027923525,
+      1.4426498436640536
+    ],
+    "envelope_holdout": {
+      "0.0": [
+        0.04342,
+        0.00267
+      ],
+      "0.125": [
+        0.04292,
+        0.00703
+      ],
+      "0.25": [
+        0.04156,
+        0.01424
+      ],
+      "0.375": [
+        0.04222,
+        0.02719
+      ],
+      "0.5": [
+        0.04006,
+        0.04304
+      ]
+    },
+    "independent_sensitivity": {
+      "step": {
+        "power_at_3pp": [
+          0.29438,
+          0.65594
+        ],
+        "first_grid_amplitude_at_80pct": [
+          0.053,
+          0.036000000000000004
+        ]
+      },
+      "ramp": {
+        "power_at_3pp": [
+          0.14354,
+          0.30671
+        ],
+        "first_grid_amplitude_at_80pct": [
+          0.075,
+          0.054
+        ]
+      }
+    },
+    "correlated_sensitivity": {
+      "step": {
+        "power_at_3pp": [
+          0.25424,
+          0.35649
+        ],
+        "first_grid_amplitude_at_80pct": [
+          0.06,
+          0.052000000000000005
+        ]
+      },
+      "ramp": {
+        "power_at_3pp": [
+          0.13194,
+          0.17238
+        ],
+        "first_grid_amplitude_at_80pct": [
+          0.083,
+          0.076
+        ]
+      }
+    }
   }
 }

@@ -1,17 +1,17 @@
 {
-  "parent": "7066e8b059c8b372ae567a63b55e40a4df0cb5e6",
+  "parent": "f13c411f5ca210d644a98e35294e90b58601bb88",
   "commands": [
-    "python -m v1292_v1301.model > /tmp/v1295_again.json",
-    "cmp /tmp/v1295_again.json v1292_v1301/results.json",
-    "python -m unittest -q v1292_v1301.test_model v1282_v1291.test_model v1272_v1281.test_model v1272_v1281.test_extension v1262_v1271.test_model v1252_v1261.test_model v1252_v1261.test_extension v1242_v1251.test_model v1232_v1241.test_model v1232_v1241.test_extension v1222_v1231.test_model v1212_v1221.test_model v1202_v1211.test_model v1192_v1201.test_model v1182_v1191.test_model"
+    "OPENBLAS_NUM_THREADS=1 python -m v1292_v1301.model > v1292_v1301/results.json",
+    "PYTHONPATH=.:/tmp/pch-dec6b-deps OPENBLAS_NUM_THREADS=1 python -Xfrozen_modules=off tools/execute_research_notebook.py v1292_v1301/reproduce.ipynb",
+    "OPENBLAS_NUM_THREADS=1 python -m unittest -q v1292_v1301.test_model v1282_v1291.test_model v1272_v1281.test_model v1272_v1281.test_extension v1262_v1271.test_model v1252_v1261.test_model v1252_v1261.test_extension v1242_v1251.test_model v1232_v1241.test_model v1232_v1241.test_extension v1222_v1231.test_model v1212_v1221.test_model v1202_v1211.test_model v1192_v1201.test_model v1182_v1191.test_model"
   ],
   "exit_codes": [
     0,
     0,
     0
   ],
-  "passed": 114,
-  "batch_tests": 4,
+  "passed": 120,
+  "batch_tests": 10,
   "regressions": 110,
   "python": "3.12.16",
   "numpy": "2.3.5",
@@ -26,5 +26,8 @@
     "negative_control_distinct_splits": 8
   },
   "ci": "not run",
-  "notes": "Partial checkpoint; repeat output byte-for-byte equal. Six rounds, batch notebook and internal review pending. CI not run."
+  "notes": "First notebook run exited 1 comparing a Python tuple to its JSON array. Normalized the result through JSON and aligned BLAS thread counts. Clean rerun exited 0 and matched all stored outputs. IPython path/interface warnings were nonfatal. Selected tests only; CI not run.",
+  "ipykernel": "7.4.0",
+  "nbformat": "5.11.1",
+  "notebook_matches": true
 }

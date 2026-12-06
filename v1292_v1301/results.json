@@ -127,5 +127,50 @@
         ]
       }
     }
+  },
+  "blind_direction": {
+    "control": 0.0,
+    "main": 0.04,
+    "bound_one": 0.048,
+    "bound_two": 0.005
+  },
+  "bidirectional_injection": {
+    "one_sided": 0.52,
+    "symmetric": 0.4,
+    "even_curvature": 5.999999999999998,
+    "cubic_bias": 0.043999999999999984
+  },
+  "reset_transfer_joint": {
+    "shared": [
+      -0.002,
+      0.006000000000000004
+    ],
+    "separate": [
+      -0.019,
+      0.023000000000000003
+    ]
+  },
+  "spectral_tail_migration": {
+    "variance": 0.36,
+    "gaussian": [
+      0.9205746178983235,
+      0.6178020632152155
+    ],
+    "tail_case": [
+      0.9406569659740599,
+      0.9000303539138079
+    ],
+    "max_gap": 0.28222829069859245
+  },
+  "cumulative_deadtime_holdout": {
+    "calibration_ratio": 0.838709677419355,
+    "holdout_ratio": 0.5918367346938775,
+    "relative_error": 0.4171301446051171,
+    "corrected_flux_ratio": 0.9999999999999998
+  },
+  "supplementary_holdout": {
+    "calibration_residual": 0.0,
+    "extended_residual": 0.024000000000000014,
+    "blind_residual_after_third": 0.0
   }
 }

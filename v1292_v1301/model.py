@@ -3,6 +3,7 @@ import json
 import numpy as np
 from scipy.stats import hypergeom, t
 from .drift_control import negative_control
+from . import transfer_controls as x
 
 SEED=129201
 
@@ -45,7 +46,9 @@ def day_as_cluster():
 
 
 def run():
-    return {m.__name__:m() for m in (audit_missing,shared_error_interval,day_as_cluster,negative_control)}
+    return {m.__name__:m() for m in (audit_missing,shared_error_interval,day_as_cluster,negative_control,
+        x.blind_direction,x.bidirectional_injection,x.reset_transfer_joint,x.spectral_tail_migration,
+        x.cumulative_deadtime_holdout,x.supplementary_holdout)}
 
 if __name__=='__main__':
     print(json.dumps(run(),indent=2))

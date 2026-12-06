@@ -39,3 +39,38 @@ class TestPartialAudit(unittest.TestCase):
         self.assertLess(correlated['power_at_3pp'][1], .4)
         self.assertGreater(x['correlated_sensitivity']['ramp']['first_grid_amplitude_at_80pct'][1],
                            correlated['first_grid_amplitude_at_80pct'][1])
+
+    def test_blind_direction(self):
+        x=self.x['blind_direction']
+        self.assertAlmostEqual(x['control'],0.)
+        self.assertAlmostEqual(x['main'],.04)
+        self.assertAlmostEqual(x['bound_one'],.048)
+        self.assertAlmostEqual(x['bound_two'],.005)
+
+    def test_bidirectional(self):
+        x=self.x['bidirectional_injection']
+        self.assertAlmostEqual(x['one_sided'],.52)
+        self.assertAlmostEqual(x['symmetric'],.4)
+        self.assertAlmostEqual(x['even_curvature'],6.)
+        self.assertAlmostEqual(x['cubic_bias'],.044)
+
+    def test_joint_calibration(self):
+        x=self.x['reset_transfer_joint']
+        for got,want in zip(x['shared']+x['separate'],[-.002,.006,-.019,.023]):
+            self.assertAlmostEqual(got,want)
+
+    def test_optical_tails(self):
+        x=self.x['spectral_tail_migration']
+        self.assertAlmostEqual(x['variance'],.36)
+        self.assertGreater(x['max_gap'],.28)
+
+    def test_deadtime_holdout(self):
+        x=self.x['cumulative_deadtime_holdout']
+        self.assertGreater(x['relative_error'],.4)
+        self.assertAlmostEqual(x['corrected_flux_ratio'],1.)
+
+    def test_linear_holdout(self):
+        x=self.x['supplementary_holdout']
+        self.assertAlmostEqual(x['calibration_residual'],0.)
+        self.assertAlmostEqual(x['extended_residual'],.024)
+        self.assertAlmostEqual(x['blind_residual_after_third'],0.)

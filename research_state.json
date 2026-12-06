@@ -4,15 +4,15 @@
   "repository": "chuanheng/photon-continuity-hypothesis",
   "default_branch": "main",
   "reviewed_on": "2026-12-06",
-  "checkpoint_kind": "partial_batch",
-  "research_base_commit_sha": "7066e8b059c8b372ae567a63b55e40a4df0cb5e6",
-  "latest_completed_version": "v12.91",
-  "latest_completed_version_evidence": "v1282_v1291/README.md",
+  "checkpoint_kind": "complete_batch",
+  "research_base_commit_sha": "f13c411f5ca210d644a98e35294e90b58601bb88",
+  "latest_completed_version": "v13.01",
+  "latest_completed_version_evidence": "v1292_v1301/README.md",
   "next_batch": {
-    "first_version": "v12.92",
-    "last_version": "v13.01",
-    "first_unfinished_version": "v12.96",
-    "status": "partial_v12.92-v12.95_verified",
+    "first_version": "v13.02",
+    "last_version": "v13.11",
+    "first_unfinished_version": "v13.02",
+    "status": "planned",
     "roadmap": "docs/research_roadmap.md"
   },
   "completed_batches": [
@@ -955,6 +955,14 @@
       "index": "v1282_v1291/README.md",
       "notebook": "v1282_v1291/reproduce.ipynb",
       "verification": "v1282_v1291/verification.json"
+    },
+    {
+      "first_version": "v12.92",
+      "last_version": "v13.01",
+      "source_parent_sha": "f13c411f5ca210d644a98e35294e90b58601bb88",
+      "index": "v1292_v1301/README.md",
+      "notebook": "v1292_v1301/reproduce.ipynb",
+      "verification": "v1292_v1301/verification.json"
     }
   ],
   "early_history": {
@@ -977,10 +985,10 @@
     "open_questions": [
       {
         "versions": [
-          "v12.92",
-          "v13.01"
+          "v13.02",
+          "v13.11"
         ],
-        "status": "partial_v12.92-v12.95_verified",
+        "status": "planned",
         "roadmap": "docs/research_roadmap.md"
       }
     ],
@@ -1231,69 +1239,19 @@
     },
     "github_combined_status": "no_reported_statuses_at_research_base",
     "current_batch": {
-      "parent": "cf42baa8ec4778fc3380ee62ba7b051240b1ce4d",
+      "parent": "f13c411f5ca210d644a98e35294e90b58601bb88",
       "commands": [
-        "python -m v1282_v1291.model",
-        "PYTHONPATH=.:/tmp/pch-deps OPENBLAS_NUM_THREADS=1 python -Xfrozen_modules=off tools/execute_research_notebook.py v1282_v1291/reproduce.ipynb",
-        "python -m unittest -q v1282_v1291.test_model v1272_v1281.test_model v1272_v1281.test_extension v1262_v1271.test_model v1252_v1261.test_model v1252_v1261.test_extension v1242_v1251.test_model v1232_v1241.test_model v1232_v1241.test_extension v1222_v1231.test_model v1212_v1221.test_model v1202_v1211.test_model v1192_v1201.test_model v1182_v1191.test_model",
-        "python -m unittest -q v1282_v1291.test_model"
+        "OPENBLAS_NUM_THREADS=1 python -m v1292_v1301.model > v1292_v1301/results.json",
+        "PYTHONPATH=.:/tmp/pch-dec6b-deps OPENBLAS_NUM_THREADS=1 python -Xfrozen_modules=off tools/execute_research_notebook.py v1292_v1301/reproduce.ipynb",
+        "OPENBLAS_NUM_THREADS=1 python -m unittest -q v1292_v1301.test_model v1282_v1291.test_model v1272_v1281.test_model v1272_v1281.test_extension v1262_v1271.test_model v1252_v1261.test_model v1252_v1261.test_extension v1242_v1251.test_model v1232_v1241.test_model v1232_v1241.test_extension v1222_v1231.test_model v1212_v1221.test_model v1202_v1211.test_model v1192_v1201.test_model v1182_v1191.test_model"
       ],
       "exit_codes": [
         0,
         0,
-        0,
         0
       ],
-      "passed": 110,
+      "passed": 120,
       "batch_tests": 10,
-      "regressions": 100,
-      "python": "3.12.16",
-      "numpy": "2.3.5",
-      "scipy": "1.17.0",
-      "ipykernel": "7.4.0",
-      "nbformat": "5.11.1",
-      "seed": [
-        128291,
-        128292,
-        128293,
-        128294
-      ],
-      "counts": {
-        "replicate_rows": 200000,
-        "randomized_orders": 40000,
-        "coverage_replications": 16000,
-        "error_replications": 200000
-      },
-      "ci": "not run",
-      "notebook_matches": true,
-      "notes": "Clean notebook emitted nonfatal IPython path and interface warnings; model, notebook and 110 selected tests ran. Full legacy suite not rerun."
-    },
-    "latest_six_batches": {
-      "command": "python -m unittest -v v372_v381.test_model v382_v391.test_model v392_v401.test_model v402_v411.test_model v412_v421.test_model v422_v431.test_model",
-      "ran": 60,
-      "passed": 60,
-      "exit_code": 0
-    },
-    "latest_seven_batches": {
-      "ran": 70,
-      "passed": 70,
-      "exit_code": 0,
-      "command": "python -m unittest -v v372_v381.test_model v382_v391.test_model v392_v401.test_model v402_v411.test_model v412_v421.test_model v422_v431.test_model v432_v441.test_model"
-    },
-    "latest_checkpoint": {
-      "parent": "7066e8b059c8b372ae567a63b55e40a4df0cb5e6",
-      "commands": [
-        "python -m v1292_v1301.model > /tmp/v1295_again.json",
-        "cmp /tmp/v1295_again.json v1292_v1301/results.json",
-        "python -m unittest -q v1292_v1301.test_model v1282_v1291.test_model v1272_v1281.test_model v1272_v1281.test_extension v1262_v1271.test_model v1252_v1261.test_model v1252_v1261.test_extension v1242_v1251.test_model v1232_v1241.test_model v1232_v1241.test_extension v1222_v1231.test_model v1212_v1221.test_model v1202_v1211.test_model v1192_v1201.test_model v1182_v1191.test_model"
-      ],
-      "exit_codes": [
-        0,
-        0,
-        0
-      ],
-      "passed": 114,
-      "batch_tests": 4,
       "regressions": 110,
       "python": "3.12.16",
       "numpy": "2.3.5",
@@ -1308,10 +1266,62 @@
         "negative_control_distinct_splits": 8
       },
       "ci": "not run",
-      "notes": "Partial checkpoint; repeat output byte-for-byte equal. Six rounds, batch notebook and internal review pending. CI not run."
+      "notes": "First notebook run exited 1 comparing a Python tuple to its JSON array. Normalized the result through JSON and aligned BLAS thread counts. Clean rerun exited 0 and matched all stored outputs. IPython path/interface warnings were nonfatal. Selected tests only; CI not run.",
+      "ipykernel": "7.4.0",
+      "nbformat": "5.11.1",
+      "notebook_matches": true
+    },
+    "latest_six_batches": {
+      "command": "python -m unittest -v v372_v381.test_model v382_v391.test_model v392_v401.test_model v402_v411.test_model v412_v421.test_model v422_v431.test_model",
+      "ran": 60,
+      "passed": 60,
+      "exit_code": 0
+    },
+    "latest_seven_batches": {
+      "ran": 70,
+      "passed": 70,
+      "exit_code": 0,
+      "command": "python -m unittest -v v372_v381.test_model v382_v391.test_model v392_v401.test_model v402_v411.test_model v412_v421.test_model v422_v431.test_model v432_v441.test_model"
+    },
+    "latest_checkpoint": {
+      "parent": "f13c411f5ca210d644a98e35294e90b58601bb88",
+      "commands": [
+        "OPENBLAS_NUM_THREADS=1 python -m v1292_v1301.model > v1292_v1301/results.json",
+        "PYTHONPATH=.:/tmp/pch-dec6b-deps OPENBLAS_NUM_THREADS=1 python -Xfrozen_modules=off tools/execute_research_notebook.py v1292_v1301/reproduce.ipynb",
+        "OPENBLAS_NUM_THREADS=1 python -m unittest -q v1292_v1301.test_model v1282_v1291.test_model v1272_v1281.test_model v1272_v1281.test_extension v1262_v1271.test_model v1252_v1261.test_model v1252_v1261.test_extension v1242_v1251.test_model v1232_v1241.test_model v1232_v1241.test_extension v1222_v1231.test_model v1212_v1221.test_model v1202_v1211.test_model v1192_v1201.test_model v1182_v1191.test_model"
+      ],
+      "exit_codes": [
+        0,
+        0,
+        0
+      ],
+      "passed": 120,
+      "batch_tests": 10,
+      "regressions": 110,
+      "python": "3.12.16",
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "seed": [
+        129201,
+        129501
+      ],
+      "counts": {
+        "day_simulations": 10000,
+        "negative_control_paths_per_split": 100000,
+        "negative_control_distinct_splits": 8
+      },
+      "ci": "not run",
+      "notes": "First notebook run exited 1 comparing a Python tuple to its JSON array. Normalized the result through JSON and aligned BLAS thread counts. Clean rerun exited 0 and matched all stored outputs. IPython path/interface warnings were nonfatal. Selected tests only; CI not run.",
+      "ipykernel": "7.4.0",
+      "nbformat": "5.11.1",
+      "notebook_matches": true
     }
   },
   "commit_history": [
+    {
+      "sha": "f13c411f5ca210d644a98e35294e90b58601bb88",
+      "role": "verified v12.92–v12.95, parent of complete v12.92–v13.01"
+    },
     {
       "sha": "7066e8b059c8b372ae567a63b55e40a4df0cb5e6",
       "role": "verified v12.92–v12.94, parent of v12.95 negative-control checkpoint"
@@ -1754,7 +1764,7 @@
     }
   ],
   "checkpoint_commit_location": "Containing main commit",
-  "previous_research_base_commit_sha": "94aeb1f12640cd93249b3f4cc26d1c4718e7bf3b",
+  "previous_research_base_commit_sha": "7066e8b059c8b372ae567a63b55e40a4df0cb5e6",
   "workflow": {
     "rounds_per_checkpoint": 10,
     "target_rounds_per_run": 20,
@@ -1762,9 +1772,9 @@
     "executed_jupyter_required": true
   },
   "remote_verification": {
-    "source_main_sha": "7066e8b059c8b372ae567a63b55e40a4df0cb5e6",
+    "source_main_sha": "f13c411f5ca210d644a98e35294e90b58601bb88",
     "source_latest_completed_version": "v12.91",
-    "source_first_unfinished_version": "v12.95"
+    "source_first_unfinished_version": "v12.96"
   },
   "publication_provenance": {
     "v6.72-v6.81": [
@@ -1779,28 +1789,5 @@
       "f8dd632",
       "31dd2bbb4f8f99880b8f692cfa2a45dee2fb1a06"
     ]
-  },
-  "partial_checkpoint": {
-    "first_version": "v12.92",
-    "last_completed_version": "v12.95",
-    "first_unfinished_version": "v12.96",
-    "remaining": [
-      "v12.96",
-      "v12.97",
-      "v12.98",
-      "v12.99",
-      "v13.00",
-      "v13.01"
-    ],
-    "source_parent_sha": "7066e8b059c8b372ae567a63b55e40a4df0cb5e6",
-    "index": "v1292_v1301/README.md",
-    "verification": "v1292_v1301/verification.json",
-    "seeds": [
-      129201,
-      129501
-    ],
-    "passed": 114,
-    "notebook_required_at_full_batch": true,
-    "notes": "Partial checkpoint; repeat output byte-for-byte equal. Six rounds, batch notebook and internal review pending. CI not run."
   }
 }

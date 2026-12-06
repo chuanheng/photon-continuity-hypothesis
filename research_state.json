@@ -4,15 +4,15 @@
   "repository": "chuanheng/photon-continuity-hypothesis",
   "default_branch": "main",
   "reviewed_on": "2026-12-06",
-  "checkpoint_kind": "partial_batch",
-  "research_base_commit_sha": "c0e4c2775ab02315834e289fceaf299548f0766d",
-  "latest_completed_version": "v13.01",
-  "latest_completed_version_evidence": "v1292_v1301/README.md",
+  "checkpoint_kind": "complete_batch",
+  "research_base_commit_sha": "038032c65c26d92754bf6f86db4fe8ca2b757507",
+  "latest_completed_version": "v13.11",
+  "latest_completed_version_evidence": "v1302_v1311/README.md",
   "next_batch": {
-    "first_version": "v13.02",
-    "last_version": "v13.11",
-    "first_unfinished_version": "v13.06",
-    "status": "partial_v13.02-v13.05_verified",
+    "first_version": "v13.12",
+    "last_version": "v13.21",
+    "first_unfinished_version": "v13.12",
+    "status": "planned",
     "roadmap": "docs/research_roadmap.md"
   },
   "completed_batches": [
@@ -963,6 +963,14 @@
       "index": "v1292_v1301/README.md",
       "notebook": "v1292_v1301/reproduce.ipynb",
       "verification": "v1292_v1301/verification.json"
+    },
+    {
+      "first_version": "v13.02",
+      "last_version": "v13.11",
+      "source_parent_sha": "038032c65c26d92754bf6f86db4fe8ca2b757507",
+      "index": "v1302_v1311/README.md",
+      "notebook": "v1302_v1311/reproduce.ipynb",
+      "verification": "v1302_v1311/verification.json"
     }
   ],
   "early_history": {
@@ -985,10 +993,10 @@
     "open_questions": [
       {
         "versions": [
-          "v13.02",
-          "v13.11"
+          "v13.12",
+          "v13.21"
         ],
-        "status": "partial_v13.02-v13.05_verified",
+        "status": "planned",
         "roadmap": "docs/research_roadmap.md"
       }
     ],
@@ -1239,37 +1247,38 @@
     },
     "github_combined_status": "no_reported_statuses_at_research_base",
     "current_batch": {
-      "parent": "f13c411f5ca210d644a98e35294e90b58601bb88",
+      "parent": "038032c65c26d92754bf6f86db4fe8ca2b757507",
       "commands": [
-        "OPENBLAS_NUM_THREADS=1 python -m v1292_v1301.model > v1292_v1301/results.json",
-        "PYTHONPATH=.:/tmp/pch-dec6b-deps OPENBLAS_NUM_THREADS=1 python -Xfrozen_modules=off tools/execute_research_notebook.py v1292_v1301/reproduce.ipynb",
-        "OPENBLAS_NUM_THREADS=1 python -m unittest -q v1292_v1301.test_model v1282_v1291.test_model v1272_v1281.test_model v1272_v1281.test_extension v1262_v1271.test_model v1252_v1261.test_model v1252_v1261.test_extension v1242_v1251.test_model v1232_v1241.test_model v1232_v1241.test_extension v1222_v1231.test_model v1212_v1221.test_model v1202_v1211.test_model v1192_v1201.test_model v1182_v1191.test_model"
+        "OPENBLAS_NUM_THREADS=1 python -m v1302_v1311.model > v1302_v1311/results.json",
+        "PYTHONPATH=.:/tmp/pch-dec6c-deps OPENBLAS_NUM_THREADS=1 python -Xfrozen_modules=off tools/execute_research_notebook.py v1302_v1311/reproduce.ipynb",
+        "OPENBLAS_NUM_THREADS=1 python -m unittest -q v1302_v1311.test_model v1292_v1301.test_model v1282_v1291.test_model v1272_v1281.test_model v1272_v1281.test_extension v1262_v1271.test_model v1252_v1261.test_model v1252_v1261.test_extension v1242_v1251.test_model v1232_v1241.test_model v1232_v1241.test_extension v1222_v1231.test_model v1212_v1221.test_model v1202_v1211.test_model v1192_v1201.test_model v1182_v1191.test_model"
       ],
       "exit_codes": [
         0,
         0,
         0
       ],
-      "passed": 120,
+      "passed": 130,
       "batch_tests": 10,
-      "regressions": 110,
+      "regressions": 120,
       "python": "3.12.16",
       "numpy": "2.3.5",
       "scipy": "1.17.0",
       "seed": [
-        129201,
-        129501
+        130205,
+        130611,
+        130612
       ],
       "counts": {
-        "day_simulations": 10000,
-        "negative_control_paths_per_split": 100000,
-        "negative_control_distinct_splits": 8
+        "rank_replications": 30000,
+        "look_paths": 100000,
+        "stratum_replications": 40000
       },
       "ci": "not run",
-      "notes": "First notebook run exited 1 comparing a Python tuple to its JSON array. Normalized the result through JSON and aligned BLAS thread counts. Clean rerun exited 0 and matched all stored outputs. IPython path/interface warnings were nonfatal. Selected tests only; CI not run.",
       "ipykernel": "7.4.0",
       "nbformat": "5.11.1",
-      "notebook_matches": true
+      "notebook_matches": true,
+      "notes": "Clean notebook output equals results. Nonfatal IPython path/network warnings. Selected regression set only; CI not run."
     },
     "latest_six_batches": {
       "command": "python -m unittest -v v372_v381.test_model v382_v391.test_model v392_v401.test_model v402_v411.test_model v412_v421.test_model v422_v431.test_model",
@@ -1284,10 +1293,10 @@
       "command": "python -m unittest -v v372_v381.test_model v382_v391.test_model v392_v401.test_model v402_v411.test_model v412_v421.test_model v422_v431.test_model v432_v441.test_model"
     },
     "latest_checkpoint": {
-      "parent": "c0e4c2775ab02315834e289fceaf299548f0766d",
+      "parent": "038032c65c26d92754bf6f86db4fe8ca2b757507",
       "commands": [
-        "OPENBLAS_NUM_THREADS=1 python -m v1302_v1311.model > /tmp/v1305_again.json",
-        "cmp /tmp/v1305_again.json v1302_v1311/results.json",
+        "OPENBLAS_NUM_THREADS=1 python -m v1302_v1311.model > v1302_v1311/results.json",
+        "PYTHONPATH=.:/tmp/pch-dec6c-deps OPENBLAS_NUM_THREADS=1 python -Xfrozen_modules=off tools/execute_research_notebook.py v1302_v1311/reproduce.ipynb",
         "OPENBLAS_NUM_THREADS=1 python -m unittest -q v1302_v1311.test_model v1292_v1301.test_model v1282_v1291.test_model v1272_v1281.test_model v1272_v1281.test_extension v1262_v1271.test_model v1252_v1261.test_model v1252_v1261.test_extension v1242_v1251.test_model v1232_v1241.test_model v1232_v1241.test_extension v1222_v1231.test_model v1212_v1221.test_model v1202_v1211.test_model v1192_v1201.test_model v1182_v1191.test_model"
       ],
       "exit_codes": [
@@ -1295,23 +1304,34 @@
         0,
         0
       ],
-      "passed": 124,
-      "batch_tests": 4,
+      "passed": 130,
+      "batch_tests": 10,
       "regressions": 120,
       "python": "3.12.16",
       "numpy": "2.3.5",
       "scipy": "1.17.0",
       "seed": [
-        130205
+        130205,
+        130611,
+        130612
       ],
       "counts": {
-        "joint_rank_replications": 30000
+        "rank_replications": 30000,
+        "look_paths": 100000,
+        "stratum_replications": 40000
       },
       "ci": "not run",
-      "notes": "Partial checkpoint. Output verified byte-for-byte; six rounds and whole-batch notebook and internal review pending. Selected tests only."
+      "ipykernel": "7.4.0",
+      "nbformat": "5.11.1",
+      "notebook_matches": true,
+      "notes": "Clean notebook output equals results. Nonfatal IPython path/network warnings. Selected regression set only; CI not run."
     }
   },
   "commit_history": [
+    {
+      "sha": "038032c65c26d92754bf6f86db4fe8ca2b757507",
+      "role": "verified v13.02–v13.05 and parent of complete v13.02–v13.11"
+    },
     {
       "sha": "c0e4c2775ab02315834e289fceaf299548f0766d",
       "role": "verified complete v12.92–v13.01, parent of v13.02–v13.05 partial checkpoint"
@@ -1762,7 +1782,7 @@
     }
   ],
   "checkpoint_commit_location": "Containing main commit",
-  "previous_research_base_commit_sha": "f13c411f5ca210d644a98e35294e90b58601bb88",
+  "previous_research_base_commit_sha": "c0e4c2775ab02315834e289fceaf299548f0766d",
   "workflow": {
     "rounds_per_checkpoint": 10,
     "target_rounds_per_run": 20,
@@ -1770,9 +1790,9 @@
     "executed_jupyter_required": true
   },
   "remote_verification": {
-    "source_main_sha": "c0e4c2775ab02315834e289fceaf299548f0766d",
+    "source_main_sha": "038032c65c26d92754bf6f86db4fe8ca2b757507",
     "source_latest_completed_version": "v13.01",
-    "source_first_unfinished_version": "v13.02"
+    "source_first_unfinished_version": "v13.06"
   },
   "publication_provenance": {
     "v6.72-v6.81": [
@@ -1787,27 +1807,5 @@
       "f8dd632",
       "31dd2bbb4f8f99880b8f692cfa2a45dee2fb1a06"
     ]
-  },
-  "partial_checkpoint": {
-    "first_version": "v13.02",
-    "last_completed_version": "v13.05",
-    "first_unfinished_version": "v13.06",
-    "remaining": [
-      "v13.06",
-      "v13.07",
-      "v13.08",
-      "v13.09",
-      "v13.10",
-      "v13.11"
-    ],
-    "source_parent_sha": "c0e4c2775ab02315834e289fceaf299548f0766d",
-    "index": "v1302_v1311/README.md",
-    "verification": "v1302_v1311/verification.json",
-    "seeds": [
-      130205
-    ],
-    "passed": 124,
-    "notebook_required_at_full_batch": true,
-    "notes": "Partial checkpoint. Output verified byte-for-byte; six rounds and whole-batch notebook and internal review pending. Selected tests only."
   }
 }

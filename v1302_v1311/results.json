@@ -39,5 +39,63 @@
     "separate_theory": 0.8573749999999999,
     "shifted": 0.8601,
     "shifted_scale": 1.55
+  },
+  "complex_error_disk": {
+    "gain_only": 0.002473785302323844,
+    "all_errors": 0.005034669952904656,
+    "attained": 0.005034669952904656
+  },
+  "saturation_calibration_box": {
+    "nominal": 0.014071353346074721,
+    "finite_box": 0.019659493045198057,
+    "no_finite_bound": null
+  },
+  "repeated_looks": {
+    "paths": 100000,
+    "looks": 5,
+    "rho": 0.5,
+    "single": 0.04987,
+    "naive": 0.1993,
+    "bonferroni": 0.04567
+  },
+  "stratified_ranks": {
+    "replications": 40000,
+    "ncal": 39,
+    "wrong_stratum": 0.830125,
+    "matched_high_noise": 0.974225,
+    "matched_rank": 0.975
+  },
+  "shared_reference_bias": {
+    "zero": {
+      "max_drift": 0.005,
+      "witness": [
+        0.005,
+        -0.0,
+        -0.0
+      ],
+      "readouts": [
+        0.005,
+        0.005
+      ]
+    },
+    "correlated_bias": {
+      "max_drift": 0.02,
+      "witness": [
+        0.02,
+        -0.0,
+        -0.015
+      ],
+      "readouts": [
+        0.005000000000000001,
+        0.005000000000000001
+      ]
+    }
+  },
+  "nonlinear_reference_fold": {
+    "control_at_zero": 0.0,
+    "control_at_drift": 0.0,
+    "second_at_drift": 0.05,
+    "uncovered_main": 0.025,
+    "recovered_from_pair": 0.025
   }
 }

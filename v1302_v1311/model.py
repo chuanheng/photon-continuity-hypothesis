@@ -1,6 +1,7 @@
 """v13.02–v13.05: synthetic limits of transfer certificates."""
 import json
 import numpy as np
+from . import uncertainty as u
 
 SEED = 130205
 
@@ -77,7 +78,9 @@ def simultaneous_rank_score():
 
 def run():
     return {f.__name__:f() for f in (rank_with_calibration_error,antisymmetric_phase,
-                                     saturated_reference,simultaneous_rank_score)}
+                                     saturated_reference,simultaneous_rank_score,
+        u.complex_error_disk,u.saturation_calibration_box,u.repeated_looks,u.stratified_ranks,
+        u.shared_reference_bias,u.nonlinear_reference_fold)}
 
 
 if __name__=='__main__':

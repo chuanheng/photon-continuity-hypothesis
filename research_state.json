@@ -4,15 +4,15 @@
   "repository": "chuanheng/photon-continuity-hypothesis",
   "default_branch": "main",
   "reviewed_on": "2026-12-06",
-  "checkpoint_kind": "complete_batch",
-  "research_base_commit_sha": "0dac22826944f6f70453f5a3d44115fbfd09b05c",
+  "checkpoint_kind": "partial_batch",
+  "research_base_commit_sha": "cd8e794ca5e23fd7ba9bae46637263dde617db1f",
   "latest_completed_version": "v13.21",
   "latest_completed_version_evidence": "v1312_v1321/README.md",
   "next_batch": {
     "first_version": "v13.22",
     "last_version": "v13.31",
-    "first_unfinished_version": "v13.22",
-    "status": "planned",
+    "first_unfinished_version": "v13.26",
+    "status": "partial_v13.22-v13.25_verified",
     "roadmap": "docs/research_roadmap.md"
   },
   "completed_batches": [
@@ -1004,7 +1004,7 @@
           "v13.22",
           "v13.31"
         ],
-        "status": "planned",
+        "status": "partial_v13.22-v13.25_verified",
         "roadmap": "docs/research_roadmap.md"
       }
     ],
@@ -1301,41 +1301,39 @@
       "command": "python -m unittest -v v372_v381.test_model v382_v391.test_model v392_v401.test_model v402_v411.test_model v412_v421.test_model v422_v431.test_model v432_v441.test_model"
     },
     "latest_checkpoint": {
-      "parent": "0dac22826944f6f70453f5a3d44115fbfd09b05c",
+      "parent": "cd8e794ca5e23fd7ba9bae46637263dde617db1f",
       "commands": [
-        "OPENBLAS_NUM_THREADS=1 python -m v1312_v1321.model > v1312_v1321/results.json",
-        "PYTHONPATH=.:/tmp/pch-dec6d-deps OPENBLAS_NUM_THREADS=1 python -Xfrozen_modules=off tools/execute_research_notebook.py v1312_v1321/reproduce.ipynb",
-        "OPENBLAS_NUM_THREADS=1 python -m unittest -q v1312_v1321.test_model v1302_v1311.test_model v1292_v1301.test_model v1282_v1291.test_model v1272_v1281.test_model v1272_v1281.test_extension v1262_v1271.test_model v1252_v1261.test_model v1252_v1261.test_extension v1242_v1251.test_model v1232_v1241.test_model v1232_v1241.test_extension v1222_v1231.test_model v1212_v1221.test_model v1202_v1211.test_model v1192_v1201.test_model v1182_v1191.test_model"
+        "OPENBLAS_NUM_THREADS=1 python -m v1322_v1331.model > /tmp/v1325_again.json",
+        "cmp /tmp/v1325_again.json v1322_v1331/results.json",
+        "OPENBLAS_NUM_THREADS=1 python -m unittest -q v1322_v1331.test_model v1312_v1321.test_model v1302_v1311.test_model v1292_v1301.test_model v1282_v1291.test_model v1272_v1281.test_model v1272_v1281.test_extension v1262_v1271.test_model v1252_v1261.test_model v1252_v1261.test_extension v1242_v1251.test_model v1232_v1241.test_model v1232_v1241.test_extension v1222_v1231.test_model v1212_v1221.test_model v1202_v1211.test_model v1192_v1201.test_model v1182_v1191.test_model"
       ],
       "exit_codes": [
         0,
         0,
         0
       ],
-      "passed": 140,
-      "batch_tests": 10,
-      "regressions": 130,
+      "passed": 144,
+      "batch_tests": 4,
+      "regressions": 140,
       "python": "3.12.16",
       "numpy": "2.3.5",
       "scipy": "1.17.0",
       "seed": [
-        131215,
-        131621
+        132225
       ],
       "counts": {
-        "spectral_quadrature": 30001,
-        "order_trials": 50000,
-        "phase_grid": 6001,
-        "paired_trials": 150000
+        "ratio_trials": 150000,
+        "phase_grid": 1001
       },
       "ci": "not run",
-      "ipykernel": "7.4.0",
-      "nbformat": "5.11.1",
-      "notebook_matches": true,
-      "notes": "Clean notebook output matches stored data. Nonfatal IPython path/network warnings. Selected tests only; CI not run."
+      "notes": "Partial checkpoint. Repeat model output byte-identical. Six rounds, complete notebook, revision and internal review pending."
     }
   },
   "commit_history": [
+    {
+      "sha": "cd8e794ca5e23fd7ba9bae46637263dde617db1f",
+      "role": "verified complete v13.12–v13.21 and parent of partial v13.22–v13.25"
+    },
     {
       "sha": "0dac22826944f6f70453f5a3d44115fbfd09b05c",
       "role": "verified v13.12–v13.15 and parent of complete v13.12–v13.21"
@@ -1798,7 +1796,7 @@
     }
   ],
   "checkpoint_commit_location": "Containing main commit",
-  "previous_research_base_commit_sha": "aa81befce8ec7b209e477b3fcd080bdea1d07afc",
+  "previous_research_base_commit_sha": "0dac22826944f6f70453f5a3d44115fbfd09b05c",
   "workflow": {
     "rounds_per_checkpoint": 10,
     "target_rounds_per_run": 20,
@@ -1806,9 +1804,9 @@
     "executed_jupyter_required": true
   },
   "remote_verification": {
-    "source_main_sha": "0dac22826944f6f70453f5a3d44115fbfd09b05c",
-    "source_latest_completed_version": "v13.11",
-    "source_first_unfinished_version": "v13.16"
+    "source_main_sha": "cd8e794ca5e23fd7ba9bae46637263dde617db1f",
+    "source_latest_completed_version": "v13.21",
+    "source_first_unfinished_version": "v13.22"
   },
   "publication_provenance": {
     "v6.72-v6.81": [
@@ -1823,5 +1821,27 @@
       "f8dd632",
       "31dd2bbb4f8f99880b8f692cfa2a45dee2fb1a06"
     ]
+  },
+  "partial_checkpoint": {
+    "first_version": "v13.22",
+    "last_completed_version": "v13.25",
+    "first_unfinished_version": "v13.26",
+    "remaining": [
+      "v13.26",
+      "v13.27",
+      "v13.28",
+      "v13.29",
+      "v13.30",
+      "v13.31"
+    ],
+    "source_parent_sha": "cd8e794ca5e23fd7ba9bae46637263dde617db1f",
+    "index": "v1322_v1331/README.md",
+    "verification": "v1322_v1331/verification.json",
+    "seeds": [
+      132225
+    ],
+    "passed": 144,
+    "notebook_required_at_full_batch": true,
+    "notes": "Partial checkpoint. Repeat model output byte-identical. Six rounds, complete notebook, revision and internal review pending."
   }
 }

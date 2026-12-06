@@ -1,0 +1,40 @@
+{
+  "spectral_amplitude_vs_phase": {
+    "unit_phase_bound": 0.43684716689610803,
+    "grid_max": 0.43684716689610803,
+    "uncorrected_visibility": 0.0751668522645212
+  },
+  "ratio_pilot_bias": {
+    "replicates": 150000,
+    "rating_gain": 0.8,
+    "plug_in": 0.04,
+    "expected_ratio": 0.04432900432900433,
+    "mean_ratio": 0.04433787012987014,
+    "harmonic_gain": 0.721875
+  },
+  "erasure_joint_observation": {
+    "heralded_fidelities": [
+      0.9499999999999998,
+      0.9499999999999997
+    ],
+    "unconditional_trace_distance": 0.5099999999999999,
+    "rates": [
+      0.82,
+      0.31
+    ]
+  },
+  "detector_swap_interaction": {
+    "readouts": [
+      0.08,
+      0.095,
+      0.11,
+      0.08499999999999999
+    ],
+    "interaction": -0.04000000000000001,
+    "additive_max_error": 0.010000000000000037,
+    "setting_gaps": [
+      0.03,
+      -0.010000000000000009
+    ]
+  }
+}

@@ -36,5 +36,20 @@
       0.03,
       -0.010000000000000009
     ]
+  },
+  "joint_reset_witness": {
+    "marginal_distance": 0.0,
+    "joint_distance": 1.0,
+    "ordinary_gap": 0.024899999999999978,
+    "ordinary_bound": 0.03,
+    "bound_slack": 0.005100000000000021,
+    "trials_per_input": 20000,
+    "hits": [
+      10695,
+      9561
+    ],
+    "injected_gap": 0.06000000000000005,
+    "observed_gap": 0.0567,
+    "lower_gap_95": 0.04280699714321262
   }
 }

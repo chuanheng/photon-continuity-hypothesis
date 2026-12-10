@@ -3,16 +3,16 @@
   "project": "Photon Continuity Hypothesis",
   "repository": "chuanheng/photon-continuity-hypothesis",
   "default_branch": "main",
-  "reviewed_on": "2026-12-06",
+  "reviewed_on": "2026-12-10",
   "checkpoint_kind": "partial_batch",
-  "research_base_commit_sha": "cd8e794ca5e23fd7ba9bae46637263dde617db1f",
+  "research_base_commit_sha": "b6c4cef70c8b4b9fee496acc60162006ee8c5f7a",
   "latest_completed_version": "v13.21",
   "latest_completed_version_evidence": "v1312_v1321/README.md",
   "next_batch": {
     "first_version": "v13.22",
     "last_version": "v13.31",
-    "first_unfinished_version": "v13.26",
-    "status": "partial_v13.22-v13.25_verified",
+    "first_unfinished_version": "v13.27",
+    "status": "partial_v13.22-v13.26_verified",
     "roadmap": "docs/research_roadmap.md"
   },
   "completed_batches": [
@@ -1301,32 +1301,34 @@
       "command": "python -m unittest -v v372_v381.test_model v382_v391.test_model v392_v401.test_model v402_v411.test_model v412_v421.test_model v422_v431.test_model v432_v441.test_model"
     },
     "latest_checkpoint": {
-      "parent": "cd8e794ca5e23fd7ba9bae46637263dde617db1f",
+      "parent": "b6c4cef70c8b4b9fee496acc60162006ee8c5f7a",
       "commands": [
-        "OPENBLAS_NUM_THREADS=1 python -m v1322_v1331.model > /tmp/v1325_again.json",
-        "cmp /tmp/v1325_again.json v1322_v1331/results.json",
-        "OPENBLAS_NUM_THREADS=1 python -m unittest -q v1322_v1331.test_model v1312_v1321.test_model v1302_v1311.test_model v1292_v1301.test_model v1282_v1291.test_model v1272_v1281.test_model v1272_v1281.test_extension v1262_v1271.test_model v1252_v1261.test_model v1252_v1261.test_extension v1242_v1251.test_model v1232_v1241.test_model v1232_v1241.test_extension v1222_v1231.test_model v1212_v1221.test_model v1202_v1211.test_model v1192_v1201.test_model v1182_v1191.test_model"
+        "OPENBLAS_NUM_THREADS=1 python -m v1322_v1331.model",
+        "OPENBLAS_NUM_THREADS=1 python -m unittest -q v1322_v1331.test_model v1322_v1331.test_reset_budget",
+        "OPENBLAS_NUM_THREADS=1 python -m unittest -q v1322_v1331.test_model v1322_v1331.test_reset_budget v1312_v1321.test_model v1302_v1311.test_model v1292_v1301.test_model v1282_v1291.test_model v1272_v1281.test_model v1272_v1281.test_extension v1262_v1271.test_model v1252_v1261.test_model v1252_v1261.test_extension v1242_v1251.test_model v1232_v1241.test_model v1232_v1241.test_extension v1222_v1231.test_model v1212_v1221.test_model v1202_v1211.test_model v1192_v1201.test_model v1182_v1191.test_model"
       ],
       "exit_codes": [
         0,
         0,
         0
       ],
-      "passed": 144,
-      "batch_tests": 4,
+      "passed": 145,
+      "batch_tests": 5,
       "regressions": 140,
       "python": "3.12.16",
       "numpy": "2.3.5",
       "scipy": "1.17.0",
       "seed": [
-        132225
+        132225,
+        132226
       ],
       "counts": {
         "ratio_trials": 150000,
-        "phase_grid": 1001
+        "phase_grid": 1001,
+        "joint_reset_trials": 40000
       },
       "ci": "not run",
-      "notes": "Partial checkpoint. Repeat model output byte-identical. Six rounds, complete notebook, revision and internal review pending."
+      "notes": "Focused partial checkpoint. SciPy exact one-sided limits. Notebook and batch review pending five remaining rounds."
     }
   },
   "commit_history": [
@@ -1804,9 +1806,9 @@
     "executed_jupyter_required": true
   },
   "remote_verification": {
-    "source_main_sha": "cd8e794ca5e23fd7ba9bae46637263dde617db1f",
+    "source_main_sha": "b6c4cef70c8b4b9fee496acc60162006ee8c5f7a",
     "source_latest_completed_version": "v13.21",
-    "source_first_unfinished_version": "v13.22"
+    "source_first_unfinished_version": "v13.26"
   },
   "publication_provenance": {
     "v6.72-v6.81": [
@@ -1824,10 +1826,9 @@
   },
   "partial_checkpoint": {
     "first_version": "v13.22",
-    "last_completed_version": "v13.25",
-    "first_unfinished_version": "v13.26",
+    "last_completed_version": "v13.26",
+    "first_unfinished_version": "v13.27",
     "remaining": [
-      "v13.26",
       "v13.27",
       "v13.28",
       "v13.29",
@@ -1838,10 +1839,11 @@
     "index": "v1322_v1331/README.md",
     "verification": "v1322_v1331/verification.json",
     "seeds": [
-      132225
+      132225,
+      132226
     ],
-    "passed": 144,
+    "passed": 145,
     "notebook_required_at_full_batch": true,
-    "notes": "Partial checkpoint. Repeat model output byte-identical. Six rounds, complete notebook, revision and internal review pending."
+    "notes": "Focused round on joint reset and cross-absorption observability. The conditional null can be rejected only under independently verified joint reset and readout budgets. Candidate identity-specific coupling and external validation are open. Five rounds, notebook and batch review pending."
   }
 }

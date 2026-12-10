@@ -1,28 +1,30 @@
 {
-  "parent": "cd8e794ca5e23fd7ba9bae46637263dde617db1f",
+  "parent": "b6c4cef70c8b4b9fee496acc60162006ee8c5f7a",
   "commands": [
-    "OPENBLAS_NUM_THREADS=1 python -m v1322_v1331.model > /tmp/v1325_again.json",
-    "cmp /tmp/v1325_again.json v1322_v1331/results.json",
-    "OPENBLAS_NUM_THREADS=1 python -m unittest -q v1322_v1331.test_model v1312_v1321.test_model v1302_v1311.test_model v1292_v1301.test_model v1282_v1291.test_model v1272_v1281.test_model v1272_v1281.test_extension v1262_v1271.test_model v1252_v1261.test_model v1252_v1261.test_extension v1242_v1251.test_model v1232_v1241.test_model v1232_v1241.test_extension v1222_v1231.test_model v1212_v1221.test_model v1202_v1211.test_model v1192_v1201.test_model v1182_v1191.test_model"
+    "OPENBLAS_NUM_THREADS=1 python -m v1322_v1331.model",
+    "OPENBLAS_NUM_THREADS=1 python -m unittest -q v1322_v1331.test_model v1322_v1331.test_reset_budget",
+    "OPENBLAS_NUM_THREADS=1 python -m unittest -q v1322_v1331.test_model v1322_v1331.test_reset_budget v1312_v1321.test_model v1302_v1311.test_model v1292_v1301.test_model v1282_v1291.test_model v1272_v1281.test_model v1272_v1281.test_extension v1262_v1271.test_model v1252_v1261.test_model v1252_v1261.test_extension v1242_v1251.test_model v1232_v1241.test_model v1232_v1241.test_extension v1222_v1231.test_model v1212_v1221.test_model v1202_v1211.test_model v1192_v1201.test_model v1182_v1191.test_model"
   ],
   "exit_codes": [
     0,
     0,
     0
   ],
-  "passed": 144,
-  "batch_tests": 4,
+  "passed": 145,
+  "batch_tests": 5,
   "regressions": 140,
   "python": "3.12.16",
   "numpy": "2.3.5",
   "scipy": "1.17.0",
   "seed": [
-    132225
+    132225,
+    132226
   ],
   "counts": {
     "ratio_trials": 150000,
-    "phase_grid": 1001
+    "phase_grid": 1001,
+    "joint_reset_trials": 40000
   },
   "ci": "not run",
-  "notes": "Partial checkpoint. Repeat model output byte-identical. Six rounds, complete notebook, revision and internal review pending."
+  "notes": "Focused partial checkpoint. SciPy exact one-sided limits. Notebook and batch review pending five remaining rounds."
 }

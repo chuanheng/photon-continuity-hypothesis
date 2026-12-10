@@ -1,6 +1,7 @@
 """v13.22–v13.25 ordinary optics and measurement counterexamples."""
 import json
 import numpy as np
+from .reset_budget import joint_reset_witness
 
 SEED=132225
 
@@ -63,7 +64,8 @@ def detector_swap_interaction():
 
 def run():
     return {m.__name__:m() for m in (spectral_amplitude_vs_phase,ratio_pilot_bias,
-                                     erasure_joint_observation,detector_swap_interaction)}
+                                     erasure_joint_observation,detector_swap_interaction,
+                                     joint_reset_witness)}
 
 
 if __name__=='__main__':

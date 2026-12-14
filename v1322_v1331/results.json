@@ -51,5 +51,58 @@
     "injected_gap": 0.06000000000000005,
     "observed_gap": 0.0567,
     "lower_gap_95": 0.04280699714321262
+  },
+  "joint_calibration": {
+    "seed": 132227,
+    "alpha_per_condition": 0.005,
+    "per_arm": 100000,
+    "null_counts": [
+      [
+        24848,
+        25130,
+        24951,
+        25071
+      ],
+      [
+        25033,
+        25095,
+        24960,
+        24912
+      ]
+    ],
+    "injection_counts": [
+      [
+        25405,
+        24466,
+        24436,
+        25693
+      ],
+      [
+        24569,
+        25755,
+        25353,
+        24323
+      ]
+    ],
+    "null_empirical_tv": 0.0019399999999999834,
+    "radius": 0.008909194518116267,
+    "null_tv_upper": 0.01084919451811625,
+    "minimum_per_arm_if_empirical_zero": 317495,
+    "injection_true_tv": 0.020000000000000018,
+    "injection_empirical_tv": 0.022059999999999996,
+    "injection_tv_interval": [
+      0.013150805481883729,
+      0.030969194518116264
+    ],
+    "injection_marginal_tvs": [
+      0.0,
+      0.0
+    ],
+    "transport_if_covered_at_budget": 0.00898,
+    "coherent": {
+      "count_basis_tv": 0.0,
+      "trace_distance": 0.9999999999999998,
+      "coherent_projection_gap": 0.9999999999999996
+    }
   }
 }

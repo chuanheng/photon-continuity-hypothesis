@@ -1,30 +1,32 @@
 {
-  "parent": "b6c4cef70c8b4b9fee496acc60162006ee8c5f7a",
+  "parent": "ff8729f989132620e870a7c043464c29821432b4",
   "commands": [
     "OPENBLAS_NUM_THREADS=1 python -m v1322_v1331.model",
-    "OPENBLAS_NUM_THREADS=1 python -m unittest -q v1322_v1331.test_model v1322_v1331.test_reset_budget",
-    "OPENBLAS_NUM_THREADS=1 python -m unittest -q v1322_v1331.test_model v1322_v1331.test_reset_budget v1312_v1321.test_model v1302_v1311.test_model v1292_v1301.test_model v1282_v1291.test_model v1272_v1281.test_model v1272_v1281.test_extension v1262_v1271.test_model v1252_v1261.test_model v1252_v1261.test_extension v1242_v1251.test_model v1232_v1241.test_model v1232_v1241.test_extension v1222_v1231.test_model v1212_v1221.test_model v1202_v1211.test_model v1192_v1201.test_model v1182_v1191.test_model"
+    "OPENBLAS_NUM_THREADS=1 python -m unittest -q v1322_v1331.test_model v1322_v1331.test_reset_budget v1322_v1331.test_joint_calibration",
+    "OPENBLAS_NUM_THREADS=1 python -m unittest -q v1322_v1331.test_model v1322_v1331.test_reset_budget v1312_v1321.test_model v1302_v1311.test_model v1292_v1301.test_model v1282_v1291.test_model v1272_v1281.test_model v1272_v1281.test_extension v1262_v1271.test_model v1252_v1261.test_model v1252_v1261.test_extension v1242_v1251.test_model v1232_v1241.test_model v1232_v1241.test_extension v1222_v1231.test_model v1212_v1221.test_model v1202_v1211.test_model v1192_v1201.test_model v1182_v1191.test_model v1322_v1331.test_joint_calibration"
   ],
   "exit_codes": [
     0,
     0,
     0
   ],
-  "passed": 145,
-  "batch_tests": 5,
+  "passed": 150,
+  "batch_tests": 10,
   "regressions": 140,
   "python": "3.12.16",
   "numpy": "2.3.5",
   "scipy": "1.17.0",
   "seed": [
     132225,
-    132226
+    132226,
+    132227
   ],
   "counts": {
     "ratio_trials": 150000,
     "phase_grid": 1001,
-    "joint_reset_trials": 40000
+    "joint_reset_trials": 40000,
+    "joint_calibration_outcomes": 400000
   },
   "ci": "not run",
-  "notes": "Focused partial checkpoint. SciPy exact one-sided limits. Notebook and batch review pending five remaining rounds."
+  "notes": "Independent synthetic joint calibration checkpoint. Notebook and batch review pending four remaining rounds."
 }

@@ -3,16 +3,16 @@
   "project": "Photon Continuity Hypothesis",
   "repository": "chuanheng/photon-continuity-hypothesis",
   "default_branch": "main",
-  "reviewed_on": "2026-12-10",
+  "reviewed_on": "2026-12-14",
   "checkpoint_kind": "partial_batch",
-  "research_base_commit_sha": "b6c4cef70c8b4b9fee496acc60162006ee8c5f7a",
+  "research_base_commit_sha": "ff8729f989132620e870a7c043464c29821432b4",
   "latest_completed_version": "v13.21",
   "latest_completed_version_evidence": "v1312_v1321/README.md",
   "next_batch": {
     "first_version": "v13.22",
     "last_version": "v13.31",
-    "first_unfinished_version": "v13.27",
-    "status": "partial_v13.22-v13.26_verified",
+    "first_unfinished_version": "v13.28",
+    "status": "partial_v13.22-v13.27_verified",
     "roadmap": "docs/research_roadmap.md"
   },
   "completed_batches": [
@@ -1826,10 +1826,9 @@
   },
   "partial_checkpoint": {
     "first_version": "v13.22",
-    "last_completed_version": "v13.26",
-    "first_unfinished_version": "v13.27",
+    "last_completed_version": "v13.27",
+    "first_unfinished_version": "v13.28",
     "remaining": [
-      "v13.27",
       "v13.28",
       "v13.29",
       "v13.30",
@@ -1840,10 +1839,11 @@
     "verification": "v1322_v1331/verification.json",
     "seeds": [
       132225,
-      132226
+      132226,
+      132227
     ],
-    "passed": 145,
+    "passed": 150,
     "notebook_required_at_full_batch": true,
-    "notes": "Focused round on joint reset and cross-absorption observability. The conditional null can be rejected only under independently verified joint reset and readout budgets. Candidate identity-specific coupling and external validation are open. Five rounds, notebook and batch review pending."
+    "notes": "Joint calibration gate: positive control sensitivity, simultaneous blank bound, uncovered strata and coherent blind spot. Four rounds, notebook and batch review pending."
   }
 }

@@ -6,7 +6,7 @@ Working outline for a methods paper · 15 December 2026 · No experimental data 
 
 ## Abstract draft
 
-An optical readout after absorption and reset may depend on the input history through correlations between residual material states and measurement settings. We ask what an independent calibration can certify about a specified binary event. In a two-mode model, both histories yield identical marginal distributions of the state and the analyzer setting. The maximum event contrast is the sine of the analyzer misalignment angle times the allowed difference in mismatch probabilities. A linear program reproduces this bound in 32 deterministic checks. We identify the independent monitoring and transfer assumptions needed to use such a constraint in a test. The calculation concerns a restricted ordinary mechanism. It provides no experimental evidence for persistent photon identity.
+Optical reset tests can mistake correlations between state preparation and analyzer drift for residual information about a past input. We study a lossless two-mode readout with a shared polar angle and bounded azimuthal phase. We derive a sharp contrast bound when phase magnitude can vary across trials and correlate with the state. A uniform bound over the continuous phase interval is attained by a mixture of its endpoints. In a specified synthetic example, allowing these correlations raises the worst-case probability difference from 0.004116 to 0.004905. Two preparations with identical sign-conditioned calibration states and identical phase histograms give different readout contrasts. A further history-dependent polar shift of 0.08 degrees on either side of a common reference permits a contrast above 0.005. The calculation identifies which joint records a calibration must resolve. It supplies no experimental evidence of photon identity.
 
 ## 1. Motivation and scope
 
@@ -16,11 +16,11 @@ Describe the sequence of writing, absorption, reset, fresh probe and readout. Ex
 
 Define histories, the set of allowed interventions and the event probability per initiated trial. Specify how the laboratory records no clicks, multiple clicks, missing records and failures. Distinguish the calibration distribution from the target distribution. Draw the causal path from the past setting to a common environment and from this environment to both preparation and readout. Require a separate argument for any conditional independence. Discuss B1–B4.
 
-## 3. Same marginals, different optical contrasts
+## 3. A sharp bound for a fluctuating phase magnitude
 
-Present the two-mode model and proof in the [worked example](research_questions.md). Give the extremal coupling explicitly. Contrast equal marginal drift, equal joint distributions, and setting-dependent drift amplitude. Discuss correlated state preparation and measurement errors in D1–D4.
+Use the [proof and scope conditions](m31_zh.md) and [internal review](referee_m31_zh.md). Start with one shared polar angle. Give the support bound over the entire phase arc and the matching endpoint mixture. Show why the aggregate signed calibration records fail to identify correlations with phase magnitude. Separate the sufficient tolerance of 0.0179 degrees under variable phase magnitude from the larger tolerance under a shared magnitude. Both illustrations set other errors to zero.
 
-**Figure 1 planned.** Show two joint probability tables with identical row and column sums and opposite pairings. Place the corresponding event probabilities beside each table. Label the example as synthetic.
+**Figure 1 planned.** Compare two preparations with identical states conditional on phase sign. Use the same phase-magnitude histogram in both panels. Show their distinct Born probabilities and the polar-angle counterexample. Mark all results as model calculations.
 
 ## 4. Bounding a specified event from independent records
 
@@ -30,7 +30,7 @@ Present the monitor misclassification and transport assumptions separately from 
 
 ## 5. Computational checks and prospective experiment
 
-Report the deterministic linear programs separately from future stochastic coverage tests. Match data access when comparing algorithms. Freeze the independent controls, wrong-pair injections, phase scans and blocked validation procedure before unblinding. Use an independent error allocation for the main test. Do not report a power calculation for an unspecified instrument.
+Compare the analytical bound with the independent cone programs on 2, 5 and 17 phase points. Report the binary linear programs in an appendix. Separate these checks from future stochastic coverage tests. Match data access when comparing algorithms. Freeze the independent controls, wrong-pair injections, phase scans and blocked validation procedure before unblinding. Use an independent error allocation for the main test. Do not report a power calculation for an unspecified instrument.
 
 **Figure 2 planned.** Plot the analytic contrast envelope against angular misalignment and overlay the optimization results. Use a separate panel for correlated amplitude variation where the fixed-angle formula fails.
 

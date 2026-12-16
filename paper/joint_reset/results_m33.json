@@ -1,0 +1,612 @@
+{
+  "seed": 132833,
+  "reps": 10000,
+  "alpha": 0.05,
+  "budget": 0.005,
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "reduction_error": 6.938893903907228e-18,
+  "cases": {
+    "independent": {
+      "truth": 0.004074692456810776,
+      "logged": 0.004074692456810766,
+      "product": 0.004074692456810766,
+      "replacement_rate": 0.0,
+      "shift": 0.0,
+      "corrected": 0.004074692456810766,
+      "per_arm": {
+        "10000000": {
+          "strata_CP": {
+            "covered": 10000,
+            "certified": 162,
+            "mean_width": 0.0022430838332725737,
+            "wrong_decisions": 9838
+          },
+          "strata_H": {
+            "covered": 10000,
+            "certified": 9968,
+            "mean_width": 0.0013440434636836857,
+            "wrong_decisions": 32
+          },
+          "merged_CP": {
+            "covered": 10000,
+            "certified": 9989,
+            "mean_width": 0.0012968187975727723,
+            "wrong_decisions": 11
+          },
+          "paired_H": {
+            "covered": 10000,
+            "certified": 9966,
+            "mean_width": 0.0013464658610313712,
+            "wrong_decisions": 34
+          },
+          "product_H": {
+            "covered": 10000,
+            "certified": 9969,
+            "mean_width": 0.0013429063887684806,
+            "wrong_decisions": 31
+          }
+        },
+        "100000000": {
+          "strata_CP": {
+            "covered": 10000,
+            "certified": 10000,
+            "mean_width": 0.0007088613241114102,
+            "wrong_decisions": 0
+          },
+          "strata_H": {
+            "covered": 10000,
+            "certified": 10000,
+            "mean_width": 0.00042502371345801507,
+            "wrong_decisions": 0
+          },
+          "merged_CP": {
+            "covered": 10000,
+            "certified": 10000,
+            "mean_width": 0.00040990446937457203,
+            "wrong_decisions": 0
+          },
+          "paired_H": {
+            "covered": 10000,
+            "certified": 10000,
+            "mean_width": 0.00042578989125188895,
+            "wrong_decisions": 0
+          },
+          "product_H": {
+            "covered": 10000,
+            "certified": 10000,
+            "mean_width": 0.00042466428728999556,
+            "wrong_decisions": 0
+          }
+        },
+        "1000000000": {
+          "strata_CP": {
+            "covered": 10000,
+            "certified": 10000,
+            "mean_width": 0.00022411510113919881,
+            "wrong_decisions": 0
+          },
+          "strata_H": {
+            "covered": 10000,
+            "certified": 10000,
+            "mean_width": 0.0001344042970494816,
+            "wrong_decisions": 0
+          },
+          "merged_CP": {
+            "covered": 10000,
+            "certified": 10000,
+            "mean_width": 0.00012960464176179942,
+            "wrong_decisions": 0
+          },
+          "paired_H": {
+            "covered": 10000,
+            "certified": 10000,
+            "mean_width": 0.00013464658610313693,
+            "wrong_decisions": 0
+          },
+          "product_H": {
+            "covered": 10000,
+            "certified": 10000,
+            "mean_width": 0.0001342906388768477,
+            "wrong_decisions": 0
+          }
+        },
+        "3000000000": {
+          "strata_CP": {
+            "covered": 10000,
+            "certified": 10000,
+            "mean_width": 0.0001293876455147606,
+            "wrong_decisions": 0
+          },
+          "strata_H": {
+            "covered": 10000,
+            "certified": 10000,
+            "mean_width": 7.759835672667463e-05,
+            "wrong_decisions": 0
+          },
+          "merged_CP": {
+            "covered": 10000,
+            "certified": 10000,
+            "mean_width": 7.482517553549261e-05,
+            "wrong_decisions": 0
+          },
+          "paired_H": {
+            "covered": 10000,
+            "certified": 10000,
+            "mean_width": 7.773824273210952e-05,
+            "wrong_decisions": 0
+          },
+          "product_H": {
+            "covered": 10000,
+            "certified": 10000,
+            "mean_width": 7.753273650519532e-05,
+            "wrong_decisions": 0
+          }
+        }
+      }
+    },
+    "coupled": {
+      "truth": 0.004904852615111701,
+      "logged": 0.004904852615111706,
+      "product": 0.0040746924568107815,
+      "replacement_rate": 0.0,
+      "shift": 0.0,
+      "corrected": 0.004904852615111706,
+      "per_arm": {
+        "10000000": {
+          "strata_CP": {
+            "covered": 10000,
+            "certified": 0,
+            "mean_width": 0.0022400190310458323,
+            "wrong_decisions": 10000
+          },
+          "strata_H": {
+            "covered": 10000,
+            "certified": 0,
+            "mean_width": 0.0013440434669659879,
+            "wrong_decisions": 10000
+          },
+          "merged_CP": {
+            "covered": 10000,
+            "certified": 0,
+            "mean_width": 0.0012948572063524347,
+            "wrong_decisions": 10000
+          },
+          "paired_H": {
+            "covered": 10000,
+            "certified": 0,
+            "mean_width": 0.0013464658610313708,
+            "wrong_decisions": 10000
+          },
+          "product_H": {
+            "covered": 382,
+            "certified": 9978,
+            "mean_width": 0.0013429063887684806,
+            "wrong_decisions": 22
+          }
+        },
+        "100000000": {
+          "strata_CP": {
+            "covered": 10000,
+            "certified": 0,
+            "mean_width": 0.0007078902810742849,
+            "wrong_decisions": 10000
+          },
+          "strata_H": {
+            "covered": 10000,
+            "certified": 0,
+            "mean_width": 0.0004250237190329446,
+            "wrong_decisions": 10000
+          },
+          "merged_CP": {
+            "covered": 10000,
+            "certified": 1,
+            "mean_width": 0.0004092833050009693,
+            "wrong_decisions": 9999
+          },
+          "paired_H": {
+            "covered": 10000,
+            "certified": 0,
+            "mean_width": 0.00042578989125188933,
+            "wrong_decisions": 10000
+          },
+          "product_H": {
+            "covered": 0,
+            "certified": 10000,
+            "mean_width": 0.00042466428728999556,
+            "wrong_decisions": 0
+          }
+        },
+        "1000000000": {
+          "strata_CP": {
+            "covered": 10000,
+            "certified": 332,
+            "mean_width": 0.00022380785492758477,
+            "wrong_decisions": 9668
+          },
+          "strata_H": {
+            "covered": 10000,
+            "certified": 9991,
+            "mean_width": 0.00013440429670050522,
+            "wrong_decisions": 9
+          },
+          "merged_CP": {
+            "covered": 10000,
+            "certified": 9996,
+            "mean_width": 0.00012940812484400248,
+            "wrong_decisions": 4
+          },
+          "paired_H": {
+            "covered": 10000,
+            "certified": 9990,
+            "mean_width": 0.00013464658610313693,
+            "wrong_decisions": 10
+          },
+          "product_H": {
+            "covered": 0,
+            "certified": 10000,
+            "mean_width": 0.0001342906388768477,
+            "wrong_decisions": 0
+          }
+        },
+        "3000000000": {
+          "strata_CP": {
+            "covered": 10000,
+            "certified": 10000,
+            "mean_width": 0.00012921011490440128,
+            "wrong_decisions": 0
+          },
+          "strata_H": {
+            "covered": 10000,
+            "certified": 10000,
+            "mean_width": 7.759835670920345e-05,
+            "wrong_decisions": 0
+          },
+          "merged_CP": {
+            "covered": 10000,
+            "certified": 10000,
+            "mean_width": 7.47116516055391e-05,
+            "wrong_decisions": 0
+          },
+          "paired_H": {
+            "covered": 10000,
+            "certified": 10000,
+            "mean_width": 7.773824273210952e-05,
+            "wrong_decisions": 0
+          },
+          "product_H": {
+            "covered": 0,
+            "certified": 10000,
+            "mean_width": 7.753273650519532e-05,
+            "wrong_decisions": 0
+          }
+        }
+      }
+    },
+    "stress": {
+      "truth": 0.0051037569941853565,
+      "logged": 0.00510375699418536,
+      "product": 0.004273596835884436,
+      "replacement_rate": 0.0,
+      "shift": 0.0002,
+      "corrected": 0.00510375699418536,
+      "per_arm": {
+        "10000000": {
+          "strata_CP": {
+            "covered": 10000,
+            "certified": 0,
+            "mean_width": 0.0022439388550249285,
+            "wrong_decisions": 0
+          },
+          "strata_H": {
+            "covered": 10000,
+            "certified": 0,
+            "mean_width": 0.001344043414698962,
+            "wrong_decisions": 0
+          },
+          "merged_CP": {
+            "covered": 10000,
+            "certified": 0,
+            "mean_width": 0.0012966302828161696,
+            "wrong_decisions": 0
+          },
+          "paired_H": {
+            "covered": 10000,
+            "certified": 0,
+            "mean_width": 0.0013464658610313708,
+            "wrong_decisions": 0
+          },
+          "product_H": {
+            "covered": 350,
+            "certified": 7334,
+            "mean_width": 0.0013429063887684806,
+            "wrong_decisions": 7334
+          }
+        },
+        "100000000": {
+          "strata_CP": {
+            "covered": 10000,
+            "certified": 0,
+            "mean_width": 0.0007091323423717905,
+            "wrong_decisions": 0
+          },
+          "strata_H": {
+            "covered": 10000,
+            "certified": 0,
+            "mean_width": 0.0004250237215049932,
+            "wrong_decisions": 0
+          },
+          "merged_CP": {
+            "covered": 10000,
+            "certified": 0,
+            "mean_width": 0.00040984524147753723,
+            "wrong_decisions": 0
+          },
+          "paired_H": {
+            "covered": 10000,
+            "certified": 0,
+            "mean_width": 0.00042578989125188933,
+            "wrong_decisions": 0
+          },
+          "product_H": {
+            "covered": 0,
+            "certified": 10000,
+            "mean_width": 0.00042466428728999556,
+            "wrong_decisions": 10000
+          }
+        },
+        "1000000000": {
+          "strata_CP": {
+            "covered": 10000,
+            "certified": 0,
+            "mean_width": 0.00022420039715813873,
+            "wrong_decisions": 0
+          },
+          "strata_H": {
+            "covered": 10000,
+            "certified": 0,
+            "mean_width": 0.00013440429643823339,
+            "wrong_decisions": 0
+          },
+          "merged_CP": {
+            "covered": 10000,
+            "certified": 0,
+            "mean_width": 0.00012958569146541402,
+            "wrong_decisions": 0
+          },
+          "paired_H": {
+            "covered": 10000,
+            "certified": 0,
+            "mean_width": 0.00013464658610313693,
+            "wrong_decisions": 0
+          },
+          "product_H": {
+            "covered": 0,
+            "certified": 10000,
+            "mean_width": 0.0001342906388768477,
+            "wrong_decisions": 10000
+          }
+        },
+        "3000000000": {
+          "strata_CP": {
+            "covered": 10000,
+            "certified": 0,
+            "mean_width": 0.00012943685945749825,
+            "wrong_decisions": 0
+          },
+          "strata_H": {
+            "covered": 10000,
+            "certified": 0,
+            "mean_width": 7.759835658070653e-05,
+            "wrong_decisions": 0
+          },
+          "merged_CP": {
+            "covered": 10000,
+            "certified": 0,
+            "mean_width": 7.481422338908382e-05,
+            "wrong_decisions": 0
+          },
+          "paired_H": {
+            "covered": 10000,
+            "certified": 0,
+            "mean_width": 7.773824273210952e-05,
+            "wrong_decisions": 0
+          },
+          "product_H": {
+            "covered": 0,
+            "certified": 10000,
+            "mean_width": 7.753273650519532e-05,
+            "wrong_decisions": 10000
+          }
+        }
+      }
+    },
+    "bad_log": {
+      "truth": 0.0051037569941853565,
+      "logged": 0.004688676915034897,
+      "product": 0.0042735968358844365,
+      "replacement_rate": 0.5,
+      "shift": 0.0002,
+      "corrected": 0.005103756994185358,
+      "per_arm": {
+        "10000000": {
+          "strata_CP": {
+            "covered": 10000,
+            "certified": 0,
+            "mean_width": 0.0022461661222347917,
+            "wrong_decisions": 0
+          },
+          "strata_H": {
+            "covered": 9976,
+            "certified": 0,
+            "mean_width": 0.0013440434929676965,
+            "wrong_decisions": 0
+          },
+          "merged_CP": {
+            "covered": 9947,
+            "certified": 0,
+            "mean_width": 0.001298055728573687,
+            "wrong_decisions": 0
+          },
+          "paired_H": {
+            "covered": 9976,
+            "certified": 0,
+            "mean_width": 0.0013464658610313708,
+            "wrong_decisions": 0
+          },
+          "product_H": {
+            "covered": 436,
+            "certified": 7220,
+            "mean_width": 0.0013429063887684806,
+            "wrong_decisions": 7220
+          },
+          "oracle_H": {
+            "covered": 10000,
+            "certified": 0,
+            "mean_width": 0.0013520516592255838,
+            "wrong_decisions": 0
+          },
+          "bounded_H": {
+            "covered": 10000,
+            "certified": 0,
+            "mean_width": 0.010854484076134319,
+            "wrong_decisions": 0
+          }
+        },
+        "100000000": {
+          "strata_CP": {
+            "covered": 222,
+            "certified": 605,
+            "mean_width": 0.0007098360038534376,
+            "wrong_decisions": 605
+          },
+          "strata_H": {
+            "covered": 0,
+            "certified": 9999,
+            "mean_width": 0.00042502371771655287,
+            "wrong_decisions": 9999
+          },
+          "merged_CP": {
+            "covered": 0,
+            "certified": 10000,
+            "mean_width": 0.0004102955384684178,
+            "wrong_decisions": 10000
+          },
+          "paired_H": {
+            "covered": 0,
+            "certified": 9999,
+            "mean_width": 0.00042578989125188933,
+            "wrong_decisions": 9999
+          },
+          "product_H": {
+            "covered": 0,
+            "certified": 10000,
+            "mean_width": 0.00042466428728999556,
+            "wrong_decisions": 10000
+          },
+          "oracle_H": {
+            "covered": 10000,
+            "certified": 0,
+            "mean_width": 0.00042755627573626623,
+            "wrong_decisions": 0
+          },
+          "bounded_H": {
+            "covered": 10000,
+            "certified": 0,
+            "mean_width": 0.00993380810635484,
+            "wrong_decisions": 0
+          }
+        },
+        "1000000000": {
+          "strata_CP": {
+            "covered": 0,
+            "certified": 10000,
+            "mean_width": 0.00022442349124327494,
+            "wrong_decisions": 10000
+          },
+          "strata_H": {
+            "covered": 0,
+            "certified": 10000,
+            "mean_width": 0.00013440429576665896,
+            "wrong_decisions": 10000
+          },
+          "merged_CP": {
+            "covered": 0,
+            "certified": 10000,
+            "mean_width": 0.00012972836908251405,
+            "wrong_decisions": 10000
+          },
+          "paired_H": {
+            "covered": 0,
+            "certified": 10000,
+            "mean_width": 0.00013464658610313693,
+            "wrong_decisions": 10000
+          },
+          "product_H": {
+            "covered": 0,
+            "certified": 10000,
+            "mean_width": 0.0001342906388768477,
+            "wrong_decisions": 10000
+          },
+          "oracle_H": {
+            "covered": 10000,
+            "certified": 0,
+            "mean_width": 0.00013520516592255803,
+            "wrong_decisions": 0
+          },
+          "bounded_H": {
+            "covered": 10000,
+            "certified": 0,
+            "mean_width": 0.009642664801206085,
+            "wrong_decisions": 0
+          }
+        },
+        "3000000000": {
+          "strata_CP": {
+            "covered": 0,
+            "certified": 10000,
+            "mean_width": 0.0001295656725487322,
+            "wrong_decisions": 10000
+          },
+          "strata_H": {
+            "covered": 0,
+            "certified": 10000,
+            "mean_width": 7.759835671416417e-05,
+            "wrong_decisions": 10000
+          },
+          "merged_CP": {
+            "covered": 0,
+            "certified": 10000,
+            "mean_width": 7.489660578188522e-05,
+            "wrong_decisions": 10000
+          },
+          "paired_H": {
+            "covered": 0,
+            "certified": 10000,
+            "mean_width": 7.773824273210952e-05,
+            "wrong_decisions": 10000
+          },
+          "product_H": {
+            "covered": 0,
+            "certified": 10000,
+            "mean_width": 7.753273650519532e-05,
+            "wrong_decisions": 10000
+          },
+          "oracle_H": {
+            "covered": 10000,
+            "certified": 0,
+            "mean_width": 7.806073894121683e-05,
+            "wrong_decisions": 0
+          },
+          "bounded_H": {
+            "covered": 10000,
+            "certified": 0,
+            "mean_width": 0.00958575645783506,
+            "wrong_decisions": 0
+          }
+        }
+      }
+    }
+  }
+}

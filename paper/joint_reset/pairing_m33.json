@@ -1,0 +1,74 @@
+{
+  "paths": [
+    {
+      "replacement": 0.5,
+      "shift": 0.0002,
+      "lower": 0.004688676915034893,
+      "upper": 0.0051037569941853565,
+      "product": 0.004273596835884432,
+      "critical_rate_for_observed_log": 0.4285816752246101,
+      "min_block_eigenvalue": 2.168404344971009e-19,
+      "max_relogging_error": 5.551115123125783e-17,
+      "max_curve_error": 6.071532165918825e-18,
+      "beyond_endpoint_eigenvalue": -6.930373458272163e-06
+    },
+    {
+      "replacement": 0.1,
+      "shift": 0.00013740812891076867,
+      "lower": 0.004958491992084955,
+      "upper": 0.0050415080079150455,
+      "product": 0.004211347849614121,
+      "critical_rate_for_observed_log": 0.052631578947367266,
+      "min_block_eigenvalue": 4.336808689942018e-19,
+      "max_relogging_error": 5.551115123125783e-17,
+      "max_curve_error": 4.336808689942018e-18,
+      "beyond_endpoint_eigenvalue": -3.845028475383443e-06
+    },
+    {
+      "replacement": 0.01,
+      "shift": 9.984514784667841e-05,
+      "lower": 0.004995849199208495,
+      "upper": 0.005004150800791507,
+      "product": 0.004173990642490582,
+      "critical_rate_for_observed_log": 0.005025125628140925,
+      "min_block_eigenvalue": 0.0,
+      "max_relogging_error": 5.551115123125783e-17,
+      "max_curve_error": 4.336808689942018e-18,
+      "beyond_endpoint_eigenvalue": -3.4949461156735893e-06
+    },
+    {
+      "replacement": 0.001,
+      "shift": 9.608884974026939e-05,
+      "lower": 0.004999584919920849,
+      "upper": 0.005000415080079151,
+      "product": 0.004170254921778227,
+      "critical_rate_for_observed_log": 0.0005002501250630751,
+      "min_block_eigenvalue": 4.336808689942018e-19,
+      "max_relogging_error": 5.551115123125783e-17,
+      "max_curve_error": 4.336808689942018e-18,
+      "beyond_endpoint_eigenvalue": -3.4634124186595436e-06
+    },
+    {
+      "replacement": 0.0001,
+      "shift": 9.571321992962849e-05,
+      "lower": 0.0049999584919920865,
+      "upper": 0.0050000415080079155,
+      "product": 0.004169881349706993,
+      "critical_rate_for_observed_log": 5.0002500123284434e-05,
+      "min_block_eigenvalue": 0.0,
+      "max_relogging_error": 5.551115123125783e-17,
+      "max_curve_error": 3.469446951953614e-18,
+      "beyond_endpoint_eigenvalue": -3.460290317684224e-06
+    }
+  ],
+  "audit": {
+    "per_arm": 1000000000,
+    "per_cell": 3000,
+    "center": 0.004904852615111701,
+    "stat_radius": 6.932961990121115e-05,
+    "error_scale": 0.00950801821510295,
+    "required_strictly_below": 0.0027153676405539764,
+    "zero_mismatch_limit": 0.0021300381273331006,
+    "combined": 0.004994434676326458
+  }
+}

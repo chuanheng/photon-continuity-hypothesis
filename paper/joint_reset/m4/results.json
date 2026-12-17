@@ -1,0 +1,60 @@
+{
+  "witness": {
+    "contrasts": {
+      "A": [
+        "28094317/5366382500",
+        0.005235243108369558
+      ],
+      "B": [
+        "25794317/5366382500",
+        0.004806648985606225
+      ]
+    },
+    "determinants": {
+      "A": [
+        "2710279/631250000",
+        "0"
+      ],
+      "B": [
+        "742488179/63756250000",
+        "75/10201"
+      ]
+    },
+    "max_difference": "0",
+    "upper_cut_for_two_sided_01": 43,
+    "monitor": {
+      "phase_deg": 4.979105843998312,
+      "polar_deg": 5.724810452223496,
+      "min_signed_mean": 0.031245544160235967,
+      "detected_events": 14152,
+      "optical_energy_J": 1.8136891464755894e-15,
+      "historical_USD": 5010.53,
+      "per_panel_false_A": 7.258805396002488e-09,
+      "per_panel_false_B": 9.409259037669383e-05,
+      "all_panels_union": 0.006021925784108405
+    },
+    "qualification": {
+      "n_per_cell": 20000,
+      "max_failures": 9,
+      "cell_false_accept": 0.00497943050610858,
+      "cell_false_reject": 0.00812562803928656,
+      "family_power_lower": 0.9349949756857076
+    }
+  },
+  "rehearsal": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "label_seed": 132840,
+    "draw_seed": 132841,
+    "log_only": {
+      "sha256": "50a90d08366ff2b427a1091d57c6fbc37605581d7a982241044c0c4971f1fd10",
+      "correct": 23,
+      "two_sided_chance_p": 0.0327657590988232
+    },
+    "independent_monitor": {
+      "sha256": "8967c68166212fd1842d0d0453a7991275115a425296c399edf62d67c9872444",
+      "correct": 64,
+      "two_sided_chance_p": 1.0842021724855044e-19
+    }
+  }
+}

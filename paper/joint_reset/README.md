@@ -1,4 +1,12 @@
-# 联合复位论文复现包 · M5
+# 联合复位与光子身份研究 · M6
+
+## M6　永久身份能预测什么？
+
+[中文论文](m6/paper_zh.pdf) · [English paper](m6/paper_en.pdf) · [复算、证据及限制](m6/README.md) · [已执行笔记本](m6/reproduce_m6.ipynb) · [外部复核表](m6/external_check_zh.md) · [内部审查](m6/referee_zh.md)
+
+若同一对光子始终能对来源顺序提供有统一正优势的新证据，且回答率有正下限，则交换期望必须为零。这个条件可以受检验。仅有守恒不会自动产生这种能力。第 7 节给出两个在任意样本量下主计数都相同的模型，指出下一步需要独立监测的透射率变化。仍无新的实验排除。
+
+## 联合复位论文原始图表与复算
 
 [已执行的 Jupyter 笔记本](reproduce_m32.ipynb) · [六页 PDF](figures/figures.pdf) · [绘图数据 CSV](figures/data.csv) · [英文提纲](paper_outline.md) · [数学证明](m31_zh.md) · [内部审查](referee_m31_zh.md)
 

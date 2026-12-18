@@ -1,0 +1,1 @@
+run_id,block_id,input_state,route_blind,axis,window_ns,exposure_s,eligible_heralds,single_a_plus,single_a_minus,single_b_plus,single_b_minus,coinc_pp,coinc_pm,coinc_mp,coinc_mm,noncoincidence_gates,multiple_hit_gates,missing_gates,calibration_id,selection_rule_id

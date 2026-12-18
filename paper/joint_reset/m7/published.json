@@ -1,0 +1,24 @@
+{
+  "scope": "Manual transcription of public summaries only. No event-level observations. Values in parentheses transcribed separately, not assigned independent Gaussian errors.",
+  "su": {
+    "doi": "10.1088/0256-307X/38/9/094202",
+    "location": "Su et al., Chin. Phys. Lett. 38 (2021), text about Fig. 3(b,d) and caption. Approximate relative levels. Orthogonal polarization reference.",
+    "same": 0.30, "different": 1.70, "bin_ns": 32, "omit_halfwidth_ns": 25
+  },
+  "davidson": {
+    "doi": "10.1103/PhysRevLett.131.033601",
+    "location": "Davidson et al., PRL 131 (2023), Fig. 3(b). arXiv:2302.09508 supplement S5, S6.",
+    "sync_visibility": 0.76, "reported_error": 0.02, "window_ns": 3.5, "intensity_overlap": 0.91
+  },
+  "nakav": {
+    "doi": "10.1103/c318-t2vn",
+    "numerical_version": "https://arxiv.org/abs/2505.03960v1",
+    "location": "Nakav et al., manuscript pp. 2-3, Fig. 2(b-e), S3-S5. Listed order, fixed-window reconstruction, not raw frequencies.",
+    "window_ns": 1.0, "accepted_fraction_description": "56% of photons",
+    "visibility": 0.90, "visibility_reported_error": 0.02,
+    "order": ["Psi-", "Psi+", "Phi-", "Phi+"],
+    "fidelities": [0.822, 0.838, 0.796, 0.838],
+    "reported_errors": [0.005, 0.003, 0.002, 0.007],
+    "chsh_phi_plus": 2.23, "chsh_reported_error": 0.09
+  }
+}

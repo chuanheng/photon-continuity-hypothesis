@@ -1,0 +1,260 @@
+{
+  "seed": 170001,
+  "versions": [
+    "3.12.16",
+    "2.3.5"
+  ],
+  "q1": [
+    {
+      "eps": 0,
+      "distance": 0,
+      "required_upper_bound": 0
+    },
+    {
+      "eps": 0.001,
+      "distance": 0.001,
+      "required_upper_bound": 0.001
+    },
+    {
+      "eps": 0.01,
+      "distance": 0.01,
+      "required_upper_bound": 0.01
+    },
+    {
+      "eps": 0.05,
+      "distance": 0.05,
+      "required_upper_bound": 0.05
+    },
+    {
+      "eps": 0.2,
+      "distance": 0.2,
+      "required_upper_bound": 0.2
+    }
+  ],
+  "q2": [
+    {
+      "dimension": 1,
+      "capacity_bits": 0.0,
+      "orthogonal_records": 1
+    },
+    {
+      "dimension": 2,
+      "capacity_bits": 1.0,
+      "orthogonal_records": 2
+    },
+    {
+      "dimension": 4,
+      "capacity_bits": 2.0,
+      "orthogonal_records": 4
+    },
+    {
+      "dimension": 8,
+      "capacity_bits": 3.0,
+      "orthogonal_records": 8
+    },
+    {
+      "dimension": 16,
+      "capacity_bits": 4.0,
+      "orthogonal_records": 16
+    }
+  ],
+  "q3": [
+    {
+      "n": 2,
+      "mean_exp": 0.0,
+      "offdiag_abs": 6.123233995736766e-17
+    },
+    {
+      "n": 4,
+      "mean_exp": -5.551115123125783e-17,
+      "offdiag_abs": 6.206335383118183e-17
+    },
+    {
+      "n": 8,
+      "mean_exp": -4.3063660604970826e-17,
+      "offdiag_abs": 4.308740668371214e-17
+    },
+    {
+      "n": 16,
+      "mean_exp": -5.658387411740342e-17,
+      "offdiag_abs": 5.658387411740342e-17
+    },
+    {
+      "n": 64,
+      "mean_exp": -1.734723475976807e-17,
+      "offdiag_abs": 1.7574780101670243e-17
+    }
+  ],
+  "q4": [
+    {
+      "matrix": [
+        [
+          0.98,
+          0.01
+        ],
+        [
+          0.02,
+          0.99
+        ]
+      ],
+      "apparent_gap": 0.97,
+      "determinant": 0.97
+    },
+    {
+      "matrix": [
+        [
+          0.9,
+          0.05
+        ],
+        [
+          0.1,
+          0.95
+        ]
+      ],
+      "apparent_gap": 0.85,
+      "determinant": 0.85
+    },
+    {
+      "matrix": [
+        [
+          0.8,
+          0.2
+        ],
+        [
+          0.2,
+          0.8
+        ]
+      ],
+      "apparent_gap": 0.6000000000000001,
+      "determinant": 0.6000000000000001
+    }
+  ],
+  "q5": [
+    {
+      "delay": 0,
+      "peak_index": 0,
+      "causal": true,
+      "correlation": 1.0
+    },
+    {
+      "delay": 1,
+      "peak_index": 1,
+      "causal": true,
+      "correlation": 0.0
+    },
+    {
+      "delay": 10,
+      "peak_index": 10,
+      "causal": true,
+      "correlation": 0.0
+    },
+    {
+      "delay": 100,
+      "peak_index": 100,
+      "causal": true,
+      "correlation": 0.0
+    }
+  ],
+  "q6": [
+    {
+      "phi": 0,
+      "population_tv": 0.0,
+      "x_difference": 1.0
+    },
+    {
+      "phi": 0.7853981633974483,
+      "population_tv": 0.0,
+      "x_difference": 0.7071067811865476
+    },
+    {
+      "phi": 1.5707963267948966,
+      "population_tv": 0.0,
+      "x_difference": 6.123233995736766e-17
+    }
+  ],
+  "q7": [
+    {
+      "eta": 0.2,
+      "energy_residual": 0.8,
+      "upper_with_calibration": 0.81
+    },
+    {
+      "eta": 0.8,
+      "energy_residual": 0.19999999999999996,
+      "upper_with_calibration": 0.21999999999999995
+    },
+    {
+      "eta": 0.95,
+      "energy_residual": 0.050000000000000044,
+      "upper_with_calibration": 0.10000000000000005
+    }
+  ],
+  "q8": [
+    {
+      "tau": 0.02,
+      "integral": 1.2707470412683992,
+      "mean_time": 0.015414940825367983
+    },
+    {
+      "tau": 0.1,
+      "integral": 1.050833194477505,
+      "mean_time": 0.0950833194477505
+    },
+    {
+      "tau": 0.5,
+      "integral": 1.0100333310292795,
+      "mean_time": 0.4950166459440203
+    }
+  ],
+  "q9": [
+    {
+      "angle": 0,
+      "z_probability": 1.0,
+      "x_coherence": 0.0
+    },
+    {
+      "angle": 0.7853981633974483,
+      "z_probability": 0.8535533905932737,
+      "x_coherence": 0.7071067811865476
+    },
+    {
+      "angle": 1.5707963267948966,
+      "z_probability": 0.5000000000000001,
+      "x_coherence": 1.0
+    }
+  ],
+  "q10": [
+    {
+      "n": 500,
+      "delta": 0.05,
+      "alpha": 0.01,
+      "normal_power": 0.15994341460507444,
+      "mc_power": 0.0844,
+      "seed": 170001
+    },
+    {
+      "n": 1000,
+      "delta": 0.05,
+      "alpha": 0.01,
+      "normal_power": 0.36701813722170984,
+      "mc_power": 0.3219,
+      "seed": 170001
+    },
+    {
+      "n": 2000,
+      "delta": 0.05,
+      "alpha": 0.01,
+      "normal_power": 0.7212128717519106,
+      "mc_power": 0.7955,
+      "seed": 170001
+    },
+    {
+      "n": 5000,
+      "delta": 0.05,
+      "alpha": 0.01,
+      "normal_power": 0.9923283041738362,
+      "mc_power": 0.9998,
+      "seed": 170001
+    }
+  ]
+}

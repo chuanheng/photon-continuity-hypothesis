@@ -1,0 +1,3 @@
+# M10 internal review (English summary)
+
+The ten studies test standard loss, generalized amplitude damping, complete reset, Markov decay, thermal re-emission, detailed balance, Landauer erasure, redundant environment records, classical Petz recovery, and detector drift. None introduces a photon-specific field or uses real experimental data. Information retained in a purification or environment is not identified with the persistence of an individual photon. The falsification target is a calibrated reset channel with a specified accessible environment. The notebook was executed cell by cell in a fresh Python process because ipykernel was unavailable in this runtime.

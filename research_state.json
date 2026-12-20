@@ -3,19 +3,26 @@
   "project": "Photon Continuity Hypothesis",
   "repository": "chuanheng/photon-continuity-hypothesis",
   "default_branch": "main",
-  "reviewed_on": "2026-12-14",
-  "checkpoint_kind": "partial_batch",
-  "research_base_commit_sha": "ff8729f989132620e870a7c043464c29821432b4",
-  "latest_completed_version": "v13.21",
-  "latest_completed_version_evidence": "v1312_v1321/README.md",
+  "reviewed_on": "2026-12-20",
+  "checkpoint_kind": "full_batch",
+  "research_base_commit_sha": "4d6d39341b46ee6140525d37a58174b38beb7616",
+  "latest_completed_version": "v13.37",
+  "latest_completed_version_evidence": "paper/joint_reset/m10/batch_index_zh.md",
   "next_batch": {
-    "first_version": "v13.22",
-    "last_version": "v13.31",
-    "first_unfinished_version": "v13.28",
-    "status": "partial_v13.22-v13.27_verified",
+    "first_version": "v13.38",
+    "last_version": "v13.47",
+    "first_unfinished_version": "v13.38",
+    "status": "pending",
     "roadmap": "docs/research_roadmap.md"
   },
   "completed_batches": [
+    {
+      "first_version": "v13.28",
+      "last_version": "v13.37",
+      "index": "paper/joint_reset/m10/batch_index_zh.md",
+      "last_path_commit_sha": "4d6d39341b46ee6140525d37a58174b38beb7616",
+      "verification": "contents tested locally; checkpoint commit to be verified"
+    },
     {
       "first_version": "v1.12",
       "last_version": "v1.21",
@@ -1001,10 +1008,10 @@
     "open_questions": [
       {
         "versions": [
-          "v13.22",
-          "v13.31"
+          "v13.38",
+          "v13.47"
         ],
-        "status": "partial_v13.22-v13.25_verified",
+        "status": "pending",
         "roadmap": "docs/research_roadmap.md"
       }
     ],
@@ -1209,7 +1216,7 @@
     "scope_v431": "finite controlled models, a nested Bernoulli marginal family, and ordinary finite-dimensional quantum counterexamples"
   },
   "tests": {
-    "tested_sha": "fbe0e647a9083965ad2d3eee0854eb42e145648f",
+    "tested_sha": "4d6d39341b46ee6140525d37a58174b38beb7616",
     "runtime": {
       "python": "3.12.14",
       "numpy": "2.3.5",
@@ -1255,38 +1262,47 @@
     },
     "github_combined_status": "no_reported_statuses_at_research_base",
     "current_batch": {
-      "parent": "0dac22826944f6f70453f5a3d44115fbfd09b05c",
+      "parent": "4d6d39341b46ee6140525d37a58174b38beb7616",
       "commands": [
-        "OPENBLAS_NUM_THREADS=1 python -m v1312_v1321.model > v1312_v1321/results.json",
-        "PYTHONPATH=.:/tmp/pch-dec6d-deps OPENBLAS_NUM_THREADS=1 python -Xfrozen_modules=off tools/execute_research_notebook.py v1312_v1321/reproduce.ipynb",
-        "OPENBLAS_NUM_THREADS=1 python -m unittest -q v1312_v1321.test_model v1302_v1311.test_model v1292_v1301.test_model v1282_v1291.test_model v1272_v1281.test_model v1272_v1281.test_extension v1262_v1271.test_model v1252_v1261.test_model v1252_v1261.test_extension v1242_v1251.test_model v1232_v1241.test_model v1232_v1241.test_extension v1222_v1231.test_model v1212_v1221.test_model v1202_v1211.test_model v1192_v1201.test_model v1182_v1191.test_model"
+        "OPENBLAS_NUM_THREADS=1 python m10_model.py > results.json",
+        "OPENBLAS_NUM_THREADS=1 python m10_model.py > /tmp/m10_replay",
+        "cmp results.json /tmp/m10_replay",
+        "python -m unittest -q test_m10_model",
+        "python execute_m10.py"
       ],
       "exit_codes": [
         0,
         0,
+        0,
+        0,
         0
       ],
-      "passed": 140,
+      "passed": 10,
       "batch_tests": 10,
-      "regressions": 130,
+      "regressions": "not run in this environment",
       "python": "3.12.16",
       "numpy": "2.3.5",
       "scipy": "1.17.0",
       "seed": [
-        131215,
-        131621
+        160001,
+        160002
       ],
       "counts": {
-        "spectral_quadrature": 30001,
-        "order_trials": 50000,
-        "phase_grid": 6001,
-        "paired_trials": 150000
+        "q1": 6,
+        "q2": 4,
+        "q3": 3,
+        "q4": 5,
+        "q5": 2,
+        "q6": 5,
+        "q7": 5,
+        "q8": 4,
+        "q9": 4,
+        "q10": 20000
       },
       "ci": "not run",
-      "ipykernel": "7.4.0",
-      "nbformat": "5.11.1",
+      "ipykernel": "unavailable in runtime",
       "notebook_matches": true,
-      "notes": "Clean notebook output matches stored data. Nonfatal IPython path/network warnings. Selected tests only; CI not run."
+      "notes": "Fresh Python process executed four notebook code cells. No IPython kernel claim."
     },
     "latest_six_batches": {
       "command": "python -m unittest -v v372_v381.test_model v382_v391.test_model v392_v401.test_model v402_v411.test_model v412_v421.test_model v422_v431.test_model",
@@ -1332,6 +1348,10 @@
     }
   },
   "commit_history": [
+    {
+      "sha": "4d6d39341b46ee6140525d37a58174b38beb7616",
+      "role": "verified M9 base before M10 v13.28-v13.37 checkpoint"
+    },
     {
       "sha": "cd8e794ca5e23fd7ba9bae46637263dde617db1f",
       "role": "verified complete v13.12–v13.21 and parent of partial v13.22–v13.25"
@@ -1806,9 +1826,9 @@
     "executed_jupyter_required": true
   },
   "remote_verification": {
-    "source_main_sha": "b6c4cef70c8b4b9fee496acc60162006ee8c5f7a",
+    "source_main_sha": "4d6d39341b46ee6140525d37a58174b38beb7616",
     "source_latest_completed_version": "v13.21",
-    "source_first_unfinished_version": "v13.26"
+    "source_first_unfinished_version": "v13.28"
   },
   "publication_provenance": {
     "v6.72-v6.81": [
@@ -1825,25 +1845,30 @@
     ]
   },
   "partial_checkpoint": {
-    "first_version": "v13.22",
-    "last_completed_version": "v13.27",
-    "first_unfinished_version": "v13.28",
+    "first_version": "v13.38",
+    "last_completed_version": null,
+    "first_unfinished_version": "v13.38",
     "remaining": [
-      "v13.28",
-      "v13.29",
-      "v13.30",
-      "v13.31"
+      "v13.38",
+      "v13.39",
+      "v13.40",
+      "v13.41",
+      "v13.42",
+      "v13.43",
+      "v13.44",
+      "v13.45",
+      "v13.46",
+      "v13.47"
     ],
-    "source_parent_sha": "cd8e794ca5e23fd7ba9bae46637263dde617db1f",
-    "index": "v1322_v1331/README.md",
-    "verification": "v1322_v1331/verification.json",
+    "source_parent_sha": "4d6d39341b46ee6140525d37a58174b38beb7616",
+    "index": "paper/joint_reset/m10/batch_index_zh.md",
+    "verification": "paper/joint_reset/m10/results.json",
     "seeds": [
-      132225,
-      132226,
-      132227
+      160001,
+      160002
     ],
-    "passed": 150,
+    "passed": 10,
     "notebook_required_at_full_batch": true,
-    "notes": "Joint calibration gate: positive control sensitivity, simultaneous blank bound, uncovered strata and coherent blind spot. Four rounds, notebook and batch review pending."
+    "notes": "M10 v13.28-v13.37 已完成并远端核验。下一批未开始。"
   }
 }

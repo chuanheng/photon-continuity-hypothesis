@@ -20,8 +20,8 @@
       "first_version": "v13.58",
       "last_version": "v13.67",
       "index": "paper/joint_reset/m13/batch_index_zh.md",
-      "last_path_commit_sha": "25acb4d55f417c0c39f6f7e986f94c751585d98b",
-      "verification": "contents tested locally; checkpoint commit to be verified"
+      "last_path_commit_sha": "d0bb99959c701ea4a7dd051e0601b0e3245cd255",
+      "verification": "remote contents and results verified"
     },
     {
       "first_version": "v13.48",
@@ -1237,7 +1237,7 @@
     "scope_v431": "finite controlled models, a nested Bernoulli marginal family, and ordinary finite-dimensional quantum counterexamples"
   },
   "tests": {
-    "tested_sha": "25acb4d55f417c0c39f6f7e986f94c751585d98b",
+    "tested_sha": "d0bb99959c701ea4a7dd051e0601b0e3245cd255",
     "runtime": {
       "python": "3.12.14",
       "numpy": "2.3.5",
@@ -1367,6 +1367,10 @@
     }
   },
   "commit_history": [
+    {
+      "sha": "d0bb99959c701ea4a7dd051e0601b0e3245cd255",
+      "role": "completed v13.58-v13.67 M13 checkpoint, remote files verified"
+    },
     {
       "sha": "25acb4d55f417c0c39f6f7e986f94c751585d98b",
       "role": "verified M12 checkpoint before M13 v13.58-v13.67"
@@ -1869,9 +1873,9 @@
     "executed_jupyter_required": true
   },
   "remote_verification": {
-    "source_main_sha": "25acb4d55f417c0c39f6f7e986f94c751585d98b",
-    "source_latest_completed_version": "v13.57",
-    "source_first_unfinished_version": "v13.58"
+    "source_main_sha": "d0bb99959c701ea4a7dd051e0601b0e3245cd255",
+    "source_latest_completed_version": "v13.67",
+    "source_first_unfinished_version": "v13.68"
   },
   "publication_provenance": {
     "v6.72-v6.81": [

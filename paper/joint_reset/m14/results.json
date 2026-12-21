@@ -1,0 +1,130 @@
+{
+  "seed": 200001,
+  "versions": [
+    "3.12.16",
+    "2.3.5"
+  ],
+  "q1": {
+    "min_tv": 2.7755575615628914e-17,
+    "ordinary_p": 0.52,
+    "candidate": [
+      0.52,
+      0.18,
+      0.3
+    ]
+  },
+  "q2": {
+    "min": 0.01999999999999999,
+    "max": 0.09999999999999995,
+    "argmin": 0.501
+  },
+  "q3": {
+    "n": 1000,
+    "profile_min": 7.408919355206267e-05,
+    "profile_argmin": 0.52,
+    "obs": [
+      0.5199642342839083,
+      0.1799478543015829,
+      0.3000602669725952
+    ]
+  },
+  "q4": {
+    "train": [
+      0.5228,
+      0.1792,
+      0.298
+    ],
+    "test": [
+      0.5246,
+      0.1734,
+      0.302
+    ],
+    "ordinary": [
+      0.5228,
+      0.2,
+      0.27719999999999995
+    ],
+    "test_tv": 0.026599999999999985
+  },
+  "q5": {
+    "after_candidate": [
+      0.5599999999999999,
+      0.2625,
+      0.1775
+    ],
+    "after_ordinary": [
+      0.52,
+      0.275,
+      0.20500000000000002
+    ],
+    "tv": 0.03999999999999998
+  },
+  "q6": {
+    "observational_gap": 0.0,
+    "interventional_gap": 0.08,
+    "requires_control": true
+  },
+  "q7": [
+    {
+      "theta": 0,
+      "identity_commutator_norm": 0.0,
+      "ordinary_phase_commutator_norm": 0.0
+    },
+    {
+      "theta": 0.2,
+      "identity_commutator_norm": 0.0,
+      "ordinary_phase_commutator_norm": 0.19866933079506122
+    },
+    {
+      "theta": 0.7,
+      "identity_commutator_norm": 0.0,
+      "ordinary_phase_commutator_norm": 0.644217687237691
+    },
+    {
+      "theta": 1.4,
+      "identity_commutator_norm": 0.0,
+      "ordinary_phase_commutator_norm": 0.9854497299884601
+    }
+  ],
+  "q8": [
+    {
+      "eps": 0,
+      "max_identity_signal": 0,
+      "falsify_if_lower_bound": 0.01
+    },
+    {
+      "eps": 0.001,
+      "max_identity_signal": 0.001,
+      "falsify_if_lower_bound": 0.011
+    },
+    {
+      "eps": 0.01,
+      "max_identity_signal": 0.01,
+      "falsify_if_lower_bound": 0.02
+    },
+    {
+      "eps": 0.05,
+      "max_identity_signal": 0.05,
+      "falsify_if_lower_bound": 0.060000000000000005
+    }
+  ],
+  "q9": {
+    "folds": 5,
+    "mse": [
+      0.009315594651346846,
+      0.009378649716219437,
+      0.01061236726760448,
+      0.01018138275522698,
+      0.009789521399728659
+    ],
+    "mean_mse": 0.00985550315802528
+  },
+  "q10": {
+    "n": 10000,
+    "delta": 0.03,
+    "diff": 0.014599999999999946,
+    "se": 0.007071067811865475,
+    "z": 2.0647518010647112,
+    "threshold_005": 1.96
+  }
+}

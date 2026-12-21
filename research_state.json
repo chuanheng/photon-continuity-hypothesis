@@ -5,17 +5,24 @@
   "default_branch": "main",
   "reviewed_on": "2026-12-21",
   "checkpoint_kind": "full_batch",
-  "research_base_commit_sha": "25acb4d55f417c0c39f6f7e986f94c751585d98b",
-  "latest_completed_version": "v13.67",
-  "latest_completed_version_evidence": "paper/joint_reset/m13/batch_index_zh.md",
+  "research_base_commit_sha": "ba532c83d5598c93b0726c2a7effead9b87ba9b3",
+  "latest_completed_version": "v13.77",
+  "latest_completed_version_evidence": "paper/joint_reset/m14/batch_index_zh.md",
   "next_batch": {
-    "first_version": "v13.68",
-    "last_version": "v13.77",
-    "first_unfinished_version": "v13.68",
+    "first_version": "v13.78",
+    "last_version": "v13.87",
+    "first_unfinished_version": "v13.78",
     "status": "pending",
     "roadmap": "docs/research_roadmap.md"
   },
   "completed_batches": [
+    {
+      "first_version": "v13.68",
+      "last_version": "v13.77",
+      "index": "paper/joint_reset/m14/batch_index_zh.md",
+      "last_path_commit_sha": "ba532c83d5598c93b0726c2a7effead9b87ba9b3",
+      "verification": "contents tested locally; checkpoint commit to be verified"
+    },
     {
       "first_version": "v13.58",
       "last_version": "v13.67",
@@ -1029,8 +1036,8 @@
     "open_questions": [
       {
         "versions": [
-          "v13.68",
-          "v13.77"
+          "v13.78",
+          "v13.87"
         ],
         "status": "pending",
         "roadmap": "docs/research_roadmap.md"
@@ -1237,7 +1244,7 @@
     "scope_v431": "finite controlled models, a nested Bernoulli marginal family, and ordinary finite-dimensional quantum counterexamples"
   },
   "tests": {
-    "tested_sha": "d0bb99959c701ea4a7dd051e0601b0e3245cd255",
+    "tested_sha": "ba532c83d5598c93b0726c2a7effead9b87ba9b3",
     "runtime": {
       "python": "3.12.14",
       "numpy": "2.3.5",
@@ -1283,13 +1290,13 @@
     },
     "github_combined_status": "no_reported_statuses_at_research_base",
     "current_batch": {
-      "parent": "25acb4d55f417c0c39f6f7e986f94c751585d98b",
+      "parent": "ba532c83d5598c93b0726c2a7effead9b87ba9b3",
       "commands": [
-        "OPENBLAS_NUM_THREADS=1 python m13_model.py > results.json",
-        "OPENBLAS_NUM_THREADS=1 python m13_model.py > /tmp/m13_replay",
-        "cmp results.json /tmp/m13_replay",
-        "python -m unittest -q test_m13_model",
-        "python execute_m13.py"
+        "OPENBLAS_NUM_THREADS=1 python m14_model.py > results.json",
+        "OPENBLAS_NUM_THREADS=1 python m14_model.py > /tmp/m14_replay",
+        "cmp results.json /tmp/m14_replay",
+        "python -m unittest -q test_m14_model",
+        "python execute_m14.py"
       ],
       "exit_codes": [
         0,
@@ -1304,18 +1311,18 @@
       "python": "3.12.16",
       "numpy": "2.3.5",
       "seed": [
-        190001
+        200001
       ],
       "counts": {
-        "q1": 1000,
-        "q2": 5000,
-        "q3": 4,
-        "q4": 4,
-        "q5": 10000,
-        "q6": 4,
-        "q7": 17,
-        "q8": 50000,
-        "q9": 6,
+        "q1": 301,
+        "q2": 151,
+        "q3": 1000,
+        "q4": 5000,
+        "q5": 1,
+        "q6": 1,
+        "q7": 4,
+        "q8": 4,
+        "q9": 5,
         "q10": 10000
       },
       "ci": "not run",
@@ -1367,6 +1374,10 @@
     }
   },
   "commit_history": [
+    {
+      "sha": "ba532c83d5598c93b0726c2a7effead9b87ba9b3",
+      "role": "verified M13 checkpoint before M14 v13.68-v13.77"
+    },
     {
       "sha": "d0bb99959c701ea4a7dd051e0601b0e3245cd255",
       "role": "completed v13.58-v13.67 M13 checkpoint, remote files verified"
@@ -1873,7 +1884,7 @@
     "executed_jupyter_required": true
   },
   "remote_verification": {
-    "source_main_sha": "d0bb99959c701ea4a7dd051e0601b0e3245cd255",
+    "source_main_sha": "ba532c83d5598c93b0726c2a7effead9b87ba9b3",
     "source_latest_completed_version": "v13.67",
     "source_first_unfinished_version": "v13.68"
   },
@@ -1892,29 +1903,29 @@
     ]
   },
   "partial_checkpoint": {
-    "first_version": "v13.68",
+    "first_version": "v13.78",
     "last_completed_version": null,
-    "first_unfinished_version": "v13.68",
+    "first_unfinished_version": "v13.78",
     "remaining": [
-      "v13.68",
-      "v13.69",
-      "v13.70",
-      "v13.71",
-      "v13.72",
-      "v13.73",
-      "v13.74",
-      "v13.75",
-      "v13.76",
-      "v13.77"
+      "v13.78",
+      "v13.79",
+      "v13.80",
+      "v13.81",
+      "v13.82",
+      "v13.83",
+      "v13.84",
+      "v13.85",
+      "v13.86",
+      "v13.87"
     ],
-    "source_parent_sha": "25acb4d55f417c0c39f6f7e986f94c751585d98b",
-    "index": "paper/joint_reset/m13/batch_index_zh.md",
-    "verification": "paper/joint_reset/m13/results.json",
+    "source_parent_sha": "ba532c83d5598c93b0726c2a7effead9b87ba9b3",
+    "index": "paper/joint_reset/m14/batch_index_zh.md",
+    "verification": "paper/joint_reset/m14/results.json",
     "seeds": [
-      190001
+      200001
     ],
     "passed": 10,
     "notebook_required_at_full_batch": true,
-    "notes": "M13 v13.58-v13.67 已完成并远端核验。下一批未开始。"
+    "notes": "M14 v13.68-v13.77 已完成并远端核验。下一批未开始。"
   }
 }

@@ -5,17 +5,24 @@
   "default_branch": "main",
   "reviewed_on": "2026-12-21",
   "checkpoint_kind": "full_batch",
-  "research_base_commit_sha": "ba532c83d5598c93b0726c2a7effead9b87ba9b3",
-  "latest_completed_version": "v13.77",
-  "latest_completed_version_evidence": "paper/joint_reset/m14/batch_index_zh.md",
+  "research_base_commit_sha": "71cf84130ac536a79e9e06c3b9866781cb67bb26",
+  "latest_completed_version": "v13.87",
+  "latest_completed_version_evidence": "paper/joint_reset/m15/README.md",
   "next_batch": {
-    "first_version": "v13.78",
-    "last_version": "v13.87",
-    "first_unfinished_version": "v13.78",
+    "first_version": "v13.88",
+    "last_version": "v13.97",
+    "first_unfinished_version": "v13.88",
     "status": "pending",
     "roadmap": "docs/research_roadmap.md"
   },
   "completed_batches": [
+    {
+      "first_version": "v13.78",
+      "last_version": "v13.87",
+      "index": "paper/joint_reset/m15/README.md",
+      "verification": "paper/joint_reset/m15/verification.json",
+      "commit": "containing checkpoint"
+    },
     {
       "first_version": "v13.68",
       "last_version": "v13.77",
@@ -1036,8 +1043,8 @@
     "open_questions": [
       {
         "versions": [
-          "v13.78",
-          "v13.87"
+          "v13.88",
+          "v13.97"
         ],
         "status": "pending",
         "roadmap": "docs/research_roadmap.md"
@@ -1241,10 +1248,11 @@
         "claim_excluded": "Three independent Poisson count channels suffice to distinguish an additive candidate effect when the scatter-reference efficiency is unrestricted."
       }
     ],
-    "scope_v431": "finite controlled models, a nested Bernoulli marginal family, and ordinary finite-dimensional quantum counterexamples"
+    "scope_v431": "finite controlled models, a nested Bernoulli marginal family, and ordinary finite-dimensional quantum counterexamples",
+    "M15": "Conditional coherent-residual bound. Exact ordinary material alias for both devices. No experiment. M10–M14 caveats in paper/joint_reset/m15/audit_zh.md."
   },
   "tests": {
-    "tested_sha": "8158b238c0232a9dc6ba63b493c474d302010d3d",
+    "tested_sha": "containing checkpoint, base 71cf84130ac536a79e9e06c3b9866781cb67bb26",
     "runtime": {
       "python": "3.12.14",
       "numpy": "2.3.5",
@@ -1290,6 +1298,89 @@
     },
     "github_combined_status": "no_reported_statuses_at_research_base",
     "current_batch": {
+      "parent": "71cf84130ac536a79e9e06c3b9866781cb67bb26",
+      "scope": "M15 and M10-M14 kernel replay; local Linux x86_64",
+      "python": "3.12.16",
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "ipykernel": "7.4.0",
+      "nbformat": "5.11.1",
+      "IPython": "9.19.1",
+      "seed": [
+        210015,
+        210016,
+        210017,
+        210018,
+        210019
+      ],
+      "env": {
+        "OPENBLAS_NUM_THREADS": "1",
+        "PYTHONPATH": ".:/tmp/j15"
+      },
+      "commands": [
+        "python model.py > results.json",
+        "python model.py > /tmp/m15check",
+        "cmp results.json /tmp/m15check",
+        "python -m unittest -q test_model",
+        "python review.py counts.json",
+        "python -Xfrozen_modules=off ../../../tools/execute_research_notebook.py reproduce.ipynb",
+        "cd .. && PYTHONPATH=m10:m11:m12:m13:m14:m15 python -m unittest -q test_m10_model test_m11_model test_m12_model test_m13_model test_m14_model test_model"
+      ],
+      "exit_codes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "batch_tests": 19,
+      "regressions": 51,
+      "passed": 70,
+      "notebook_matches": true,
+      "counts": {
+        "complex_trials": 1500,
+        "grid_points_per_budget": 20001,
+        "alias_cells": 180,
+        "synthetic_gates": 480000,
+        "code_cells": 5
+      },
+      "max_errors": {
+        "choi": 2.23e-16,
+        "alias_cells": 1.12e-16,
+        "TV_attainability": 1e-15
+      },
+      "ci": "not run",
+      "experiment": "synthetic only",
+      "replay": "M10-M14 exact model JSON, 5 clean in-process kernels × 4 cells, exit 0. See audit_zh.md.",
+      "recovered_failures": [
+        "First M10 kernel import failed (exit 1), added current directory to PYTHONPATH.",
+        "First combined regression failed (unittest failed, 1 error) on counts.json path. Anchored fixture to __file__ and reran tests and kernel."
+      ],
+      "warnings": [
+        "Missing cell IDs in old notebooks normalized by nbformat.",
+        "Interface enumeration denied, nonfatal. No kernel sockets used."
+      ]
+    },
+    "latest_six_batches": {
+      "command": "python -m unittest -v v372_v381.test_model v382_v391.test_model v392_v401.test_model v402_v411.test_model v412_v421.test_model v422_v431.test_model",
+      "ran": 60,
+      "passed": 60,
+      "exit_code": 0
+    },
+    "latest_seven_batches": {
+      "ran": 70,
+      "passed": 70,
+      "exit_code": 0,
+      "command": "python -m unittest -v v372_v381.test_model v382_v391.test_model v392_v401.test_model v402_v411.test_model v412_v421.test_model v422_v431.test_model v432_v441.test_model"
+    },
+    "latest_checkpoint": {
+      "parent": "71cf84130ac536a79e9e06c3b9866781cb67bb26",
+      "verification": "paper/joint_reset/m15/verification.json",
+      "passed": 70
+    },
+    "prior_to_m15": {
       "parent": "ba532c83d5598c93b0726c2a7effead9b87ba9b3",
       "commands": [
         "OPENBLAS_NUM_THREADS=1 python m14_model.py > results.json",
@@ -1329,51 +1420,13 @@
       "ipykernel": "unavailable in runtime",
       "notebook_matches": true,
       "notes": "Fresh Python process executed four notebook code cells. No IPython kernel claim."
-    },
-    "latest_six_batches": {
-      "command": "python -m unittest -v v372_v381.test_model v382_v391.test_model v392_v401.test_model v402_v411.test_model v412_v421.test_model v422_v431.test_model",
-      "ran": 60,
-      "passed": 60,
-      "exit_code": 0
-    },
-    "latest_seven_batches": {
-      "ran": 70,
-      "passed": 70,
-      "exit_code": 0,
-      "command": "python -m unittest -v v372_v381.test_model v382_v391.test_model v392_v401.test_model v402_v411.test_model v412_v421.test_model v422_v431.test_model v432_v441.test_model"
-    },
-    "latest_checkpoint": {
-      "parent": "b6c4cef70c8b4b9fee496acc60162006ee8c5f7a",
-      "commands": [
-        "OPENBLAS_NUM_THREADS=1 python -m v1322_v1331.model",
-        "OPENBLAS_NUM_THREADS=1 python -m unittest -q v1322_v1331.test_model v1322_v1331.test_reset_budget",
-        "OPENBLAS_NUM_THREADS=1 python -m unittest -q v1322_v1331.test_model v1322_v1331.test_reset_budget v1312_v1321.test_model v1302_v1311.test_model v1292_v1301.test_model v1282_v1291.test_model v1272_v1281.test_model v1272_v1281.test_extension v1262_v1271.test_model v1252_v1261.test_model v1252_v1261.test_extension v1242_v1251.test_model v1232_v1241.test_model v1232_v1241.test_extension v1222_v1231.test_model v1212_v1221.test_model v1202_v1211.test_model v1192_v1201.test_model v1182_v1191.test_model"
-      ],
-      "exit_codes": [
-        0,
-        0,
-        0
-      ],
-      "passed": 145,
-      "batch_tests": 5,
-      "regressions": 140,
-      "python": "3.12.16",
-      "numpy": "2.3.5",
-      "scipy": "1.17.0",
-      "seed": [
-        132225,
-        132226
-      ],
-      "counts": {
-        "ratio_trials": 150000,
-        "phase_grid": 1001,
-        "joint_reset_trials": 40000
-      },
-      "ci": "not run",
-      "notes": "Focused partial checkpoint. SciPy exact one-sided limits. Notebook and batch review pending five remaining rounds."
     }
   },
   "commit_history": [
+    {
+      "sha": "71cf84130ac536a79e9e06c3b9866781cb67bb26",
+      "role": "verified main after M14; old claims qualified in M15 audit"
+    },
     {
       "sha": "8158b238c0232a9dc6ba63b493c474d302010d3d",
       "role": "completed v13.68-v13.77 M14 checkpoint, remote files verified"
@@ -1880,7 +1933,7 @@
     }
   ],
   "checkpoint_commit_location": "Containing main commit",
-  "previous_research_base_commit_sha": "0dac22826944f6f70453f5a3d44115fbfd09b05c",
+  "previous_research_base_commit_sha": "ba532c83d5598c93b0726c2a7effead9b87ba9b3",
   "workflow": {
     "rounds_per_checkpoint": 10,
     "target_rounds_per_run": 20,
@@ -1888,7 +1941,7 @@
     "executed_jupyter_required": true
   },
   "remote_verification": {
-    "source_main_sha": "8158b238c0232a9dc6ba63b493c474d302010d3d",
+    "source_main_sha": "71cf84130ac536a79e9e06c3b9866781cb67bb26",
     "source_latest_completed_version": "v13.77",
     "source_first_unfinished_version": "v13.78"
   },
@@ -1906,30 +1959,5 @@
       "31dd2bbb4f8f99880b8f692cfa2a45dee2fb1a06"
     ]
   },
-  "partial_checkpoint": {
-    "first_version": "v13.78",
-    "last_completed_version": null,
-    "first_unfinished_version": "v13.78",
-    "remaining": [
-      "v13.78",
-      "v13.79",
-      "v13.80",
-      "v13.81",
-      "v13.82",
-      "v13.83",
-      "v13.84",
-      "v13.85",
-      "v13.86",
-      "v13.87"
-    ],
-    "source_parent_sha": "ba532c83d5598c93b0726c2a7effead9b87ba9b3",
-    "index": "paper/joint_reset/m14/batch_index_zh.md",
-    "verification": "paper/joint_reset/m14/results.json",
-    "seeds": [
-      200001
-    ],
-    "passed": 10,
-    "notebook_required_at_full_batch": true,
-    "notes": "M14 v13.68-v13.77 已完成并远端核验。下一批未开始。"
-  }
+  "partial_checkpoint": null
 }

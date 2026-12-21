@@ -1,0 +1,66 @@
+{
+  "parent": "71cf84130ac536a79e9e06c3b9866781cb67bb26",
+  "scope": "M15 and M10-M14 kernel replay; local Linux x86_64",
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "ipykernel": "7.4.0",
+  "nbformat": "5.11.1",
+  "IPython": "9.19.1",
+  "seed": [
+    210015,
+    210016,
+    210017,
+    210018,
+    210019
+  ],
+  "env": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "PYTHONPATH": ".:/tmp/j15"
+  },
+  "commands": [
+    "python model.py > results.json",
+    "python model.py > /tmp/m15check",
+    "cmp results.json /tmp/m15check",
+    "python -m unittest -q test_model",
+    "python review.py counts.json",
+    "python -Xfrozen_modules=off ../../../tools/execute_research_notebook.py reproduce.ipynb",
+    "cd .. && PYTHONPATH=m10:m11:m12:m13:m14:m15 python -m unittest -q test_m10_model test_m11_model test_m12_model test_m13_model test_m14_model test_model"
+  ],
+  "exit_codes": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "batch_tests": 19,
+  "regressions": 51,
+  "passed": 70,
+  "notebook_matches": true,
+  "counts": {
+    "complex_trials": 1500,
+    "grid_points_per_budget": 20001,
+    "alias_cells": 180,
+    "synthetic_gates": 480000,
+    "code_cells": 5
+  },
+  "max_errors": {
+    "choi": 2.23e-16,
+    "alias_cells": 1.12e-16,
+    "TV_attainability": 1e-15
+  },
+  "ci": "not run",
+  "experiment": "synthetic only",
+  "replay": "M10-M14 exact model JSON, 5 clean in-process kernels × 4 cells, exit 0. See audit_zh.md.",
+  "recovered_failures": [
+    "First M10 kernel import failed (exit 1), added current directory to PYTHONPATH.",
+    "First combined regression failed (unittest failed, 1 error) on counts.json path. Anchored fixture to __file__ and reran tests and kernel."
+  ],
+  "warnings": [
+    "Missing cell IDs in old notebooks normalized by nbformat.",
+    "Interface enumeration denied, nonfatal. No kernel sockets used."
+  ]
+}

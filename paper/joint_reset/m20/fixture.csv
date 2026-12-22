@@ -1,0 +1,7 @@
+slot,basis,control,pol
+1,X,+,C
+2,Z,?,E
+3,X,?,N
+4,Z,+,C
+5,X,-,E
+6,Z,-,N

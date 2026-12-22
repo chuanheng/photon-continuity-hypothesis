@@ -4,15 +4,15 @@
   "repository": "chuanheng/photon-continuity-hypothesis",
   "default_branch": "main",
   "reviewed_on": "2026-12-22",
-  "checkpoint_kind": "full_batch",
-  "research_base_commit_sha": "d70de6021e7fb63b0b1c42197995eace8592d2c3",
+  "checkpoint_kind": "partial",
+  "research_base_commit_sha": "ccb141d962765f8d5d2f88585818c141b06e5771",
   "latest_completed_version": "v14.27",
   "latest_completed_version_evidence": "paper/joint_reset/m19/README.md",
   "next_batch": {
     "first_version": "v14.28",
     "last_version": "v14.37",
-    "first_unfinished_version": "v14.28",
-    "status": "pending",
+    "first_unfinished_version": "v14.30",
+    "status": "partial",
     "roadmap": "docs/research_roadmap.md"
   },
   "completed_batches": [
@@ -21,7 +21,7 @@
       "last_version": "v14.27",
       "index": "paper/joint_reset/m19/README.md",
       "verification": "paper/joint_reset/m19/verification.json",
-      "commit": "containing checkpoint"
+      "commit": "ccb141d962765f8d5d2f88585818c141b06e5771"
     },
     {
       "first_version": "v14.08",
@@ -1071,12 +1071,11 @@
     "open_questions": [
       {
         "versions": [
-          "v14.28",
+          "v14.30",
           "v14.37"
         ],
-        "question": "从外部可复核性出发，检验控制缺读与偏振相关时的可辨识范围。优先核查可用联合数据和最小记录格式。",
         "status": "pending",
-        "roadmap": "docs/research_roadmap.md"
+        "question": "Audit raw external records for control misses vs polarization erasure; simultaneous uncertainty over unknown assignments"
       }
     ],
     "scoped_counterexamples": [
@@ -1282,10 +1281,11 @@
     "M16": "两台普通装置在六态校准完全相同，主门 W 可差 0.08。推得给定辅助态重叠下限的聚合紧界，仍无实测证书或身份独有预测。",
     "M17": "给出可信六态与隔离控制下三张聚合表的普通模型相容充要条件。提前泄漏输入标签可伪造违规。无实测，无身份独有预测。",
     "M18": "逐次条件检验允许普通记忆，成对配额和约一度的相对轴偏差都能制造异常。没有独立标定或实测信号。",
-    "M19": "固定轴误差不足以拟合指定合成 Z 表与 X 均值。核对外部论文四态汇总，缺少控制读出，无法验证联合复位。"
+    "M19": "固定轴误差不足以拟合指定合成 Z 表与 X 均值。核对外部论文四态汇总，缺少控制读出，无法验证联合复位。",
+    "M20_partial": "Conditional X missingness bound; ordinary Z selective control dropout counterexample. Synthetic only."
   },
   "tests": {
-    "tested_sha": "containing checkpoint, base d70de6021e7fb63b0b1c42197995eace8592d2c3",
+    "tested_sha": "containing partial checkpoint, base ccb141d962765f8d5d2f88585818c141b06e5771",
     "runtime": {
       "python": "3.12.16",
       "numpy": "2.3.5",
@@ -1331,30 +1331,29 @@
     },
     "github_combined_status": "not checked for this checkpoint",
     "current_batch": {
-      "parent": "d70de6021e7fb63b0b1c42197995eace8592d2c3",
-      "scope": "M19 local + regression from M15",
+      "parent": "ccb141d962765f8d5d2f88585818c141b06e5771",
       "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
       "python": "3.12.16",
       "numpy": "2.3.5",
       "scipy": "1.17.0",
       "ipykernel": "7.4.0",
       "nbformat": "5.11.1",
-      "IPython": "9.19.1",
-      "seed": [
-        221900,
-        221901
-      ],
       "env": {
-        "OPENBLAS_NUM_THREADS": "1",
-        "PYTHONPATH": ".:/tmp/j16 (staged ipykernel and nbformat)"
+        "PYTHONPATH": ".:/tmp/j16",
+        "OPENBLAS_NUM_THREADS": "1"
       },
+      "seed": [
+        222000,
+        222001
+      ],
       "commands": [
-        "python angle.py > results.json",
-        "python angle.py > /tmp/m19check",
-        "cmp results.json /tmp/m19check",
-        "python -m unittest -q test_angle",
+        "python missing.py > results.json",
+        "python missing.py fixture.csv 6 > demo.json",
+        "python missing.py >/tmp/m20check && cmp results.json /tmp/m20check",
+        "python missing.py fixture.csv 6 >/tmp/m20demo && cmp demo.json /tmp/m20demo",
+        "python -m unittest -q test_missing",
         "python -Xfrozen_modules=off ../../../tools/execute_research_notebook.py reproduce.ipynb",
-        "cd .. && PYTHONPATH=m15:m16:m17:m18:m19 python -m unittest -q test_model test_transfer test_bridge test_sequential test_angle"
+        "cd .. && PYTHONPATH=m15:m16:m17:m18:m19:m20 python -m unittest -q test_model test_transfer test_bridge test_sequential test_angle test_missing"
       ],
       "exit_codes": [
         0,
@@ -1362,14 +1361,15 @@
         0,
         0,
         0,
+        0,
         0
       ],
-      "batch_tests": 11,
-      "regressions": 54,
-      "passed": 65,
-      "notebook": "new process in-process ipykernel 1..3, results match, tests OK",
-      "github_actions": "not run by author",
-      "errors": "501 saturation tests max 2.23e-16. Table I effect residual 1.12e-16. Fixed and drifting tests exploratory only. Notebook in-process execution completed despite interface warning EPERM."
+      "batch_tests": 5,
+      "regressions": 65,
+      "passed": 70,
+      "notebook": "new ipykernel cells 1..3 equal outputs and OK",
+      "errors": "X minimum slack 1.83829e-8; analytic endpoint within 1e-12; 1000 box tests tolerance 1e-13. Socket-free kernel; local interface discovery warning.",
+      "github_actions": "not run by author"
     },
     "latest_six_batches": {
       "command": "python -m unittest -v v372_v381.test_model v382_v391.test_model v392_v401.test_model v402_v411.test_model v412_v421.test_model v422_v431.test_model",
@@ -1383,7 +1383,7 @@
       "exit_code": 0,
       "command": "python -m unittest -v v372_v381.test_model v382_v391.test_model v392_v401.test_model v402_v411.test_model v412_v421.test_model v422_v431.test_model v432_v441.test_model"
     },
-    "latest_checkpoint": "paper/joint_reset/m19/verification.json",
+    "latest_checkpoint": "paper/joint_reset/m20/verification.json",
     "prior_to_m15": {
       "parent": "ba532c83d5598c93b0726c2a7effead9b87ba9b3",
       "commands": [
@@ -1424,9 +1424,54 @@
       "ipykernel": "unavailable in runtime",
       "notebook_matches": true,
       "notes": "Fresh Python process executed four notebook code cells. No IPython kernel claim."
+    },
+    "latest_complete_batch": {
+      "parent": "d70de6021e7fb63b0b1c42197995eace8592d2c3",
+      "scope": "M19 local + regression from M15",
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+      "python": "3.12.16",
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "ipykernel": "7.4.0",
+      "nbformat": "5.11.1",
+      "IPython": "9.19.1",
+      "seed": [
+        221900,
+        221901
+      ],
+      "env": {
+        "OPENBLAS_NUM_THREADS": "1",
+        "PYTHONPATH": ".:/tmp/j16 (staged ipykernel and nbformat)"
+      },
+      "commands": [
+        "python angle.py > results.json",
+        "python angle.py > /tmp/m19check",
+        "cmp results.json /tmp/m19check",
+        "python -m unittest -q test_angle",
+        "python -Xfrozen_modules=off ../../../tools/execute_research_notebook.py reproduce.ipynb",
+        "cd .. && PYTHONPATH=m15:m16:m17:m18:m19 python -m unittest -q test_model test_transfer test_bridge test_sequential test_angle"
+      ],
+      "exit_codes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "batch_tests": 11,
+      "regressions": 54,
+      "passed": 65,
+      "notebook": "new process in-process ipykernel 1..3, results match, tests OK",
+      "github_actions": "not run by author",
+      "errors": "501 saturation tests max 2.23e-16. Table I effect residual 1.12e-16. Fixed and drifting tests exploratory only. Notebook in-process execution completed despite interface warning EPERM."
     }
   },
   "commit_history": [
+    {
+      "sha": "ccb141d962765f8d5d2f88585818c141b06e5771",
+      "role": "M19 main verified before M20 partial"
+    },
     {
       "sha": "d70de6021e7fb63b0b1c42197995eace8592d2c3",
       "role": "verified main before M19"
@@ -1953,7 +1998,7 @@
     }
   ],
   "checkpoint_commit_location": "Containing main commit",
-  "previous_research_base_commit_sha": "276207cf323c679d47d3091a43e7b04014763393",
+  "previous_research_base_commit_sha": "d70de6021e7fb63b0b1c42197995eace8592d2c3",
   "workflow": {
     "rounds_per_checkpoint": 10,
     "target_rounds_per_run": 20,
@@ -1961,9 +2006,9 @@
     "executed_jupyter_required": true
   },
   "remote_verification": {
-    "source_main_sha": "d70de6021e7fb63b0b1c42197995eace8592d2c3",
-    "source_latest_completed_version": "v14.17",
-    "source_first_unfinished_version": "v14.18"
+    "source_main_sha": "ccb141d962765f8d5d2f88585818c141b06e5771",
+    "source_latest_completed_version": "v14.27",
+    "source_first_unfinished_version": "v14.28"
   },
   "publication_provenance": {
     "v6.72-v6.81": [
@@ -1979,5 +2024,33 @@
       "31dd2bbb4f8f99880b8f692cfa2a45dee2fb1a06"
     ]
   },
-  "partial_checkpoint": null
+  "partial_checkpoint": {
+    "parent": "ccb141d962765f8d5d2f88585818c141b06e5771",
+    "first_version": "v14.28",
+    "last_version": "v14.37",
+    "completed": [
+      "v14.28",
+      "v14.29"
+    ],
+    "remaining": [
+      "v14.30",
+      "v14.31",
+      "v14.32",
+      "v14.33",
+      "v14.34",
+      "v14.35",
+      "v14.36",
+      "v14.37"
+    ],
+    "first_unfinished_version": "v14.30",
+    "seed": [
+      222000,
+      222001
+    ],
+    "index": "paper/joint_reset/m20/README.md",
+    "verification": "paper/joint_reset/m20/verification.json",
+    "next_step": "Audit raw external records for control misses vs polarization erasure; simultaneous uncertainty over unknown assignments",
+    "limitations": "No matching external joint event log in reviewed material. Six-row fixture synthetic.",
+    "commit": "containing checkpoint"
+  }
 }

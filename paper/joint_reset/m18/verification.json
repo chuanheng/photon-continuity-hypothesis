@@ -1,0 +1,41 @@
+{
+  "parent": "276207cf323c679d47d3091a43e7b04014763393",
+  "scope": "M18 local + regression from M15",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "ipykernel": "7.4.0",
+  "nbformat": "5.11.1",
+  "IPython": "9.19.1",
+  "seed": [
+    221800,
+    221801
+  ],
+  "env": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "PYTHONPATH": ".:/tmp/j16 (staged ipykernel and nbformat)"
+  },
+  "commands": [
+    "python sequential.py > results.json",
+    "python sequential.py > /tmp/m18check",
+    "cmp results.json /tmp/m18check",
+    "python -m unittest -q test_sequential",
+    "python -Xfrozen_modules=off ../../../tools/execute_research_notebook.py reproduce.ipynb",
+    "cd .. && PYTHONPATH=m15:m16:m17:m18 python -m unittest -q test_model test_transfer test_bridge test_sequential"
+  ],
+  "exit_codes": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "batch_tests": 10,
+  "regressions": 44,
+  "passed": 54,
+  "notebook": "new process in-process ipykernel 1..3, results match, tests OK",
+  "github_actions": "not run by author",
+  "errors": "First python -m unittest -q test_sequential exit 1: 1 error/10 at orthogonal tag, trace distance exceeded 1 by roundoff. Clipped within 1e-12 and retested, 10/10. 501 spectral checks max error 2.23e-16. In-process notebook completed despite interface warning EPERM."
+}

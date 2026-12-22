@@ -3,25 +3,32 @@
   "project": "Photon Continuity Hypothesis",
   "repository": "chuanheng/photon-continuity-hypothesis",
   "default_branch": "main",
-  "reviewed_on": "2026-12-21",
+  "reviewed_on": "2026-12-22",
   "checkpoint_kind": "full_batch",
-  "research_base_commit_sha": "71cf84130ac536a79e9e06c3b9866781cb67bb26",
-  "latest_completed_version": "v13.87",
-  "latest_completed_version_evidence": "paper/joint_reset/m15/README.md",
+  "research_base_commit_sha": "203a0239676e35476deb57eae4e4cecbf62bd552",
+  "latest_completed_version": "v13.97",
+  "latest_completed_version_evidence": "paper/joint_reset/m16/README.md",
   "next_batch": {
-    "first_version": "v13.88",
-    "last_version": "v13.97",
-    "first_unfinished_version": "v13.88",
+    "first_version": "v13.98",
+    "last_version": "v14.07",
+    "first_unfinished_version": "v13.98",
     "status": "pending",
     "roadmap": "docs/research_roadmap.md"
   },
   "completed_batches": [
     {
+      "first_version": "v13.88",
+      "last_version": "v13.97",
+      "index": "paper/joint_reset/m16/README.md",
+      "verification": "paper/joint_reset/m16/verification.json",
+      "commit": "containing checkpoint"
+    },
+    {
       "first_version": "v13.78",
       "last_version": "v13.87",
       "index": "paper/joint_reset/m15/README.md",
       "verification": "paper/joint_reset/m15/verification.json",
-      "commit": "containing checkpoint"
+      "commit": "203a0239676e35476deb57eae4e4cecbf62bd552"
     },
     {
       "first_version": "v13.68",
@@ -1043,9 +1050,10 @@
     "open_questions": [
       {
         "versions": [
-          "v13.88",
-          "v13.97"
+          "v13.98",
+          "v14.07"
         ],
+        "question": "相干分支干涉能否独立给出联合辅助态重叠下限？查找监测后标签和选择性损耗。",
         "status": "pending",
         "roadmap": "docs/research_roadmap.md"
       }
@@ -1249,12 +1257,13 @@
       }
     ],
     "scope_v431": "finite controlled models, a nested Bernoulli marginal family, and ordinary finite-dimensional quantum counterexamples",
-    "M15": "Conditional coherent-residual bound. Exact ordinary material alias for both devices. No experiment. M10–M14 caveats in paper/joint_reset/m15/audit_zh.md."
+    "M15": "Conditional coherent-residual bound. Exact ordinary material alias for both devices. No experiment. M10–M14 caveats in paper/joint_reset/m15/audit_zh.md.",
+    "M16": "两台普通装置在六态校准完全相同，主门 W 可差 0.08。推得给定辅助态重叠下限的聚合紧界，仍无实测证书或身份独有预测。"
   },
   "tests": {
-    "tested_sha": "containing checkpoint, base 71cf84130ac536a79e9e06c3b9866781cb67bb26",
+    "tested_sha": "containing checkpoint, base 203a0239676e35476deb57eae4e4cecbf62bd552",
     "runtime": {
-      "python": "3.12.14",
+      "python": "3.12.16",
       "numpy": "2.3.5",
       "scipy": "1.17.0"
     },
@@ -1296,10 +1305,11 @@
       ],
       "rechecked_at_v431": true
     },
-    "github_combined_status": "no_reported_statuses_at_research_base",
+    "github_combined_status": "not checked for this checkpoint",
     "current_batch": {
-      "parent": "71cf84130ac536a79e9e06c3b9866781cb67bb26",
-      "scope": "M15 and M10-M14 kernel replay; local Linux x86_64",
+      "parent": "203a0239676e35476deb57eae4e4cecbf62bd552",
+      "scope": "M16 local + regression from M15",
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
       "python": "3.12.16",
       "numpy": "2.3.5",
       "scipy": "1.17.0",
@@ -1307,24 +1317,20 @@
       "nbformat": "5.11.1",
       "IPython": "9.19.1",
       "seed": [
-        210015,
-        210016,
-        210017,
-        210018,
-        210019
+        221600,
+        221601
       ],
       "env": {
         "OPENBLAS_NUM_THREADS": "1",
-        "PYTHONPATH": ".:/tmp/j15"
+        "PYTHONPATH": ".:/tmp/j16 (staged ipykernel and nbformat)"
       },
       "commands": [
-        "python model.py > results.json",
-        "python model.py > /tmp/m15check",
-        "cmp results.json /tmp/m15check",
-        "python -m unittest -q test_model",
-        "python review.py counts.json",
+        "python transfer.py > results.json",
+        "python transfer.py > /tmp/m16check",
+        "cmp results.json /tmp/m16check",
+        "python -m unittest -q test_transfer",
         "python -Xfrozen_modules=off ../../../tools/execute_research_notebook.py reproduce.ipynb",
-        "cd .. && PYTHONPATH=m10:m11:m12:m13:m14:m15 python -m unittest -q test_m10_model test_m11_model test_m12_model test_m13_model test_m14_model test_model"
+        "cd .. && PYTHONPATH=m15:m16:m17 python -m unittest -q test_model test_transfer"
       ],
       "exit_codes": [
         0,
@@ -1332,36 +1338,14 @@
         0,
         0,
         0,
-        0,
         0
       ],
-      "batch_tests": 19,
-      "regressions": 51,
-      "passed": 70,
-      "notebook_matches": true,
-      "counts": {
-        "complex_trials": 1500,
-        "grid_points_per_budget": 20001,
-        "alias_cells": 180,
-        "synthetic_gates": 480000,
-        "code_cells": 5
-      },
-      "max_errors": {
-        "choi": 2.23e-16,
-        "alias_cells": 1.12e-16,
-        "TV_attainability": 1e-15
-      },
-      "ci": "not run",
-      "experiment": "synthetic only",
-      "replay": "M10-M14 exact model JSON, 5 clean in-process kernels × 4 cells, exit 0. See audit_zh.md.",
-      "recovered_failures": [
-        "First M10 kernel import failed (exit 1), added current directory to PYTHONPATH.",
-        "First combined regression failed (unittest failed, 1 error) on counts.json path. Anchored fixture to __file__ and reran tests and kernel."
-      ],
-      "warnings": [
-        "Missing cell IDs in old notebooks normalized by nbformat.",
-        "Interface enumeration denied, nonfatal. No kernel sockets used."
-      ]
+      "batch_tests": 13,
+      "regressions": 19,
+      "passed": 32,
+      "notebook": "new process in-process ipykernel 1..3, results match, tests OK",
+      "github_actions": "not run by author",
+      "errors": "1000 random dilations, Bell error 1.67e-16, 1788 endpoints max 1.34e-15. M15 model.py replay matched results.json and 19 tests passed separately."
     },
     "latest_six_batches": {
       "command": "python -m unittest -v v372_v381.test_model v382_v391.test_model v392_v401.test_model v402_v411.test_model v412_v421.test_model v422_v431.test_model",
@@ -1375,11 +1359,7 @@
       "exit_code": 0,
       "command": "python -m unittest -v v372_v381.test_model v382_v391.test_model v392_v401.test_model v402_v411.test_model v412_v421.test_model v422_v431.test_model v432_v441.test_model"
     },
-    "latest_checkpoint": {
-      "parent": "71cf84130ac536a79e9e06c3b9866781cb67bb26",
-      "verification": "paper/joint_reset/m15/verification.json",
-      "passed": 70
-    },
+    "latest_checkpoint": "paper/joint_reset/m16/verification.json",
     "prior_to_m15": {
       "parent": "ba532c83d5598c93b0726c2a7effead9b87ba9b3",
       "commands": [
@@ -1423,6 +1403,10 @@
     }
   },
   "commit_history": [
+    {
+      "sha": "203a0239676e35476deb57eae4e4cecbf62bd552",
+      "role": "verified main before M16"
+    },
     {
       "sha": "71cf84130ac536a79e9e06c3b9866781cb67bb26",
       "role": "verified main after M14; old claims qualified in M15 audit"
@@ -1933,7 +1917,7 @@
     }
   ],
   "checkpoint_commit_location": "Containing main commit",
-  "previous_research_base_commit_sha": "ba532c83d5598c93b0726c2a7effead9b87ba9b3",
+  "previous_research_base_commit_sha": "71cf84130ac536a79e9e06c3b9866781cb67bb26",
   "workflow": {
     "rounds_per_checkpoint": 10,
     "target_rounds_per_run": 20,
@@ -1941,9 +1925,9 @@
     "executed_jupyter_required": true
   },
   "remote_verification": {
-    "source_main_sha": "71cf84130ac536a79e9e06c3b9866781cb67bb26",
-    "source_latest_completed_version": "v13.77",
-    "source_first_unfinished_version": "v13.78"
+    "source_main_sha": "203a0239676e35476deb57eae4e4cecbf62bd552",
+    "source_latest_completed_version": "v13.87",
+    "source_first_unfinished_version": "v13.88"
   },
   "publication_provenance": {
     "v6.72-v6.81": [

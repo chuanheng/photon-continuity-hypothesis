@@ -1,0 +1,41 @@
+{
+  "parent": "203a0239676e35476deb57eae4e4cecbf62bd552",
+  "scope": "M16 local + regression from M15",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "ipykernel": "7.4.0",
+  "nbformat": "5.11.1",
+  "IPython": "9.19.1",
+  "seed": [
+    221600,
+    221601
+  ],
+  "env": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "PYTHONPATH": ".:/tmp/j16 (staged ipykernel and nbformat)"
+  },
+  "commands": [
+    "python transfer.py > results.json",
+    "python transfer.py > /tmp/m16check",
+    "cmp results.json /tmp/m16check",
+    "python -m unittest -q test_transfer",
+    "python -Xfrozen_modules=off ../../../tools/execute_research_notebook.py reproduce.ipynb",
+    "cd .. && PYTHONPATH=m15:m16:m17 python -m unittest -q test_model test_transfer"
+  ],
+  "exit_codes": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "batch_tests": 13,
+  "regressions": 19,
+  "passed": 32,
+  "notebook": "new process in-process ipykernel 1..3, results match, tests OK",
+  "github_actions": "not run by author",
+  "errors": "1000 random dilations, Bell error 1.67e-16, 1788 endpoints max 1.34e-15. M15 model.py replay matched results.json and 19 tests passed separately."
+}

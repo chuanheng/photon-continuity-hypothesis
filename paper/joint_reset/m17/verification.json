@@ -1,0 +1,41 @@
+{
+  "parent": "c54128911fe149aece391e244f5d2fb4ed6eed31",
+  "scope": "M17 local + regression from M15",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "ipykernel": "7.4.0",
+  "nbformat": "5.11.1",
+  "IPython": "9.19.1",
+  "seed": [
+    221700,
+    221701
+  ],
+  "env": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "PYTHONPATH": ".:/tmp/j16 (staged ipykernel and nbformat)"
+  },
+  "commands": [
+    "python bridge.py > results.json",
+    "python bridge.py > /tmp/m17check",
+    "cmp results.json /tmp/m17check",
+    "python -m unittest -q test_bridge",
+    "python -Xfrozen_modules=off ../../../tools/execute_research_notebook.py reproduce.ipynb",
+    "cd .. && PYTHONPATH=m15:m16:m17 python -m unittest -q test_model test_transfer test_bridge"
+  ],
+  "exit_codes": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "batch_tests": 12,
+  "regressions": 32,
+  "passed": 44,
+  "notebook": "new process in-process ipykernel 1..3, results match, tests OK",
+  "github_actions": "not run by author",
+  "errors": "900 mixed/pure states min slack -1.12e-15 (roundoff); inverse reconstruction <3e-17. Kernel local interface discovery warning EPERM, in-process execution completed."
+}

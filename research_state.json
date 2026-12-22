@@ -5,23 +5,30 @@
   "default_branch": "main",
   "reviewed_on": "2026-12-22",
   "checkpoint_kind": "full_batch",
-  "research_base_commit_sha": "203a0239676e35476deb57eae4e4cecbf62bd552",
-  "latest_completed_version": "v13.97",
-  "latest_completed_version_evidence": "paper/joint_reset/m16/README.md",
+  "research_base_commit_sha": "c54128911fe149aece391e244f5d2fb4ed6eed31",
+  "latest_completed_version": "v14.07",
+  "latest_completed_version_evidence": "paper/joint_reset/m17/README.md",
   "next_batch": {
-    "first_version": "v13.98",
-    "last_version": "v14.07",
-    "first_unfinished_version": "v13.98",
+    "first_version": "v14.08",
+    "last_version": "v14.17",
+    "first_unfinished_version": "v14.08",
     "status": "pending",
     "roadmap": "docs/research_roadmap.md"
   },
   "completed_batches": [
     {
+      "first_version": "v13.98",
+      "last_version": "v14.07",
+      "index": "paper/joint_reset/m17/README.md",
+      "verification": "paper/joint_reset/m17/verification.json",
+      "commit": "containing checkpoint"
+    },
+    {
       "first_version": "v13.88",
       "last_version": "v13.97",
       "index": "paper/joint_reset/m16/README.md",
       "verification": "paper/joint_reset/m16/verification.json",
-      "commit": "containing checkpoint"
+      "commit": "c54128911fe149aece391e244f5d2fb4ed6eed31"
     },
     {
       "first_version": "v13.78",
@@ -1050,10 +1057,10 @@
     "open_questions": [
       {
         "versions": [
-          "v13.98",
-          "v14.07"
+          "v14.08",
+          "v14.17"
         ],
-        "question": "相干分支干涉能否独立给出联合辅助态重叠下限？查找监测后标签和选择性损耗。",
+        "question": "带跨试次记忆时如何检验共同过程？从独立即时抽基和逐试次界开始，审计固定配额及设置泄漏。",
         "status": "pending",
         "roadmap": "docs/research_roadmap.md"
       }
@@ -1258,10 +1265,11 @@
     ],
     "scope_v431": "finite controlled models, a nested Bernoulli marginal family, and ordinary finite-dimensional quantum counterexamples",
     "M15": "Conditional coherent-residual bound. Exact ordinary material alias for both devices. No experiment. M10–M14 caveats in paper/joint_reset/m15/audit_zh.md.",
-    "M16": "两台普通装置在六态校准完全相同，主门 W 可差 0.08。推得给定辅助态重叠下限的聚合紧界，仍无实测证书或身份独有预测。"
+    "M16": "两台普通装置在六态校准完全相同，主门 W 可差 0.08。推得给定辅助态重叠下限的聚合紧界，仍无实测证书或身份独有预测。",
+    "M17": "给出可信六态与隔离控制下三张聚合表的普通模型相容充要条件。提前泄漏输入标签可伪造违规。无实测，无身份独有预测。"
   },
   "tests": {
-    "tested_sha": "containing checkpoint, base 203a0239676e35476deb57eae4e4cecbf62bd552",
+    "tested_sha": "containing checkpoint, base c54128911fe149aece391e244f5d2fb4ed6eed31",
     "runtime": {
       "python": "3.12.16",
       "numpy": "2.3.5",
@@ -1307,8 +1315,8 @@
     },
     "github_combined_status": "not checked for this checkpoint",
     "current_batch": {
-      "parent": "203a0239676e35476deb57eae4e4cecbf62bd552",
-      "scope": "M16 local + regression from M15",
+      "parent": "c54128911fe149aece391e244f5d2fb4ed6eed31",
+      "scope": "M17 local + regression from M15",
       "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
       "python": "3.12.16",
       "numpy": "2.3.5",
@@ -1317,20 +1325,20 @@
       "nbformat": "5.11.1",
       "IPython": "9.19.1",
       "seed": [
-        221600,
-        221601
+        221700,
+        221701
       ],
       "env": {
         "OPENBLAS_NUM_THREADS": "1",
         "PYTHONPATH": ".:/tmp/j16 (staged ipykernel and nbformat)"
       },
       "commands": [
-        "python transfer.py > results.json",
-        "python transfer.py > /tmp/m16check",
-        "cmp results.json /tmp/m16check",
-        "python -m unittest -q test_transfer",
+        "python bridge.py > results.json",
+        "python bridge.py > /tmp/m17check",
+        "cmp results.json /tmp/m17check",
+        "python -m unittest -q test_bridge",
         "python -Xfrozen_modules=off ../../../tools/execute_research_notebook.py reproduce.ipynb",
-        "cd .. && PYTHONPATH=m15:m16:m17 python -m unittest -q test_model test_transfer"
+        "cd .. && PYTHONPATH=m15:m16:m17 python -m unittest -q test_model test_transfer test_bridge"
       ],
       "exit_codes": [
         0,
@@ -1340,12 +1348,12 @@
         0,
         0
       ],
-      "batch_tests": 13,
-      "regressions": 19,
-      "passed": 32,
+      "batch_tests": 12,
+      "regressions": 32,
+      "passed": 44,
       "notebook": "new process in-process ipykernel 1..3, results match, tests OK",
       "github_actions": "not run by author",
-      "errors": "1000 random dilations, Bell error 1.67e-16, 1788 endpoints max 1.34e-15. M15 model.py replay matched results.json and 19 tests passed separately."
+      "errors": "900 mixed/pure states min slack -1.12e-15 (roundoff); inverse reconstruction <3e-17. Kernel local interface discovery warning EPERM, in-process execution completed."
     },
     "latest_six_batches": {
       "command": "python -m unittest -v v372_v381.test_model v382_v391.test_model v392_v401.test_model v402_v411.test_model v412_v421.test_model v422_v431.test_model",
@@ -1359,7 +1367,7 @@
       "exit_code": 0,
       "command": "python -m unittest -v v372_v381.test_model v382_v391.test_model v392_v401.test_model v402_v411.test_model v412_v421.test_model v422_v431.test_model v432_v441.test_model"
     },
-    "latest_checkpoint": "paper/joint_reset/m16/verification.json",
+    "latest_checkpoint": "paper/joint_reset/m17/verification.json",
     "prior_to_m15": {
       "parent": "ba532c83d5598c93b0726c2a7effead9b87ba9b3",
       "commands": [
@@ -1403,6 +1411,10 @@
     }
   },
   "commit_history": [
+    {
+      "sha": "c54128911fe149aece391e244f5d2fb4ed6eed31",
+      "role": "verified main before M17"
+    },
     {
       "sha": "203a0239676e35476deb57eae4e4cecbf62bd552",
       "role": "verified main before M16"
@@ -1917,7 +1929,7 @@
     }
   ],
   "checkpoint_commit_location": "Containing main commit",
-  "previous_research_base_commit_sha": "71cf84130ac536a79e9e06c3b9866781cb67bb26",
+  "previous_research_base_commit_sha": "203a0239676e35476deb57eae4e4cecbf62bd552",
   "workflow": {
     "rounds_per_checkpoint": 10,
     "target_rounds_per_run": 20,
@@ -1925,9 +1937,9 @@
     "executed_jupyter_required": true
   },
   "remote_verification": {
-    "source_main_sha": "203a0239676e35476deb57eae4e4cecbf62bd552",
-    "source_latest_completed_version": "v13.87",
-    "source_first_unfinished_version": "v13.88"
+    "source_main_sha": "c54128911fe149aece391e244f5d2fb4ed6eed31",
+    "source_latest_completed_version": "v13.97",
+    "source_first_unfinished_version": "v13.98"
   },
   "publication_provenance": {
     "v6.72-v6.81": [

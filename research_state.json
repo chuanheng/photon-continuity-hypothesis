@@ -5,23 +5,30 @@
   "default_branch": "main",
   "reviewed_on": "2026-12-22",
   "checkpoint_kind": "full_batch",
-  "research_base_commit_sha": "276207cf323c679d47d3091a43e7b04014763393",
-  "latest_completed_version": "v14.17",
-  "latest_completed_version_evidence": "paper/joint_reset/m18/README.md",
+  "research_base_commit_sha": "d70de6021e7fb63b0b1c42197995eace8592d2c3",
+  "latest_completed_version": "v14.27",
+  "latest_completed_version_evidence": "paper/joint_reset/m19/README.md",
   "next_batch": {
-    "first_version": "v14.18",
-    "last_version": "v14.27",
-    "first_unfinished_version": "v14.18",
+    "first_version": "v14.28",
+    "last_version": "v14.37",
+    "first_unfinished_version": "v14.28",
     "status": "pending",
     "roadmap": "docs/research_roadmap.md"
   },
   "completed_batches": [
     {
+      "first_version": "v14.18",
+      "last_version": "v14.27",
+      "index": "paper/joint_reset/m19/README.md",
+      "verification": "paper/joint_reset/m19/verification.json",
+      "commit": "containing checkpoint"
+    },
+    {
       "first_version": "v14.08",
       "last_version": "v14.17",
       "index": "paper/joint_reset/m18/README.md",
       "verification": "paper/joint_reset/m18/verification.json",
-      "commit": "containing checkpoint"
+      "commit": "d70de6021e7fb63b0b1c42197995eace8592d2c3"
     },
     {
       "first_version": "v13.98",
@@ -1064,10 +1071,10 @@
     "open_questions": [
       {
         "versions": [
-          "v14.18",
-          "v14.27"
+          "v14.28",
+          "v14.37"
         ],
-        "question": "优先确定相对轴误差与信号间的可分辨边界，并以独立外部记录检验可行功效。禁止把模拟拼接表当成物理预测。",
+        "question": "从外部可复核性出发，检验控制缺读与偏振相关时的可辨识范围。优先核查可用联合数据和最小记录格式。",
         "status": "pending",
         "roadmap": "docs/research_roadmap.md"
       }
@@ -1274,10 +1281,11 @@
     "M15": "Conditional coherent-residual bound. Exact ordinary material alias for both devices. No experiment. M10–M14 caveats in paper/joint_reset/m15/audit_zh.md.",
     "M16": "两台普通装置在六态校准完全相同，主门 W 可差 0.08。推得给定辅助态重叠下限的聚合紧界，仍无实测证书或身份独有预测。",
     "M17": "给出可信六态与隔离控制下三张聚合表的普通模型相容充要条件。提前泄漏输入标签可伪造违规。无实测，无身份独有预测。",
-    "M18": "逐次条件检验允许普通记忆，成对配额和约一度的相对轴偏差都能制造异常。没有独立标定或实测信号。"
+    "M18": "逐次条件检验允许普通记忆，成对配额和约一度的相对轴偏差都能制造异常。没有独立标定或实测信号。",
+    "M19": "固定轴误差不足以拟合指定合成 Z 表与 X 均值。核对外部论文四态汇总，缺少控制读出，无法验证联合复位。"
   },
   "tests": {
-    "tested_sha": "containing checkpoint, base 276207cf323c679d47d3091a43e7b04014763393",
+    "tested_sha": "containing checkpoint, base d70de6021e7fb63b0b1c42197995eace8592d2c3",
     "runtime": {
       "python": "3.12.16",
       "numpy": "2.3.5",
@@ -1323,8 +1331,8 @@
     },
     "github_combined_status": "not checked for this checkpoint",
     "current_batch": {
-      "parent": "276207cf323c679d47d3091a43e7b04014763393",
-      "scope": "M18 local + regression from M15",
+      "parent": "d70de6021e7fb63b0b1c42197995eace8592d2c3",
+      "scope": "M19 local + regression from M15",
       "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
       "python": "3.12.16",
       "numpy": "2.3.5",
@@ -1333,20 +1341,20 @@
       "nbformat": "5.11.1",
       "IPython": "9.19.1",
       "seed": [
-        221800,
-        221801
+        221900,
+        221901
       ],
       "env": {
         "OPENBLAS_NUM_THREADS": "1",
         "PYTHONPATH": ".:/tmp/j16 (staged ipykernel and nbformat)"
       },
       "commands": [
-        "python sequential.py > results.json",
-        "python sequential.py > /tmp/m18check",
-        "cmp results.json /tmp/m18check",
-        "python -m unittest -q test_sequential",
+        "python angle.py > results.json",
+        "python angle.py > /tmp/m19check",
+        "cmp results.json /tmp/m19check",
+        "python -m unittest -q test_angle",
         "python -Xfrozen_modules=off ../../../tools/execute_research_notebook.py reproduce.ipynb",
-        "cd .. && PYTHONPATH=m15:m16:m17:m18 python -m unittest -q test_model test_transfer test_bridge test_sequential"
+        "cd .. && PYTHONPATH=m15:m16:m17:m18:m19 python -m unittest -q test_model test_transfer test_bridge test_sequential test_angle"
       ],
       "exit_codes": [
         0,
@@ -1356,12 +1364,12 @@
         0,
         0
       ],
-      "batch_tests": 10,
-      "regressions": 44,
-      "passed": 54,
+      "batch_tests": 11,
+      "regressions": 54,
+      "passed": 65,
       "notebook": "new process in-process ipykernel 1..3, results match, tests OK",
       "github_actions": "not run by author",
-      "errors": "First python -m unittest -q test_sequential exit 1: 1 error/10 at orthogonal tag, trace distance exceeded 1 by roundoff. Clipped within 1e-12 and retested, 10/10. 501 spectral checks max error 2.23e-16. In-process notebook completed despite interface warning EPERM."
+      "errors": "501 saturation tests max 2.23e-16. Table I effect residual 1.12e-16. Fixed and drifting tests exploratory only. Notebook in-process execution completed despite interface warning EPERM."
     },
     "latest_six_batches": {
       "command": "python -m unittest -v v372_v381.test_model v382_v391.test_model v392_v401.test_model v402_v411.test_model v412_v421.test_model v422_v431.test_model",
@@ -1375,7 +1383,7 @@
       "exit_code": 0,
       "command": "python -m unittest -v v372_v381.test_model v382_v391.test_model v392_v401.test_model v402_v411.test_model v412_v421.test_model v422_v431.test_model v432_v441.test_model"
     },
-    "latest_checkpoint": "paper/joint_reset/m18/verification.json",
+    "latest_checkpoint": "paper/joint_reset/m19/verification.json",
     "prior_to_m15": {
       "parent": "ba532c83d5598c93b0726c2a7effead9b87ba9b3",
       "commands": [
@@ -1419,6 +1427,10 @@
     }
   },
   "commit_history": [
+    {
+      "sha": "d70de6021e7fb63b0b1c42197995eace8592d2c3",
+      "role": "verified main before M19"
+    },
     {
       "sha": "276207cf323c679d47d3091a43e7b04014763393",
       "role": "verified main before M18"
@@ -1941,7 +1953,7 @@
     }
   ],
   "checkpoint_commit_location": "Containing main commit",
-  "previous_research_base_commit_sha": "c54128911fe149aece391e244f5d2fb4ed6eed31",
+  "previous_research_base_commit_sha": "276207cf323c679d47d3091a43e7b04014763393",
   "workflow": {
     "rounds_per_checkpoint": 10,
     "target_rounds_per_run": 20,
@@ -1949,9 +1961,9 @@
     "executed_jupyter_required": true
   },
   "remote_verification": {
-    "source_main_sha": "276207cf323c679d47d3091a43e7b04014763393",
-    "source_latest_completed_version": "v14.07",
-    "source_first_unfinished_version": "v14.08"
+    "source_main_sha": "d70de6021e7fb63b0b1c42197995eace8592d2c3",
+    "source_latest_completed_version": "v14.17",
+    "source_first_unfinished_version": "v14.18"
   },
   "publication_provenance": {
     "v6.72-v6.81": [

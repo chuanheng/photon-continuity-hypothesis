@@ -1,0 +1,9 @@
+{
+  "source": "https://arxiv.org/pdf/2004.03123",
+  "location": "Table I, H V D L, storage efficiency converted from percent, storage fidelity defined by Eq. 5. Marginal published errors only. Not raw events.",
+  "states": ["H","V","D","L"],
+  "efficiency": [0.8563,0.8631,0.8598,0.8659],
+  "error_efficiency": [0.0131,0.0132,0.0085,0.0095],
+  "fidelity": [0.9988,0.9941,0.9969,0.9931],
+  "error_fidelity": [0.0007,0.0016,0.0026,0.0045]
+}

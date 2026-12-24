@@ -1,0 +1,38 @@
+{
+  "parent": "5fcb011468ed9b62dbf165633403aa246bf27c8b",
+  "python": "3.12.16",
+  "libraries": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "ipykernel": "7.4.0",
+    "nbformat": "5.11.1"
+  },
+  "commands": [
+    "python budgeted.py > budgeted.json",
+    "python budgeted.py | cmp budgeted.json -",
+    "python -m unittest -q test_budgeted",
+    "python -Xfrozen_modules=off ../../../tools/execute_research_notebook.py reproduce.ipynb",
+    "cd .. && PYTHONPATH=m15:m16:m17:m18:m19:m20:m21:m22 python -m unittest -q test_model test_transfer test_bridge test_sequential test_angle test_missing test_robust test_stream test_budgeted"
+  ],
+  "exit_codes": [
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "batch_tests": 10,
+  "regressions": 88,
+  "passed": 98,
+  "seed": [
+    222200
+  ],
+  "env": {
+    "OPENBLAS_NUM_THREADS": 1,
+    "PYTHONPATH": "."
+  },
+  "notebook": "fresh in-process ipykernel, equality and test assertions",
+  "github_actions": "not run by author",
+  "scope": "M15 through M22 only, selected source files from parent plus this batch",
+  "errors": "see tests for numerical tolerances"
+}

@@ -1,0 +1,43 @@
+{
+  "parent": "8147ad110c1849d985d446a284da9156e8334d6d",
+  "python": "3.12.16",
+  "libraries": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "ipykernel": "7.4.0",
+    "nbformat": "5.11.1"
+  },
+  "commands": [
+    "python sentinel.py > sentinel.json",
+    "python sentinel.py | cmp sentinel.json -",
+    "python -m unittest -q test_sentinel",
+    "python -Xfrozen_modules=off ../../../tools/execute_research_notebook.py reproduce.ipynb",
+    "cd .. && PYTHONPATH=m15:m16:m17:m18:m19:m20:m21:m22:m23 python -m unittest -q test_model test_transfer test_bridge test_sequential test_angle test_missing test_robust test_stream test_budgeted test_sentinel",
+    "python switch_check.py \"$SWITCH_ZIP\" | cmp external.json -",
+    "python sentinel.py ../m20/fixture.csv example.json"
+  ],
+  "exit_codes": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "batch_tests": 11,
+  "regressions": 98,
+  "passed": 109,
+  "seed": [
+    222300
+  ],
+  "env": {
+    "OPENBLAS_NUM_THREADS": 1,
+    "PYTHONPATH": "."
+  },
+  "notebook": "fresh in-process ipykernel, equality and test assertions",
+  "github_actions": "not run by author",
+  "scope": "M15 through M23 only, selected source files from parent plus this batch",
+  "errors": "Detection probability sum initially exceeded 1 by 2.67e-10 at zero sensitivity. Normalized PMF and handled exact endpoint before verification. Kernel interface warning, no failed cells.",
+  "external": "SWITCH_ZIP set to downloaded Zenodo 7974799 v1 archive. No MATLAB execution. External notebook cell ran."
+}

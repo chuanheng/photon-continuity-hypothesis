@@ -1,0 +1,19 @@
+{
+  "rows": 4608,
+  "blocks": 1152,
+  "probabilities": 9216,
+  "channels": [
+    888194,
+    726936,
+    6528319675,
+    22889642,
+    22728732
+  ],
+  "coincidences": 1615130,
+  "first": 1038,
+  "block_min": 742,
+  "block_max": 2345,
+  "zero_cells": 8,
+  "max_error": 0.0,
+  "sum_error": 2.220446049250313e-16
+}

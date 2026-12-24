@@ -5,23 +5,30 @@
   "default_branch": "main",
   "reviewed_on": "2026-12-24",
   "checkpoint_kind": "complete",
-  "research_base_commit_sha": "a45e9cc44eb4386c030541680c884e6222c2fa69",
-  "latest_completed_version": "v14.37",
-  "latest_completed_version_evidence": "paper/joint_reset/m20/README.md",
+  "research_base_commit_sha": "de0f961ff7e921b4446576c6dfb5c03da34ec24c",
+  "latest_completed_version": "v14.47",
+  "latest_completed_version_evidence": "paper/joint_reset/m21/README.md",
   "next_batch": {
-    "first_version": "v14.38",
-    "last_version": "v14.47",
-    "first_unfinished_version": "v14.38",
+    "first_version": "v14.48",
+    "last_version": "v14.57",
+    "first_unfinished_version": "v14.48",
     "status": "pending",
     "roadmap": "docs/research_roadmap.md"
   },
   "completed_batches": [
     {
+      "first_version": "v14.38",
+      "last_version": "v14.47",
+      "index": "paper/joint_reset/m21/README.md",
+      "verification": "paper/joint_reset/m21/verification.json",
+      "commit": "containing checkpoint"
+    },
+    {
       "first_version": "v14.28",
       "last_version": "v14.37",
       "index": "paper/joint_reset/m20/README.md",
       "verification": "paper/joint_reset/m20/verification.json",
-      "commit": "containing checkpoint"
+      "commit": "2bb3e7635c8868ff0ce89a356f0e8a9d89d2efbe"
     },
     {
       "first_version": "v14.18",
@@ -1078,11 +1085,11 @@
     "open_questions": [
       {
         "versions": [
-          "v14.38",
-          "v14.47"
+          "v14.48",
+          "v14.57"
         ],
         "status": "pending",
-        "question": "把两类控制漏读和角漂移纳入允许历史记忆的序贯检验，继续核对外部数据。"
+        "question": "优先核实原始逐槽独立入组与随机源侧信息，研究仅有平均漂移保证时的有效界及外部复核。"
       }
     ],
     "scoped_counterexamples": [
@@ -1289,7 +1296,8 @@
     "M17": "给出可信六态与隔离控制下三张聚合表的普通模型相容充要条件。提前泄漏输入标签可伪造违规。无实测，无身份独有预测。",
     "M18": "逐次条件检验允许普通记忆，成对配额和约一度的相对轴偏差都能制造异常。没有独立标定或实测信号。",
     "M19": "固定轴误差不足以拟合指定合成 Z 表与 X 均值。核对外部论文四态汇总，缺少控制读出，无法验证联合复位。",
-    "M20": "在 M17 合成样本和 1° 界下，最不利 Z 漏读 43906/20000000 使固定检验失去正余量。仅为方法灵敏度，未取得匹配实测，无身份特异性。"
+    "M20": "在 M17 合成样本和 1° 界下，最不利 Z 漏读 43906/20000000 使固定检验失去正余量。仅为方法灵敏度，未取得匹配实测，无身份特异性。",
+    "M21": "允许历史反馈，限制当次选基泄漏。模拟 40 万槽时，拼接表越线 63/64，双侧漏读后 31/64。普通装置若提前获知设置仍可伪造。未取得匹配实测，未提出身份独有预测。"
   },
   "tests": {
     "tested_sha": "containing partial checkpoint, base ccb141d962765f8d5d2f88585818c141b06e5771",
@@ -1338,7 +1346,7 @@
     },
     "github_combined_status": "not checked for this checkpoint",
     "current_batch": {
-      "parent": "a45e9cc44eb4386c030541680c884e6222c2fa69",
+      "parent": "de0f961ff7e921b4446576c6dfb5c03da34ec24c",
       "python": "3.12.16",
       "libraries": {
         "numpy": "2.3.5",
@@ -1347,29 +1355,24 @@
         "nbformat": "5.11.1"
       },
       "commands": [
-        "python missing.py | cmp results.json -",
-        "python missing.py fixture.csv 6 | cmp demo.json -",
-        "python robust.py > robust.json",
-        "python robust.py | cmp robust.json -",
-        "python -m unittest -q test_missing test_robust",
+        "python stream.py > stream.json",
+        "python stream.py | cmp stream.json -",
+        "python -m unittest -q test_stream",
         "python -Xfrozen_modules=off ../../../tools/execute_research_notebook.py reproduce.ipynb",
-        "cd .. && PYTHONPATH=m15:m16:m17:m18:m19:m20 python -m unittest -q test_model test_transfer test_bridge test_sequential test_angle test_missing test_robust"
+        "cd .. && PYTHONPATH=m15:m16:m17:m18:m19:m20:m21 python -m unittest -q test_model test_transfer test_bridge test_sequential test_angle test_missing test_robust test_stream"
       ],
       "exit_codes": [
         0,
         0,
         0,
         0,
-        0,
-        0,
         0
       ],
-      "batch_tests": 13,
-      "regressions": 65,
-      "passed": 78,
+      "batch_tests": 10,
+      "regressions": 78,
+      "passed": 88,
       "seed": [
-        222000,
-        222001
+        222100
       ],
       "env": {
         "OPENBLAS_NUM_THREADS": 1,
@@ -1377,8 +1380,10 @@
       },
       "notebook": "fresh in-process ipykernel, equality and test assertions",
       "github_actions": "not run by author",
-      "scope": "M15 through M20 only, selected source files from parent plus this batch",
-      "errors": "Initial regression staging missing M15 review/counts, M17 results and M19 table. Restored from parent before rerun."
+      "scope": "M15 through M21 only, selected source files from parent plus this batch",
+      "errors": "see tests for numerical tolerances",
+      "execution_base": "2bb3e7635c8868ff0ce89a356f0e8a9d89d2efbe",
+      "publication_note": "Report assembly split on absolute value bars and stopped after v14.39. Intermediate commit contains tested model and two reports only; state stayed at M20. Fixed delimiter and checked all ten reports. No model changes."
     },
     "latest_six_batches": {
       "command": "python -m unittest -v v372_v381.test_model v382_v391.test_model v392_v401.test_model v402_v411.test_model v412_v421.test_model v422_v431.test_model",
@@ -1392,7 +1397,7 @@
       "exit_code": 0,
       "command": "python -m unittest -v v372_v381.test_model v382_v391.test_model v392_v401.test_model v402_v411.test_model v412_v421.test_model v422_v431.test_model v432_v441.test_model"
     },
-    "latest_checkpoint": "paper/joint_reset/m20/verification.json",
+    "latest_checkpoint": "paper/joint_reset/m21/verification.json",
     "prior_to_m15": {
       "parent": "ba532c83d5598c93b0726c2a7effead9b87ba9b3",
       "commands": [
@@ -1435,7 +1440,7 @@
       "notes": "Fresh Python process executed four notebook code cells. No IPython kernel claim."
     },
     "latest_complete_batch": {
-      "parent": "a45e9cc44eb4386c030541680c884e6222c2fa69",
+      "parent": "de0f961ff7e921b4446576c6dfb5c03da34ec24c",
       "python": "3.12.16",
       "libraries": {
         "numpy": "2.3.5",
@@ -1444,29 +1449,24 @@
         "nbformat": "5.11.1"
       },
       "commands": [
-        "python missing.py | cmp results.json -",
-        "python missing.py fixture.csv 6 | cmp demo.json -",
-        "python robust.py > robust.json",
-        "python robust.py | cmp robust.json -",
-        "python -m unittest -q test_missing test_robust",
+        "python stream.py > stream.json",
+        "python stream.py | cmp stream.json -",
+        "python -m unittest -q test_stream",
         "python -Xfrozen_modules=off ../../../tools/execute_research_notebook.py reproduce.ipynb",
-        "cd .. && PYTHONPATH=m15:m16:m17:m18:m19:m20 python -m unittest -q test_model test_transfer test_bridge test_sequential test_angle test_missing test_robust"
+        "cd .. && PYTHONPATH=m15:m16:m17:m18:m19:m20:m21 python -m unittest -q test_model test_transfer test_bridge test_sequential test_angle test_missing test_robust test_stream"
       ],
       "exit_codes": [
         0,
         0,
         0,
         0,
-        0,
-        0,
         0
       ],
-      "batch_tests": 13,
-      "regressions": 65,
-      "passed": 78,
+      "batch_tests": 10,
+      "regressions": 78,
+      "passed": 88,
       "seed": [
-        222000,
-        222001
+        222100
       ],
       "env": {
         "OPENBLAS_NUM_THREADS": 1,
@@ -1474,11 +1474,17 @@
       },
       "notebook": "fresh in-process ipykernel, equality and test assertions",
       "github_actions": "not run by author",
-      "scope": "M15 through M20 only, selected source files from parent plus this batch",
-      "errors": "Initial regression staging missing M15 review/counts, M17 results and M19 table. Restored from parent before rerun."
+      "scope": "M15 through M21 only, selected source files from parent plus this batch",
+      "errors": "see tests for numerical tolerances",
+      "execution_base": "2bb3e7635c8868ff0ce89a356f0e8a9d89d2efbe",
+      "publication_note": "Report assembly split on absolute value bars and stopped after v14.39. Intermediate commit contains tested model and two reports only; state stayed at M20. Fixed delimiter and checked all ten reports. No model changes."
     }
   },
   "commit_history": [
+    {
+      "sha": "de0f961ff7e921b4446576c6dfb5c03da34ec24c",
+      "role": "verified base before M21 completion"
+    },
     {
       "sha": "a45e9cc44eb4386c030541680c884e6222c2fa69",
       "role": "verified base before M20 completion"
@@ -2013,7 +2019,7 @@
     }
   ],
   "checkpoint_commit_location": "Containing main commit",
-  "previous_research_base_commit_sha": "ccb141d962765f8d5d2f88585818c141b06e5771",
+  "previous_research_base_commit_sha": "a45e9cc44eb4386c030541680c884e6222c2fa69",
   "workflow": {
     "rounds_per_checkpoint": 10,
     "target_rounds_per_run": 20,
@@ -2021,9 +2027,9 @@
     "executed_jupyter_required": true
   },
   "remote_verification": {
-    "source_main_sha": "a45e9cc44eb4386c030541680c884e6222c2fa69",
-    "source_latest_completed_version": "v14.27",
-    "source_first_unfinished_version": "v14.30"
+    "source_main_sha": "de0f961ff7e921b4446576c6dfb5c03da34ec24c",
+    "source_latest_completed_version": "v14.37",
+    "source_first_unfinished_version": "v14.38"
   },
   "publication_provenance": {
     "v6.72-v6.81": [

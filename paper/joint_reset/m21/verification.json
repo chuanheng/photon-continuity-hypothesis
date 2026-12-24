@@ -1,5 +1,5 @@
 {
-  "parent": "2bb3e7635c8868ff0ce89a356f0e8a9d89d2efbe",
+  "parent": "de0f961ff7e921b4446576c6dfb5c03da34ec24c",
   "python": "3.12.16",
   "libraries": {
     "numpy": "2.3.5",
@@ -34,5 +34,7 @@
   "notebook": "fresh in-process ipykernel, equality and test assertions",
   "github_actions": "not run by author",
   "scope": "M15 through M21 only, selected source files from parent plus this batch",
-  "errors": "see tests for numerical tolerances"
+  "errors": "see tests for numerical tolerances",
+  "execution_base": "2bb3e7635c8868ff0ce89a356f0e8a9d89d2efbe",
+  "publication_note": "Report assembly split on absolute value bars and stopped after v14.39. Intermediate commit contains tested model and two reports only; state stayed at M20. Fixed delimiter and checked all ten reports. No model changes."
 }

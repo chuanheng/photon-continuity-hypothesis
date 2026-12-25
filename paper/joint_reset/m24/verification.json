@@ -1,0 +1,40 @@
+{
+  "parent": "db332b9d7a79cca97613467660388b17b1d13369",
+  "python": "3.12.16",
+  "libraries": {
+    "numpy": "2.3.5",
+    "h5py": "3.16.0",
+    "scipy": "1.17.0",
+    "ipykernel": "7.4.0",
+    "nbformat": "5.11.1"
+  },
+  "commands": [
+    "python joint.py > joint.json",
+    "python joint.py | cmp joint.json -",
+    "python -m unittest -q test_joint",
+    "python -Xfrozen_modules=off ../../../tools/execute_research_notebook.py reproduce.ipynb",
+    "cd .. && PYTHONPATH=m15:m16:m17:m18:m19:m20:m21:m22:m23:m24 python -m unittest -q test_model test_transfer test_bridge test_sequential test_angle test_missing test_robust test_stream test_budgeted test_sentinel test_joint"
+  ],
+  "exit_codes": [
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "batch_tests": 11,
+  "regressions": 109,
+  "passed": 120,
+  "seed": [
+    222400
+  ],
+  "env": {
+    "OPENBLAS_NUM_THREADS": 1,
+    "PYTHONPATH": "."
+  },
+  "notebook": "fresh in-process ipykernel, equality and test assertions",
+  "github_actions": "not run by author",
+  "scope": "M15 through M24 only, selected source files from parent plus this batch",
+  "errors": "Kernel interface warning, no failed cells. Raw signals rounded only in thermal vertex extraction at 1e-8 V.",
+  "external": "H24=/tmp/h24, seven MD5-matched Zenodo 24628624 v1 inputs. M23 external.json reused, not raw SWITCH. Also checked offline reduction."
+}

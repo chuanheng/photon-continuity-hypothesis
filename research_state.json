@@ -3,25 +3,32 @@
   "project": "Photon Continuity Hypothesis",
   "repository": "chuanheng/photon-continuity-hypothesis",
   "default_branch": "main",
-  "reviewed_on": "2026-12-24",
+  "reviewed_on": "2026-12-25",
   "checkpoint_kind": "complete",
-  "research_base_commit_sha": "8147ad110c1849d985d446a284da9156e8334d6d",
-  "latest_completed_version": "v14.67",
-  "latest_completed_version_evidence": "paper/joint_reset/m23/README.md",
+  "research_base_commit_sha": "db332b9d7a79cca97613467660388b17b1d13369",
+  "latest_completed_version": "v14.77",
+  "latest_completed_version_evidence": "paper/joint_reset/m24/README.md",
   "next_batch": {
-    "first_version": "v14.68",
-    "last_version": "v14.77",
-    "first_unfinished_version": "v14.68",
+    "first_version": "v14.78",
+    "last_version": "v14.87",
+    "first_unfinished_version": "v14.78",
     "status": "pending",
     "roadmap": "docs/research_roadmap.md"
   },
   "completed_batches": [
     {
+      "first_version": "v14.68",
+      "last_version": "v14.77",
+      "index": "paper/joint_reset/m24/README.md",
+      "verification": "paper/joint_reset/m24/verification.json",
+      "commit": "containing checkpoint"
+    },
+    {
       "first_version": "v14.58",
       "last_version": "v14.67",
       "index": "paper/joint_reset/m23/README.md",
       "verification": "paper/joint_reset/m23/verification.json",
-      "commit": "containing checkpoint"
+      "commit": "db332b9d7a79cca97613467660388b17b1d13369"
     },
     {
       "first_version": "v14.48",
@@ -1099,11 +1106,11 @@
     "open_questions": [
       {
         "versions": [
-          "v14.68",
-          "v14.77"
+          "v14.78",
+          "v14.87"
         ],
         "status": "pending",
-        "question": "从公开量子开关计数检验可辨识边界，构造共享同一符合与单计数的不同潜在入组过程，并研究相关漏检的校准方案。"
+        "question": "优先验证同门残留的可测证书。构造切断回路、破坏自旋相干的四格干预，检验相互作用与共同失锁能否混淆来源。未建立非零独有预测前保持不可判别。"
       }
     ],
     "scoped_counterexamples": [
@@ -1313,7 +1320,8 @@
     "M20": "在 M17 合成样本和 1° 界下，最不利 Z 漏读 43906/20000000 使固定检验失去正余量。仅为方法灵敏度，未取得匹配实测，无身份特异性。",
     "M21": "允许历史反馈，限制当次选基泄漏。模拟 40 万槽时，拼接表越线 63/64，双侧漏读后 31/64。普通装置若提前获知设置仍可伪造。未取得匹配实测，未提出身份独有预测。",
     "M22": "全程平均可预测偏差 0.001 可伴随开头完全泄漏。普通装置在 256 段合成前缀中全部触发误用的逐槽规则，累计预算修正后同一前缀均未触发。校准须约束单条运行路径。无身份独有预测。",
-    "M23": "在指定合成设计中，200 万槽零命中时至少抽查 7274 槽可保留正的预期终点余量，依赖无漏检与独立物理保证。另复算公开量子开关数据的 9216 个概率，无法恢复逐次缺读。未验证身份。"
+    "M23": "在指定合成设计中，200 万槽零命中时至少抽查 7274 槽可保留正的预期终点余量，依赖无漏检与独立物理保证。另复算公开量子开关数据的 9216 个概率，无法恢复逐次缺读。未验证身份。",
+    "M24": "复算七份公开 HDF5，重现 Peres、Sorkin 两项最大原始偏差。延迟回路与自旋记忆均可产生历史差异。仅凭永久身份无法推出非零最小效应，未证实身份。"
   },
   "tests": {
     "tested_sha": "containing partial checkpoint, base ccb141d962765f8d5d2f88585818c141b06e5771",
@@ -1362,26 +1370,23 @@
     },
     "github_combined_status": "not checked for this checkpoint",
     "current_batch": {
-      "parent": "8147ad110c1849d985d446a284da9156e8334d6d",
+      "parent": "db332b9d7a79cca97613467660388b17b1d13369",
       "python": "3.12.16",
       "libraries": {
         "numpy": "2.3.5",
+        "h5py": "3.16.0",
         "scipy": "1.17.0",
         "ipykernel": "7.4.0",
         "nbformat": "5.11.1"
       },
       "commands": [
-        "python sentinel.py > sentinel.json",
-        "python sentinel.py | cmp sentinel.json -",
-        "python -m unittest -q test_sentinel",
+        "python joint.py > joint.json",
+        "python joint.py | cmp joint.json -",
+        "python -m unittest -q test_joint",
         "python -Xfrozen_modules=off ../../../tools/execute_research_notebook.py reproduce.ipynb",
-        "cd .. && PYTHONPATH=m15:m16:m17:m18:m19:m20:m21:m22:m23 python -m unittest -q test_model test_transfer test_bridge test_sequential test_angle test_missing test_robust test_stream test_budgeted test_sentinel",
-        "python switch_check.py \"$SWITCH_ZIP\" | cmp external.json -",
-        "python sentinel.py ../m20/fixture.csv example.json"
+        "cd .. && PYTHONPATH=m15:m16:m17:m18:m19:m20:m21:m22:m23:m24 python -m unittest -q test_model test_transfer test_bridge test_sequential test_angle test_missing test_robust test_stream test_budgeted test_sentinel test_joint"
       ],
       "exit_codes": [
-        0,
-        0,
         0,
         0,
         0,
@@ -1389,10 +1394,10 @@
         0
       ],
       "batch_tests": 11,
-      "regressions": 98,
-      "passed": 109,
+      "regressions": 109,
+      "passed": 120,
       "seed": [
-        222300
+        222400
       ],
       "env": {
         "OPENBLAS_NUM_THREADS": 1,
@@ -1400,9 +1405,9 @@
       },
       "notebook": "fresh in-process ipykernel, equality and test assertions",
       "github_actions": "not run by author",
-      "scope": "M15 through M23 only, selected source files from parent plus this batch",
-      "errors": "Detection probability sum initially exceeded 1 by 2.67e-10 at zero sensitivity. Normalized PMF and handled exact endpoint before verification. Kernel interface warning, no failed cells.",
-      "external": "SWITCH_ZIP set to downloaded Zenodo 7974799 v1 archive. No MATLAB execution. External notebook cell ran."
+      "scope": "M15 through M24 only, selected source files from parent plus this batch",
+      "errors": "Kernel interface warning, no failed cells. Raw signals rounded only in thermal vertex extraction at 1e-8 V.",
+      "external": "H24=/tmp/h24, seven MD5-matched Zenodo 24628624 v1 inputs. M23 external.json reused, not raw SWITCH. Also checked offline reduction."
     },
     "latest_six_batches": {
       "command": "python -m unittest -v v372_v381.test_model v382_v391.test_model v392_v401.test_model v402_v411.test_model v412_v421.test_model v422_v431.test_model",
@@ -1416,7 +1421,7 @@
       "exit_code": 0,
       "command": "python -m unittest -v v372_v381.test_model v382_v391.test_model v392_v401.test_model v402_v411.test_model v412_v421.test_model v422_v431.test_model v432_v441.test_model"
     },
-    "latest_checkpoint": "paper/joint_reset/m23/verification.json",
+    "latest_checkpoint": "paper/joint_reset/m24/verification.json",
     "prior_to_m15": {
       "parent": "ba532c83d5598c93b0726c2a7effead9b87ba9b3",
       "commands": [
@@ -1459,26 +1464,23 @@
       "notes": "Fresh Python process executed four notebook code cells. No IPython kernel claim."
     },
     "latest_complete_batch": {
-      "parent": "8147ad110c1849d985d446a284da9156e8334d6d",
+      "parent": "db332b9d7a79cca97613467660388b17b1d13369",
       "python": "3.12.16",
       "libraries": {
         "numpy": "2.3.5",
+        "h5py": "3.16.0",
         "scipy": "1.17.0",
         "ipykernel": "7.4.0",
         "nbformat": "5.11.1"
       },
       "commands": [
-        "python sentinel.py > sentinel.json",
-        "python sentinel.py | cmp sentinel.json -",
-        "python -m unittest -q test_sentinel",
+        "python joint.py > joint.json",
+        "python joint.py | cmp joint.json -",
+        "python -m unittest -q test_joint",
         "python -Xfrozen_modules=off ../../../tools/execute_research_notebook.py reproduce.ipynb",
-        "cd .. && PYTHONPATH=m15:m16:m17:m18:m19:m20:m21:m22:m23 python -m unittest -q test_model test_transfer test_bridge test_sequential test_angle test_missing test_robust test_stream test_budgeted test_sentinel",
-        "python switch_check.py \"$SWITCH_ZIP\" | cmp external.json -",
-        "python sentinel.py ../m20/fixture.csv example.json"
+        "cd .. && PYTHONPATH=m15:m16:m17:m18:m19:m20:m21:m22:m23:m24 python -m unittest -q test_model test_transfer test_bridge test_sequential test_angle test_missing test_robust test_stream test_budgeted test_sentinel test_joint"
       ],
       "exit_codes": [
-        0,
-        0,
         0,
         0,
         0,
@@ -1486,10 +1488,10 @@
         0
       ],
       "batch_tests": 11,
-      "regressions": 98,
-      "passed": 109,
+      "regressions": 109,
+      "passed": 120,
       "seed": [
-        222300
+        222400
       ],
       "env": {
         "OPENBLAS_NUM_THREADS": 1,
@@ -1497,12 +1499,16 @@
       },
       "notebook": "fresh in-process ipykernel, equality and test assertions",
       "github_actions": "not run by author",
-      "scope": "M15 through M23 only, selected source files from parent plus this batch",
-      "errors": "Detection probability sum initially exceeded 1 by 2.67e-10 at zero sensitivity. Normalized PMF and handled exact endpoint before verification. Kernel interface warning, no failed cells.",
-      "external": "SWITCH_ZIP set to downloaded Zenodo 7974799 v1 archive. No MATLAB execution. External notebook cell ran."
+      "scope": "M15 through M24 only, selected source files from parent plus this batch",
+      "errors": "Kernel interface warning, no failed cells. Raw signals rounded only in thermal vertex extraction at 1e-8 V.",
+      "external": "H24=/tmp/h24, seven MD5-matched Zenodo 24628624 v1 inputs. M23 external.json reused, not raw SWITCH. Also checked offline reduction."
     }
   },
   "commit_history": [
+    {
+      "sha": "db332b9d7a79cca97613467660388b17b1d13369",
+      "role": "verified base before M24 completion"
+    },
     {
       "sha": "8147ad110c1849d985d446a284da9156e8334d6d",
       "role": "verified base before M23 completion"
@@ -2049,7 +2055,7 @@
     }
   ],
   "checkpoint_commit_location": "Containing main commit",
-  "previous_research_base_commit_sha": "5fcb011468ed9b62dbf165633403aa246bf27c8b",
+  "previous_research_base_commit_sha": "8147ad110c1849d985d446a284da9156e8334d6d",
   "workflow": {
     "rounds_per_checkpoint": 10,
     "target_rounds_per_run": 20,
@@ -2057,9 +2063,9 @@
     "executed_jupyter_required": true
   },
   "remote_verification": {
-    "source_main_sha": "8147ad110c1849d985d446a284da9156e8334d6d",
-    "source_latest_completed_version": "v14.57",
-    "source_first_unfinished_version": "v14.58"
+    "source_main_sha": "db332b9d7a79cca97613467660388b17b1d13369",
+    "source_latest_completed_version": "v14.67",
+    "source_first_unfinished_version": "v14.68"
   },
   "publication_provenance": {
     "v6.72-v6.81": [

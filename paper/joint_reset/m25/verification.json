@@ -1,0 +1,39 @@
+{
+  "parent": "50a8f9cc67da888d8935cef511ae49c52151921e",
+  "python": "3.12.16",
+  "libraries": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "ipykernel": "7.4.0",
+    "nbformat": "5.11.1"
+  },
+  "commands": [
+    "python factorial.py > factorial.json",
+    "python factorial.py | cmp factorial.json -",
+    "python -m unittest -q test_factorial",
+    "python -Xfrozen_modules=off ../../../tools/execute_research_notebook.py reproduce.ipynb",
+    "cd .. && PYTHONPATH=m15:m16:m17:m18:m19:m20:m21:m22:m23:m24:m25 python -m unittest -q test_model test_transfer test_bridge test_sequential test_angle test_missing test_robust test_stream test_budgeted test_sentinel test_joint test_factorial"
+  ],
+  "exit_codes": [
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "batch_tests": 10,
+  "regressions": 120,
+  "passed": 130,
+  "seed": [
+    222500
+  ],
+  "env": {
+    "OPENBLAS_NUM_THREADS": 1,
+    "PYTHONPATH": "."
+  },
+  "notebook": "fresh in-process ipykernel, equality and test assertions",
+  "github_actions": "not run by author",
+  "scope": "M15 through M25 only, selected source files from parent plus this batch",
+  "errors": "No failed cells. See tests for numerical tolerances.",
+  "external": "Synthetic only. M24 regression uses stored reductions. No new laboratory data."
+}

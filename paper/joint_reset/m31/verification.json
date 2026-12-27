@@ -1,0 +1,39 @@
+{
+  "parent": "808b9ea0901760dd1b714f72eef83525c5c3196b",
+  "python": "3.12.16",
+  "libraries": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "ipykernel": "7.4.0",
+    "nbformat": "5.11.1"
+  },
+  "commands": [
+    "python filtergate.py > filtergate.json",
+    "python filtergate.py | cmp filtergate.json -",
+    "python -m unittest -q test_filtergate",
+    "python -Xfrozen_modules=off ../../../tools/execute_research_notebook.py reproduce.ipynb",
+    "cd .. && PYTHONPATH=m15:m16:m17:m18:m19:m20:m21:m22:m23:m24:m25:m26:m27:m28:m29:m30:m31 python -m unittest -q test_model test_transfer test_bridge test_sequential test_angle test_missing test_robust test_stream test_budgeted test_sentinel test_joint test_factorial test_challenge test_sham test_probe test_sectors test_crossover test_filtergate"
+  ],
+  "exit_codes": [
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "batch_tests": 10,
+  "regressions": 180,
+  "passed": 190,
+  "seed": [
+    223100
+  ],
+  "env": {
+    "OPENBLAS_NUM_THREADS": 1,
+    "PYTHONPATH": "."
+  },
+  "notebook": "fresh in-process ipykernel, equality and test assertions",
+  "github_actions": "not run by author",
+  "scope": "M15 through M31 only, selected source files from parent plus this batch",
+  "errors": "No failed cells. See tests for numerical tolerances.",
+  "external": "Synthetic only. M24 regression uses stored reductions. No new laboratory data."
+}

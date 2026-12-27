@@ -3,25 +3,32 @@
   "project": "Photon Continuity Hypothesis",
   "repository": "chuanheng/photon-continuity-hypothesis",
   "default_branch": "main",
-  "reviewed_on": "2026-12-26",
+  "reviewed_on": "2026-12-27",
   "checkpoint_kind": "complete",
-  "research_base_commit_sha": "582119bd3b591b69910be7c03b21c8c9627c874b",
-  "latest_completed_version": "v15.17",
-  "latest_completed_version_evidence": "paper/joint_reset/m28/README.md",
+  "research_base_commit_sha": "8063a38f4c46f090792bbb93610c25ae57def0c0",
+  "latest_completed_version": "v15.27",
+  "latest_completed_version_evidence": "paper/joint_reset/m29/README.md",
   "next_batch": {
-    "first_version": "v15.18",
-    "last_version": "v15.27",
-    "first_unfinished_version": "v15.18",
+    "first_version": "v15.28",
+    "last_version": "v15.37",
+    "first_unfinished_version": "v15.28",
     "status": "pending",
     "roadmap": "docs/research_roadmap.md"
   },
   "completed_batches": [
     {
+      "first_version": "v15.18",
+      "last_version": "v15.27",
+      "index": "paper/joint_reset/m29/README.md",
+      "verification": "paper/joint_reset/m29/verification.json",
+      "commit": "containing checkpoint"
+    },
+    {
       "first_version": "v15.08",
       "last_version": "v15.17",
       "index": "paper/joint_reset/m28/README.md",
       "verification": "paper/joint_reset/m28/verification.json",
-      "commit": "containing checkpoint"
+      "commit": "8063a38f4c46f090792bbb93610c25ae57def0c0"
     },
     {
       "first_version": "v14.98",
@@ -1134,11 +1141,11 @@
     "open_questions": [
       {
         "versions": [
-          "v15.18",
-          "v15.27"
+          "v15.28",
+          "v15.37"
         ],
         "status": "pending",
-        "question": "优先评估直接校准真动作的历史差，比较是否可省去假动作统计噪声。建立真空、单光子与多光子分区下的校准界，核对可独立监测的失配上限。"
+        "question": "用盲插交叉探针检验读出响应迁移，量化对角复核通过后仍不可识别的方向。"
       }
     ],
     "scoped_counterexamples": [
@@ -1353,7 +1360,8 @@
     "M25": "普通双通道模型可在双清除 D 组留下 0.82 个百分点的合成差异，校正截距为零。独立约束两种操作的残留率仍不足以排除共同失效。无新实测或身份特异性。",
     "M26": "四格总体表不变时，共同失效可令完全清除的有符号差从 −0.100 到 +0.0286 个百分点。新增中间剂量可反驳部分模型，仍会漏掉仅 D 门出现的普通串扰。均为合成结果，无身份专属预测。",
     "M27": "M26 的合成 D 偏差在匹配对照下可消除，交换顺序单独无效。若真动作特有读出差未被校准，全部对照仍可能完全等价。无新增实测。",
-    "M28": "六态可在封闭二能级、同门探测器模型下给出对任意输入有效的界。匹配平均输入降低样本需求，却对模式失配敏感。额外光学模式和可识别探针仍可造成普通假信号，无新物理证据。"
+    "M28": "六态可在封闭二能级、同门探测器模型下给出对任意输入有效的界。匹配平均输入降低样本需求，却对模式失配敏感。额外光学模式和可识别探针仍可造成普通假信号，无新物理证据。",
+    "M29": "对两历史的真实读出差给出可达到的相干泄漏上界。若目标为 0.0006、校准压缩范数上限为 0.0002、无其他误差，整体相干泄漏最多约 4×10⁻⁸ 才能保证达标，块间去相干时约 4.0008×10⁻⁴。均为条件推导与合成复现，尚无身份独有预测。"
   },
   "tests": {
     "tested_sha": "containing partial checkpoint, base ccb141d962765f8d5d2f88585818c141b06e5771",
@@ -1402,7 +1410,7 @@
     },
     "github_combined_status": "not checked for this checkpoint",
     "current_batch": {
-      "parent": "582119bd3b591b69910be7c03b21c8c9627c874b",
+      "parent": "8063a38f4c46f090792bbb93610c25ae57def0c0",
       "python": "3.12.16",
       "libraries": {
         "numpy": "2.3.5",
@@ -1411,11 +1419,11 @@
         "nbformat": "5.11.1"
       },
       "commands": [
-        "python probe.py > probe.json",
-        "python probe.py | cmp probe.json -",
-        "python -m unittest -q test_probe",
+        "python sectors.py > sectors.json",
+        "python sectors.py | cmp sectors.json -",
+        "python -m unittest -q test_sectors",
         "python -Xfrozen_modules=off ../../../tools/execute_research_notebook.py reproduce.ipynb",
-        "cd .. && PYTHONPATH=m15:m16:m17:m18:m19:m20:m21:m22:m23:m24:m25:m26:m27:m28 python -m unittest -q test_model test_transfer test_bridge test_sequential test_angle test_missing test_robust test_stream test_budgeted test_sentinel test_joint test_factorial test_challenge test_sham test_probe"
+        "cd .. && PYTHONPATH=m15:m16:m17:m18:m19:m20:m21:m22:m23:m24:m25:m26:m27:m28:m29 python -m unittest -q test_model test_transfer test_bridge test_sequential test_angle test_missing test_robust test_stream test_budgeted test_sentinel test_joint test_factorial test_challenge test_sham test_probe test_sectors"
       ],
       "exit_codes": [
         0,
@@ -1425,10 +1433,10 @@
         0
       ],
       "batch_tests": 10,
-      "regressions": 150,
-      "passed": 160,
+      "regressions": 160,
+      "passed": 170,
       "seed": [
-        222800
+        222900
       ],
       "env": {
         "OPENBLAS_NUM_THREADS": 1,
@@ -1436,7 +1444,7 @@
       },
       "notebook": "fresh in-process ipykernel, equality and test assertions",
       "github_actions": "not run by author",
-      "scope": "M15 through M28 only, selected source files from parent plus this batch",
+      "scope": "M15 through M29 only, selected source files from parent plus this batch",
       "errors": "No failed cells. See tests for numerical tolerances.",
       "external": "Synthetic only. M24 regression uses stored reductions. No new laboratory data."
     },
@@ -1452,7 +1460,7 @@
       "exit_code": 0,
       "command": "python -m unittest -v v372_v381.test_model v382_v391.test_model v392_v401.test_model v402_v411.test_model v412_v421.test_model v422_v431.test_model v432_v441.test_model"
     },
-    "latest_checkpoint": "paper/joint_reset/m28/verification.json",
+    "latest_checkpoint": "paper/joint_reset/m29/verification.json",
     "prior_to_m15": {
       "parent": "ba532c83d5598c93b0726c2a7effead9b87ba9b3",
       "commands": [
@@ -1495,7 +1503,7 @@
       "notes": "Fresh Python process executed four notebook code cells. No IPython kernel claim."
     },
     "latest_complete_batch": {
-      "parent": "582119bd3b591b69910be7c03b21c8c9627c874b",
+      "parent": "8063a38f4c46f090792bbb93610c25ae57def0c0",
       "python": "3.12.16",
       "libraries": {
         "numpy": "2.3.5",
@@ -1504,11 +1512,11 @@
         "nbformat": "5.11.1"
       },
       "commands": [
-        "python probe.py > probe.json",
-        "python probe.py | cmp probe.json -",
-        "python -m unittest -q test_probe",
+        "python sectors.py > sectors.json",
+        "python sectors.py | cmp sectors.json -",
+        "python -m unittest -q test_sectors",
         "python -Xfrozen_modules=off ../../../tools/execute_research_notebook.py reproduce.ipynb",
-        "cd .. && PYTHONPATH=m15:m16:m17:m18:m19:m20:m21:m22:m23:m24:m25:m26:m27:m28 python -m unittest -q test_model test_transfer test_bridge test_sequential test_angle test_missing test_robust test_stream test_budgeted test_sentinel test_joint test_factorial test_challenge test_sham test_probe"
+        "cd .. && PYTHONPATH=m15:m16:m17:m18:m19:m20:m21:m22:m23:m24:m25:m26:m27:m28:m29 python -m unittest -q test_model test_transfer test_bridge test_sequential test_angle test_missing test_robust test_stream test_budgeted test_sentinel test_joint test_factorial test_challenge test_sham test_probe test_sectors"
       ],
       "exit_codes": [
         0,
@@ -1518,10 +1526,10 @@
         0
       ],
       "batch_tests": 10,
-      "regressions": 150,
-      "passed": 160,
+      "regressions": 160,
+      "passed": 170,
       "seed": [
-        222800
+        222900
       ],
       "env": {
         "OPENBLAS_NUM_THREADS": 1,
@@ -1529,12 +1537,16 @@
       },
       "notebook": "fresh in-process ipykernel, equality and test assertions",
       "github_actions": "not run by author",
-      "scope": "M15 through M28 only, selected source files from parent plus this batch",
+      "scope": "M15 through M29 only, selected source files from parent plus this batch",
       "errors": "No failed cells. See tests for numerical tolerances.",
       "external": "Synthetic only. M24 regression uses stored reductions. No new laboratory data."
     }
   },
   "commit_history": [
+    {
+      "sha": "8063a38f4c46f090792bbb93610c25ae57def0c0",
+      "role": "verified base before M29 completion"
+    },
     {
       "sha": "582119bd3b591b69910be7c03b21c8c9627c874b",
       "role": "verified base before M28 completion"
@@ -2101,7 +2113,7 @@
     }
   ],
   "checkpoint_commit_location": "Containing main commit",
-  "previous_research_base_commit_sha": "1dba8d0aa5f29ab2fa4e7df2a301923eb7766e67",
+  "previous_research_base_commit_sha": "582119bd3b591b69910be7c03b21c8c9627c874b",
   "workflow": {
     "rounds_per_checkpoint": 10,
     "target_rounds_per_run": 20,
@@ -2109,9 +2121,9 @@
     "executed_jupyter_required": true
   },
   "remote_verification": {
-    "source_main_sha": "582119bd3b591b69910be7c03b21c8c9627c874b",
-    "source_latest_completed_version": "v15.07",
-    "source_first_unfinished_version": "v15.08"
+    "source_main_sha": "8063a38f4c46f090792bbb93610c25ae57def0c0",
+    "source_latest_completed_version": "v15.17",
+    "source_first_unfinished_version": "v15.18"
   },
   "publication_provenance": {
     "v6.72-v6.81": [

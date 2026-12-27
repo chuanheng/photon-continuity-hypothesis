@@ -5,23 +5,30 @@
   "default_branch": "main",
   "reviewed_on": "2026-12-27",
   "checkpoint_kind": "complete",
-  "research_base_commit_sha": "4e7acda6bdf2d509046294e8290bdeef4775c6b5",
-  "latest_completed_version": "v15.57",
-  "latest_completed_version_evidence": "paper/joint_reset/m32/README.md",
+  "research_base_commit_sha": "aded331dd865a16a97935ce3cd317dc6debea547",
+  "latest_completed_version": "v15.67",
+  "latest_completed_version_evidence": "paper/joint_reset/m33/README.md",
   "next_batch": {
-    "first_version": "v15.58",
-    "last_version": "v15.67",
-    "first_unfinished_version": "v15.58",
+    "first_version": "v15.68",
+    "last_version": "v15.77",
+    "first_unfinished_version": "v15.68",
     "status": "pending",
     "roadmap": "docs/research_roadmap.md"
   },
   "completed_batches": [
     {
+      "first_version": "v15.58",
+      "last_version": "v15.67",
+      "index": "paper/joint_reset/m33/README.md",
+      "verification": "paper/joint_reset/m33/verification.json",
+      "commit": "containing checkpoint"
+    },
+    {
       "first_version": "v15.48",
       "last_version": "v15.57",
       "index": "paper/joint_reset/m32/README.md",
       "verification": "paper/joint_reset/m32/verification.json",
-      "commit": "containing checkpoint"
+      "commit": "aded331dd865a16a97935ce3cd317dc6debea547"
     },
     {
       "first_version": "v15.38",
@@ -1162,11 +1169,11 @@
     "open_questions": [
       {
         "versions": [
-          "v15.58",
-          "v15.67"
+          "v15.68",
+          "v15.77"
         ],
         "status": "pending",
-        "question": "以独立时间戳和物理隔离约束路由信息提前泄露，推导不完美随机源与控制电子学串扰下的保守界。"
+        "question": "利用独立双副本的交换测量约束复位后普通记忆，并检查只测光学子系统、相关副本和有限样本的局限。"
       }
     ],
     "scoped_counterexamples": [
@@ -1385,7 +1392,8 @@
     "M29": "对两历史的真实读出差给出可达到的相干泄漏上界。若目标为 0.0006、校准压缩范数上限为 0.0002、无其他误差，整体相干泄漏最多约 4×10⁻⁸ 才能保证达标，块间去相干时约 4.0008×10⁻⁴。均为条件推导与合成复现，尚无身份独有预测。",
     "M30": "两台普通装置可以复制所有探针与主对角读数，目标 θ 却相差 0.004。给出交叉读出可识别区间、带未知日志的联合统计界和独立模式监测所需样本。仅条件理论和合成反例，未取得实测迁移保证或身份独有预测。",
     "M31": "单测两个坏模式均有 40% 告警率，仍存在完全不可见的相干叠加。两种互补设置等概率混合在指定二维坏空间内给出 38% 的保守效率下限。推导含损失的单光子全槽响应界，给出非零告警的统计接口。仅条件推导与合成检验。",
-    "M32": "允许装置按历史改变泄漏。给出随机分流下的平均占据上界与全槽交叉估计。每顺序四亿槽的合成表得到约 0.005±0.000661，未约束的路由标签仍可使结论失效。普通材料模型可精确复现目标均值。无新实测或身份独有预测。"
+    "M32": "允许装置按历史改变泄漏。给出随机分流下的平均占据上界与全槽交叉估计。每顺序四亿槽的合成表得到约 0.005±0.000661，未约束的路由标签仍可使结论失效。普通材料模型可精确复现目标均值。无新实测或身份独有预测。",
+    "M33": "在 M32 合成表上，只有加性总变差时，正下界在约 7.355×10⁻⁵ 处消失。时间戳只能约束已知路径。给出含相对误差和标签串扰的区间，未获得真实硬件证书或身份独有预测。"
   },
   "tests": {
     "tested_sha": "containing partial checkpoint, base ccb141d962765f8d5d2f88585818c141b06e5771",
@@ -1434,7 +1442,7 @@
     },
     "github_combined_status": "not checked for this checkpoint",
     "current_batch": {
-      "parent": "4e7acda6bdf2d509046294e8290bdeef4775c6b5",
+      "parent": "aded331dd865a16a97935ce3cd317dc6debea547",
       "python": "3.12.16",
       "libraries": {
         "numpy": "2.3.5",
@@ -1443,11 +1451,11 @@
         "nbformat": "5.11.1"
       },
       "commands": [
-        "python routing.py > routing.json",
-        "python routing.py | cmp routing.json -",
-        "python -m unittest -q test_routing",
+        "python timing.py > timing.json",
+        "python timing.py | cmp timing.json -",
+        "python -m unittest -q test_timing",
         "python -Xfrozen_modules=off ../../../tools/execute_research_notebook.py reproduce.ipynb",
-        "cd .. && PYTHONPATH=m15:m16:m17:m18:m19:m20:m21:m22:m23:m24:m25:m26:m27:m28:m29:m30:m31:m32 python -m unittest -q test_model test_transfer test_bridge test_sequential test_angle test_missing test_robust test_stream test_budgeted test_sentinel test_joint test_factorial test_challenge test_sham test_probe test_sectors test_crossover test_filtergate test_routing"
+        "cd .. && PYTHONPATH=m15:m16:m17:m18:m19:m20:m21:m22:m23:m24:m25:m26:m27:m28:m29:m30:m31:m32:m33 python -m unittest -q test_model test_transfer test_bridge test_sequential test_angle test_missing test_robust test_stream test_budgeted test_sentinel test_joint test_factorial test_challenge test_sham test_probe test_sectors test_crossover test_filtergate test_routing test_timing"
       ],
       "exit_codes": [
         0,
@@ -1457,10 +1465,10 @@
         0
       ],
       "batch_tests": 10,
-      "regressions": 190,
-      "passed": 200,
+      "regressions": 200,
+      "passed": 210,
       "seed": [
-        223200
+        223300
       ],
       "env": {
         "OPENBLAS_NUM_THREADS": 1,
@@ -1468,7 +1476,7 @@
       },
       "notebook": "fresh in-process ipykernel, equality and test assertions",
       "github_actions": "not run by author",
-      "scope": "M15 through M32 only, selected source files from parent plus this batch",
+      "scope": "M15 through M33 only, selected source files from parent plus this batch",
       "errors": "No failed cells. See tests for numerical tolerances.",
       "external": "Synthetic only. M24 regression uses stored reductions. No new laboratory data."
     },
@@ -1484,7 +1492,7 @@
       "exit_code": 0,
       "command": "python -m unittest -v v372_v381.test_model v382_v391.test_model v392_v401.test_model v402_v411.test_model v412_v421.test_model v422_v431.test_model v432_v441.test_model"
     },
-    "latest_checkpoint": "paper/joint_reset/m32/verification.json",
+    "latest_checkpoint": "paper/joint_reset/m33/verification.json",
     "prior_to_m15": {
       "parent": "ba532c83d5598c93b0726c2a7effead9b87ba9b3",
       "commands": [
@@ -1527,7 +1535,7 @@
       "notes": "Fresh Python process executed four notebook code cells. No IPython kernel claim."
     },
     "latest_complete_batch": {
-      "parent": "4e7acda6bdf2d509046294e8290bdeef4775c6b5",
+      "parent": "aded331dd865a16a97935ce3cd317dc6debea547",
       "python": "3.12.16",
       "libraries": {
         "numpy": "2.3.5",
@@ -1536,11 +1544,11 @@
         "nbformat": "5.11.1"
       },
       "commands": [
-        "python routing.py > routing.json",
-        "python routing.py | cmp routing.json -",
-        "python -m unittest -q test_routing",
+        "python timing.py > timing.json",
+        "python timing.py | cmp timing.json -",
+        "python -m unittest -q test_timing",
         "python -Xfrozen_modules=off ../../../tools/execute_research_notebook.py reproduce.ipynb",
-        "cd .. && PYTHONPATH=m15:m16:m17:m18:m19:m20:m21:m22:m23:m24:m25:m26:m27:m28:m29:m30:m31:m32 python -m unittest -q test_model test_transfer test_bridge test_sequential test_angle test_missing test_robust test_stream test_budgeted test_sentinel test_joint test_factorial test_challenge test_sham test_probe test_sectors test_crossover test_filtergate test_routing"
+        "cd .. && PYTHONPATH=m15:m16:m17:m18:m19:m20:m21:m22:m23:m24:m25:m26:m27:m28:m29:m30:m31:m32:m33 python -m unittest -q test_model test_transfer test_bridge test_sequential test_angle test_missing test_robust test_stream test_budgeted test_sentinel test_joint test_factorial test_challenge test_sham test_probe test_sectors test_crossover test_filtergate test_routing test_timing"
       ],
       "exit_codes": [
         0,
@@ -1550,10 +1558,10 @@
         0
       ],
       "batch_tests": 10,
-      "regressions": 190,
-      "passed": 200,
+      "regressions": 200,
+      "passed": 210,
       "seed": [
-        223200
+        223300
       ],
       "env": {
         "OPENBLAS_NUM_THREADS": 1,
@@ -1561,12 +1569,16 @@
       },
       "notebook": "fresh in-process ipykernel, equality and test assertions",
       "github_actions": "not run by author",
-      "scope": "M15 through M32 only, selected source files from parent plus this batch",
+      "scope": "M15 through M33 only, selected source files from parent plus this batch",
       "errors": "No failed cells. See tests for numerical tolerances.",
       "external": "Synthetic only. M24 regression uses stored reductions. No new laboratory data."
     }
   },
   "commit_history": [
+    {
+      "sha": "aded331dd865a16a97935ce3cd317dc6debea547",
+      "role": "verified base before M33 completion"
+    },
     {
       "sha": "4e7acda6bdf2d509046294e8290bdeef4775c6b5",
       "role": "verified base before M32 completion"
@@ -2149,7 +2161,7 @@
     }
   ],
   "checkpoint_commit_location": "Containing main commit",
-  "previous_research_base_commit_sha": "808b9ea0901760dd1b714f72eef83525c5c3196b",
+  "previous_research_base_commit_sha": "4e7acda6bdf2d509046294e8290bdeef4775c6b5",
   "workflow": {
     "rounds_per_checkpoint": 10,
     "target_rounds_per_run": 20,
@@ -2157,9 +2169,9 @@
     "executed_jupyter_required": true
   },
   "remote_verification": {
-    "source_main_sha": "4e7acda6bdf2d509046294e8290bdeef4775c6b5",
-    "source_latest_completed_version": "v15.47",
-    "source_first_unfinished_version": "v15.48"
+    "source_main_sha": "aded331dd865a16a97935ce3cd317dc6debea547",
+    "source_latest_completed_version": "v15.57",
+    "source_first_unfinished_version": "v15.58"
   },
   "publication_provenance": {
     "v6.72-v6.81": [

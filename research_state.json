@@ -3,25 +3,32 @@
   "project": "Photon Continuity Hypothesis",
   "repository": "chuanheng/photon-continuity-hypothesis",
   "default_branch": "main",
-  "reviewed_on": "2026-12-28",
+  "reviewed_on": "2026-12-29",
   "checkpoint_kind": "complete",
-  "research_base_commit_sha": "b844b56c3487f0047c64b20280d03e995ef8febe",
-  "latest_completed_version": "v16.17",
-  "latest_completed_version_evidence": "paper/joint_reset/m38/README.md",
+  "research_base_commit_sha": "49e23e915c62bf1adc5756ee3c45904069024aac",
+  "latest_completed_version": "v16.27",
+  "latest_completed_version_evidence": "paper/joint_reset/m39/README.md",
   "next_batch": {
-    "first_version": "v16.18",
-    "last_version": "v16.27",
-    "first_unfinished_version": "v16.18",
+    "first_version": "v16.28",
+    "last_version": "v16.37",
+    "first_unfinished_version": "v16.28",
     "status": "pending",
     "roadmap": "docs/research_roadmap.md"
   },
   "completed_batches": [
     {
+      "first_version": "v16.18",
+      "last_version": "v16.27",
+      "index": "paper/joint_reset/m39/README.md",
+      "verification": "paper/joint_reset/m39/verification.json",
+      "commit": "containing checkpoint"
+    },
+    {
       "first_version": "v16.08",
       "last_version": "v16.17",
       "index": "paper/joint_reset/m38/README.md",
       "verification": "paper/joint_reset/m38/verification.json",
-      "commit": "containing checkpoint"
+      "commit": "49e23e915c62bf1adc5756ee3c45904069024aac"
     },
     {
       "first_version": "v15.98",
@@ -1204,11 +1211,11 @@
     "open_questions": [
       {
         "versions": [
-          "v16.18",
-          "v16.27"
+          "v16.28",
+          "v16.37"
         ],
         "status": "pending",
-        "question": "把空读和损失作为物理结果建模，验证能否在不后选择的情况下放宽当前约千分之一的缺失限制，并验证相位操作是否保留候选信号。"
+        "question": "把暗计数、端口串扰与效率校准纳入同一个可复核的五结果通道，评估随机置换的效果和资源成本。"
       }
     ],
     "scoped_counterexamples": [
@@ -1433,7 +1440,8 @@
     "M35": "同时测得同一对副本各子系统的交换符号，可用奇偶性恢复可访问整体的交换统计。丢掉配对后，两组局部各 25% 的记录可以对应 0 或 50% 的联合告警。新增非零告警及环境回流预算，未取得实测隔离保证。",
     "M36": "同制备对照可消除混合度造成的非零背景，但副本相关会破坏纯度校正。两比特例中，若能独立认证目标效应，定向测量所需单副本槽数约为全方向估计的 1/293。仅为固定设计的合成预算，尚无读出证书和身份独有预测。",
     "M37": "均匀基态探针的平均错率 e 可将理想两比特投影与实际效应之差的谱宽限制到 √(8e)，且存在达到该界的普通旋转。计入认证、复用完整方案的单端结果后，M36 的约 293 倍降为理想预算约 7.23 倍，最低预算容不了一次校准错误。",
-    "M38": "独立随机施加两个局部 Z 相位，可将共同未知读出的差限制在四结果总变差内。同步相位或泄露控制位均可使界失效。按合成目标、无缺失和相同分布，四组共 58618432 槽可为统计波动留出余量。该干预可能消除目标信号，必须重测主实验。"
+    "M38": "独立随机施加两个局部 Z 相位，可将共同未知读出的差限制在四结果总变差内。同步相位或泄露控制位均可使界失效。按合成目标、无缺失和相同分布，四组共 58618432 槽可为统计波动留出余量。该干预可能消除目标信号，必须重测主实验。",
+    "M39": "在共同无串扰损失通道下，五结果总变差除以效率下限可约束真空加四种单光子模式的分布差。37% 已记录无点击仍可通过合成预算，条件相关的效率却能完全隐藏 0.2 的输入差。未取得本项目实测校准。"
   },
   "tests": {
     "tested_sha": "containing partial checkpoint, base ccb141d962765f8d5d2f88585818c141b06e5771",
@@ -1482,7 +1490,7 @@
     },
     "github_combined_status": "not checked for this checkpoint",
     "current_batch": {
-      "parent": "b844b56c3487f0047c64b20280d03e995ef8febe",
+      "parent": "49e23e915c62bf1adc5756ee3c45904069024aac",
       "python": "3.12.16",
       "libraries": {
         "numpy": "2.3.5",
@@ -1491,11 +1499,11 @@
         "nbformat": "5.11.1"
       },
       "commands": [
-        "python phasemask.py > phasemask.json",
-        "python phasemask.py | cmp phasemask.json -",
-        "python -m unittest -q test_phasemask",
+        "python lossbook.py > lossbook.json",
+        "python lossbook.py | cmp lossbook.json -",
+        "python -m unittest -q test_lossbook",
         "python -Xfrozen_modules=off ../../../tools/execute_research_notebook.py reproduce.ipynb",
-        "cd .. && PYTHONPATH=m15:m16:m17:m18:m19:m20:m21:m22:m23:m24:m25:m26:m27:m28:m29:m30:m31:m32:m33:m34:m35:m36:m37:m38 python -m unittest -q test_model test_transfer test_bridge test_sequential test_angle test_missing test_robust test_stream test_budgeted test_sentinel test_joint test_factorial test_challenge test_sham test_probe test_sectors test_crossover test_filtergate test_routing test_timing test_overlap test_localpair test_mixedread test_certify test_phasemask"
+        "cd .. && PYTHONPATH=m15:m16:m17:m18:m19:m20:m21:m22:m23:m24:m25:m26:m27:m28:m29:m30:m31:m32:m33:m34:m35:m36:m37:m38:m39 python -m unittest -q test_model test_transfer test_bridge test_sequential test_angle test_missing test_robust test_stream test_budgeted test_sentinel test_joint test_factorial test_challenge test_sham test_probe test_sectors test_crossover test_filtergate test_routing test_timing test_overlap test_localpair test_mixedread test_certify test_phasemask test_lossbook"
       ],
       "exit_codes": [
         0,
@@ -1505,10 +1513,10 @@
         0
       ],
       "batch_tests": 10,
-      "regressions": 250,
-      "passed": 260,
+      "regressions": 260,
+      "passed": 270,
       "seed": [
-        223800
+        223900
       ],
       "env": {
         "OPENBLAS_NUM_THREADS": 1,
@@ -1516,7 +1524,7 @@
       },
       "notebook": "fresh in-process ipykernel, equality and test assertions",
       "github_actions": "not run by author",
-      "scope": "M15 through M38 only, selected source files from parent plus this batch",
+      "scope": "M15 through M39 only, selected source files from parent plus this batch",
       "errors": "No failed cells. See tests for numerical tolerances.",
       "external": "Synthetic only. M24 regression uses stored reductions. No new laboratory data."
     },
@@ -1532,7 +1540,7 @@
       "exit_code": 0,
       "command": "python -m unittest -v v372_v381.test_model v382_v391.test_model v392_v401.test_model v402_v411.test_model v412_v421.test_model v422_v431.test_model v432_v441.test_model"
     },
-    "latest_checkpoint": "paper/joint_reset/m38/verification.json",
+    "latest_checkpoint": "paper/joint_reset/m39/verification.json",
     "prior_to_m15": {
       "parent": "ba532c83d5598c93b0726c2a7effead9b87ba9b3",
       "commands": [
@@ -1575,7 +1583,7 @@
       "notes": "Fresh Python process executed four notebook code cells. No IPython kernel claim."
     },
     "latest_complete_batch": {
-      "parent": "b844b56c3487f0047c64b20280d03e995ef8febe",
+      "parent": "49e23e915c62bf1adc5756ee3c45904069024aac",
       "python": "3.12.16",
       "libraries": {
         "numpy": "2.3.5",
@@ -1584,11 +1592,11 @@
         "nbformat": "5.11.1"
       },
       "commands": [
-        "python phasemask.py > phasemask.json",
-        "python phasemask.py | cmp phasemask.json -",
-        "python -m unittest -q test_phasemask",
+        "python lossbook.py > lossbook.json",
+        "python lossbook.py | cmp lossbook.json -",
+        "python -m unittest -q test_lossbook",
         "python -Xfrozen_modules=off ../../../tools/execute_research_notebook.py reproduce.ipynb",
-        "cd .. && PYTHONPATH=m15:m16:m17:m18:m19:m20:m21:m22:m23:m24:m25:m26:m27:m28:m29:m30:m31:m32:m33:m34:m35:m36:m37:m38 python -m unittest -q test_model test_transfer test_bridge test_sequential test_angle test_missing test_robust test_stream test_budgeted test_sentinel test_joint test_factorial test_challenge test_sham test_probe test_sectors test_crossover test_filtergate test_routing test_timing test_overlap test_localpair test_mixedread test_certify test_phasemask"
+        "cd .. && PYTHONPATH=m15:m16:m17:m18:m19:m20:m21:m22:m23:m24:m25:m26:m27:m28:m29:m30:m31:m32:m33:m34:m35:m36:m37:m38:m39 python -m unittest -q test_model test_transfer test_bridge test_sequential test_angle test_missing test_robust test_stream test_budgeted test_sentinel test_joint test_factorial test_challenge test_sham test_probe test_sectors test_crossover test_filtergate test_routing test_timing test_overlap test_localpair test_mixedread test_certify test_phasemask test_lossbook"
       ],
       "exit_codes": [
         0,
@@ -1598,10 +1606,10 @@
         0
       ],
       "batch_tests": 10,
-      "regressions": 250,
-      "passed": 260,
+      "regressions": 260,
+      "passed": 270,
       "seed": [
-        223800
+        223900
       ],
       "env": {
         "OPENBLAS_NUM_THREADS": 1,
@@ -1609,12 +1617,16 @@
       },
       "notebook": "fresh in-process ipykernel, equality and test assertions",
       "github_actions": "not run by author",
-      "scope": "M15 through M38 only, selected source files from parent plus this batch",
+      "scope": "M15 through M39 only, selected source files from parent plus this batch",
       "errors": "No failed cells. See tests for numerical tolerances.",
       "external": "Synthetic only. M24 regression uses stored reductions. No new laboratory data."
     }
   },
   "commit_history": [
+    {
+      "sha": "49e23e915c62bf1adc5756ee3c45904069024aac",
+      "role": "verified base before M39 completion"
+    },
     {
       "sha": "b844b56c3487f0047c64b20280d03e995ef8febe",
       "role": "verified base before M38 completion"
@@ -2221,7 +2233,7 @@
     }
   ],
   "checkpoint_commit_location": "Containing main commit",
-  "previous_research_base_commit_sha": "46b966c44b7d0583b90e9b2e827779e70f928c01",
+  "previous_research_base_commit_sha": "b844b56c3487f0047c64b20280d03e995ef8febe",
   "workflow": {
     "rounds_per_checkpoint": 10,
     "target_rounds_per_run": 20,
@@ -2229,9 +2241,9 @@
     "executed_jupyter_required": true
   },
   "remote_verification": {
-    "source_main_sha": "b844b56c3487f0047c64b20280d03e995ef8febe",
-    "source_latest_completed_version": "v16.07",
-    "source_first_unfinished_version": "v16.08"
+    "source_main_sha": "49e23e915c62bf1adc5756ee3c45904069024aac",
+    "source_latest_completed_version": "v16.17",
+    "source_first_unfinished_version": "v16.18"
   },
   "publication_provenance": {
     "v6.72-v6.81": [

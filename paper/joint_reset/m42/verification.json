@@ -1,0 +1,39 @@
+{
+  "parent": "069cf79fa1db895a96e13113d9b763dc815d8e65",
+  "python": "3.12.16",
+  "libraries": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "ipykernel": "7.4.0",
+    "nbformat": "5.11.1"
+  },
+  "commands": [
+    "python recordbit.py > recordbit.json",
+    "python recordbit.py | cmp recordbit.json -",
+    "python -m unittest -q test_recordbit",
+    "python -Xfrozen_modules=off ../../../tools/execute_research_notebook.py reproduce.ipynb",
+    "cd .. && PYTHONPATH=m15:m16:m17:m18:m19:m20:m21:m22:m23:m24:m25:m26:m27:m28:m29:m30:m31:m32:m33:m34:m35:m36:m37:m38:m39:m40:m41:m42 python -m unittest -q test_model test_transfer test_bridge test_sequential test_angle test_missing test_robust test_stream test_budgeted test_sentinel test_joint test_factorial test_challenge test_sham test_probe test_sectors test_crossover test_filtergate test_routing test_timing test_overlap test_localpair test_mixedread test_certify test_phasemask test_lossbook test_portmix test_remnant test_recordbit"
+  ],
+  "exit_codes": [
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "batch_tests": 10,
+  "regressions": 290,
+  "passed": 300,
+  "seed": [
+    224200
+  ],
+  "env": {
+    "OPENBLAS_NUM_THREADS": 1,
+    "PYTHONPATH": "."
+  },
+  "notebook": "fresh in-process ipykernel, equality and test assertions",
+  "github_actions": "not run by author",
+  "scope": "M15 through M42 only, selected source files from parent plus this batch",
+  "errors": "No failed cells. See tests for numerical tolerances.",
+  "external": "Synthetic only. M24 regression uses stored reductions. No new laboratory data."
+}

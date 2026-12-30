@@ -1,11 +1,18 @@
 # Photon Continuity Hypothesis | 光子连续存在假说
 
 **Author / 作者:** Chuanheng Wang（王传恒）, Independent Researcher  
-**Status:** Working research draft v0.1 (2026-11-11). **Speculative, unverified, and not peer reviewed.**
+**Status:** Research program at v16.57 (milestone M42, 2026-12-29). **Speculative, unverified, and not peer reviewed.** The hypothesis has no supporting experimental evidence; identity claims are currently paused pending a new, independently derived coupling (see synthesis below).
 
 An open research workspace for a conjecture that putatively persistent incident photons may transfer energy to matter while retaining a continuing identity and forward propagation direction. The conjecture **departs from established quantum electrodynamics**. This repository aims to formulate mathematical predictions, test conservation constraints and design falsifiable experiments—not to claim the hypothesis has been proven.
 
 本项目公开整理“光子连续存在假说”的假设、数学模型、模拟代码和可证伪实验提案。**目前没有支持该假说的实验验证；现有光电吸收和散射理论已得到广泛实验证实。**
+
+## Current status / 当前状态（2026-12-30）
+
+- **研究现状综述与下一步路线**：[docs/research_synthesis_2026-12-30_zh.md](docs/research_synthesis_2026-12-30_zh.md) — 外部读者建议从这里开始：哪些强版本已被排除、什么仍未决、下一步判据是什么。
+- 最新里程碑 M42（v16.48–v16.57）：[paper/joint_reset/m42/README.md](paper/joint_reset/m42/README.md)；路线图：[docs/research_roadmap.md](docs/research_roadmap.md)；机器可读状态：[research_state.json](research_state.json)。
+- 当前判定：方法学与可辨识性分析进展显著；核心假说无正面证据，强版本已被守恒律与不可区分性实质约束。身份主张暂停，重启条件见综述与状态文件。无真实光学实验，无外部同行评审。
+- Latest milestone M42 (v16.48–v16.57) studies whether a hypothetical independent polarization record is compatible with quantum-storage Bell correlations. Ordinary environmental models reproduce the candidate signals; no identity-specific nonzero prediction has been derived.
 
 ## Contents / 项目结构
 

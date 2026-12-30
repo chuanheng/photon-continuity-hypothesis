@@ -10,6 +10,7 @@ An open research workspace for a conjecture that putatively persistent incident 
 ## Current status / 当前状态（2026-12-30）
 
 - **研究现状综述与下一步路线**：[docs/research_synthesis_2026-12-30_zh.md](docs/research_synthesis_2026-12-30_zh.md) — 外部读者建议从这里开始：哪些强版本已被排除、什么仍未决、下一步判据是什么。
+- **Research synthesis and roadmap (English)**: [docs/research_synthesis_2026-12-30_en.md](docs/research_synthesis_2026-12-30_en.md) — start here: which strong versions are excluded, what remains open, and what the next criteria are.
 - 最新里程碑 M42（v16.48–v16.57）：[paper/joint_reset/m42/README.md](paper/joint_reset/m42/README.md)；路线图：[docs/research_roadmap.md](docs/research_roadmap.md)；机器可读状态：[research_state.json](research_state.json)。
 - 当前判定：方法学与可辨识性分析进展显著；核心假说无正面证据，强版本已被守恒律与不可区分性实质约束。身份主张暂停，重启条件见综述与状态文件。无真实光学实验，无外部同行评审。
 - Latest milestone M42 (v16.48–v16.57) studies whether a hypothetical independent polarization record is compatible with quantum-storage Bell correlations. Ordinary environmental models reproduce the candidate signals; no identity-specific nonzero prediction has been derived.

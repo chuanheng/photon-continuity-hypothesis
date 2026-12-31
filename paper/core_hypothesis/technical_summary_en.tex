@@ -1,0 +1,86 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,xcolor,geometry,fancyhdr,microtype}
+\geometry{left=21mm,right=21mm,top=24mm,bottom=24mm,headheight=15pt,headsep=15pt,footskip=28pt}
+\definecolor{ink}{HTML}{162D43}
+\definecolor{sea}{HTML}{00675F}
+\definecolor{grayblue}{HTML}{43576D}
+\usepackage[colorlinks=true,urlcolor=sea,pdftitle={Can a persistent photon tag leave a unique record?}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{sea} PHOTON CONTINUITY \enspace / \enspace THEORY NOTE}
+\fancyhead[R]{\sffamily\small\color{grayblue} M42 baseline \quad 31 December 2026}
+\fancyfoot[L]{\sffamily\footnotesize\color{grayblue} Working draft \enspace / \enspace Unverified hypothesis \enspace / \enspace No experimental claim}
+\fancyfoot[R]{\sffamily\bfseries\color{sea} \thepage\enspace / \enspace 2}
+\renewcommand{\headrulewidth}{0.5pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\newcommand{\topic}[1]{\par\addvspace{10pt}{\color{sea}\sffamily\bfseries\large #1}\par\nobreak}
+\newcommand{\tagline}[1]{{\sffamily\bfseries\small\color{sea}#1}\enspace}
+\newcommand{\headline}[1]{{\color{ink}\sffamily\bfseries\fontsize{21}{24}\selectfont #1\par}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\hc}{\mathrm{h.c.}}
+\begin{document}\color{ink}\raggedbottom\linespread{1.08}\selectfont
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\headline{Can a persistent photon tag leave a unique record?}
+\tagline{RESULT} A tag can change both interaction strengths while a single ordinary material memory reproduces every allowed joint outcome. The proof requires separated optical channels. Whether persistence itself forces a measurable difference remains open.
+
+\topic{1 \quad What exactly survives?}
+The original conjecture permits energy transfer to a background photon. We study a stronger branch. One photon changes from a high mode $a$ to a lower forward mode $s$ and excites a target. A distinct seed $b$ later gains that energy and exits in mode $o$. A strictly forward carrier moving at $c$ cannot itself return to a device of diameter $L$ after a delay exceeding $L/c$.
+
+\tagline{PROVED} Suppose a pure internal tag survives exactly, including on failure branches. For a common external input $\ket{\psi}$ and one isometry $U$, write
+\[
+ U\ket{u}\ket{\psi}=\ket{u}\ket{A_u},\qquad
+ U\ket{v}\ket{\psi}=\ket{v}\ket{A_v}.
+\]
+Preservation of inner products gives $\langle u|v\rangle(1-\langle A_u|A_v\rangle)=0$. Overlapping tags thus leave identical external states. A different record requires orthogonal tags under these assumptions. This argument does not cover mutable tags or a pre-existing external copy [1].
+
+\topic{2 \quad Two interactions with recoil}
+Use the symmetric Fock space over optical modes and an internal space. An index labels a mode component, never a particle slot. Set $c=\hbar=1$. A target of rest energy $R$ starts at $P=(R,\mathbf0)$. For an internal gap $\Delta$, choose collinear positive photon energies with
+\[
+ k_a-k_s=k_o-k_b=q=Q(1,\mathbf n),\quad |\mathbf n|=1,\qquad
+ Q=\Delta+\frac{\Delta^2}{2R}.
+\]
+Then $(P+q)^2=(R+\Delta)^2$ and readout restores $P$. The incident energy must exceed $Q$ to leave a positive remnant. Take equal helicities in each conversion and $\Delta m=0$. Let $T=\ket{E,P+q}\langle G,P|$. The resonant interaction generators are
+\[
+ H_W=\sum_i g_i s_i^\dagger a_i T+\hc,\qquad
+ H_R=\sum_j h_j o_j^\dagger b_j T^\dagger+\hc .
+\]
+Every term conserves the total occupation of each tag and balances energy and momentum on this subspace. The real rates are fixed before any intervention. No data determine them here.
+
+\tagline{CONDITIONAL} A neutral local target polarizability coupled to $E_i^\mu E_{i\mu}$, with $E_i^\mu=F_i^{\mu\nu}u_\nu$ in a medium of four-velocity $u$, illustrates a gauge-invariant field coupling. Independent field species would be an extra postulate. The target carries memory between timelike events. A mode truncation establishes neither microscopic causality nor a relativistic theory of unique tags. Ordinary Raman storage [2] supplies context only.
+
+\topic{Seed availability is a separate assumption}
+With $o$ initially empty and no other read channel, $N_b+N_o$ is conserved. The nonempty output projector is bounded by the nonzero total-number projector, hence
+\[
+ \Pr(N_o^{\rm out}\geq 1)\leq 1-\Pr(N_b^{\rm in}=0).
+\]
+Count all eligible seed modes. Ordinary conversion obeys the same bound. The original conjecture merely permits this mechanism.
+\newpage
+\headline{What one fixed ordinary memory reproduces}
+\topic{3 \quad Operational scope and proof}
+Keep one photon in each group $\{a,s\}$ and $\{b,o\}$. The state $d_i^\dagger f_j^\dagger\ket{0}$ factors by group into a visible mode pair $\ket{d,f}$ and tag pair $\ket{i,j}$. Prepare $\rho_x\otimes\tau$ with fixed tag state $\tau$. Allow arbitrary visible inputs, references, intermediate instruments, feedback and joint visible measurements that preserve this factorization and act trivially on tags. Include failures. Interference that exchanges the two carriers is outside this set [3].
+
+\tagline{COUNTEREXAMPLE} Remove photon tags. Put two static degenerate registers at the target with probabilities $p_{ij}=\langle i,j|\tau|i,j\rangle$. Let them control ordinary conversion strengths $g_i$ and $h_j$ respectively. No register follows the departing photon.
+
+\tagline{PROVED} Each tag block $\ket{i,j}\langle i',j'|$ retains its indices throughout both interactions and any visible instrument. Tracing the tags removes all off-diagonal blocks. For intermediate outcome $m$, final outcome $y$ and setting $x$ this gives
+\[
+ \boxed{\displaystyle
+ P_I(m,y|x)=\sum_{ij}p_{ij}\operatorname{Tr}\!\left[
+ F_{y|m,x}\,(\mathcal U_R^j\circ\mathcal M_{m|x}\circ\mathcal U_W^i)(\rho_x)
+ \right]=P_O(m,y|x).}
+\]
+Here $\mathcal U$ denotes the corresponding unitary channel, $\mathcal M$ an instrument branch and $F$ a final effect. Readout may depend on $m$. One fixed simulator works for all settings, including entangled references. Zero operational distance is attained whenever the ordinary family admits this register model. No real apparatus has been independently calibrated here.
+
+\topic{4 \quad A nonzero signal with an ordinary explanation}
+Starting in $\ket{a,b,G}$, the two resonant rotations give readout probability $\sum_{ij} p_{ij}\sin^2(g_it_W)\sin^2(h_jt_R)$. Choose equally likely pairs of pulse areas $(\pi/2,\pi/2)$ and $(\pi/6,\pi/6)$. Readout is $17/32$. Multiplying the separate means gives $25/64$, a shortfall of $9/64$. One ordinary bit selecting the strong or weak pair accounts for the entire excess. These are illustrative angles.
+
+\tagline{LIMIT} If the outputs are mode matched and mixed, a balanced splitter gives coincidence probability $(1-|\langle u|v\rangle|^2)/2$ for two pure tags [4]. The target-only proof no longer applies. Ordinary unresolved orthogonal wave packets can also yield $1/2$.
+
+\tagline{OPEN} What independently derived local dynamics forces a nonzero separation from all physically admissible ordinary memories and modes? Neither a universal equivalence theorem nor a positive lower bound follows here.
+
+\par\smallskip\hrule\smallskip
+{\footnotesize\sffamily
+[1] \href{https://arxiv.org/abs/quant-ph/9703032}{Nielsen \& Chuang (1997), programmable gates.}\quad
+[2] \href{https://arxiv.org/abs/quant-ph/0702041}{Nunn et al. (2007), Raman memory.}\\
+{}[3] \href{https://arxiv.org/abs/0904.4483}{Chiribella et al. (2009), quantum networks.}\quad
+[4] \href{https://arxiv.org/abs/1410.7687}{Tichy (2015), boson interference.}}
+\end{document}

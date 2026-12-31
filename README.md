@@ -7,7 +7,11 @@ An open research workspace for a conjecture that putatively persistent incident 
 
 本项目公开整理“光子连续存在假说”的假设、数学模型、模拟代码和可证伪实验提案。**目前没有支持该假说的实验验证；现有光电吸收和散射理论已得到广泛实验证实。**
 
-## Current status / 当前状态（2026-12-30）
+## Current status / 当前状态（2026-12-31）
+
+**当前工作 · 2026-12-31 至 2027-01-13（北京时间）**　冻结 M42 / v16.57，暂停常规批次。下文 v16.58 为历史候选任务，未启动。仅按[两周计划](paper/core_hypothesis/PLAN.md)复核[核心假说推导](paper/core_hypothesis/theory_report_zh.md)和[两页英文稿](paper/core_hypothesis/technical_summary_en.pdf)。初稿只证明分离通道、固定标签模型的操作等价。一般问题未决。到期不自动恢复批次。
+
+[Two-page theory draft](paper/core_hypothesis/technical_summary_en.pdf) · [Earlier M42 polarization brief](docs/photon_identity_m42_technical_brief_2026-12-31_en.pdf)
 
 - **研究现状综述与下一步路线**：[docs/research_synthesis_2026-12-30_zh.md](docs/research_synthesis_2026-12-30_zh.md) — 外部读者建议从这里开始：哪些强版本已被排除、什么仍未决、下一步判据是什么。
 - **Research synthesis and roadmap (English)**: [docs/research_synthesis_2026-12-30_en.md](docs/research_synthesis_2026-12-30_en.md) — start here: which strong versions are excluded, what remains open, and what the next criteria are.

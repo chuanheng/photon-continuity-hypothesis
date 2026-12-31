@@ -3,7 +3,7 @@
   "project": "Photon Continuity Hypothesis",
   "repository": "chuanheng/photon-continuity-hypothesis",
   "default_branch": "main",
-  "reviewed_on": "2026-12-29",
+  "reviewed_on": "2026-12-31",
   "checkpoint_kind": "complete",
   "research_base_commit_sha": "069cf79fa1db895a96e13113d9b763dc815d8e65",
   "latest_completed_version": "v16.57",
@@ -12,7 +12,7 @@
     "first_version": "v16.58",
     "last_version": "v16.67",
     "first_unfinished_version": "v16.58",
-    "status": "pending",
+    "status": "paused",
     "roadmap": "docs/research_roadmap.md"
   },
   "completed_batches": [
@@ -2272,9 +2272,10 @@
   "previous_research_base_commit_sha": "8ab65a9f41d0d313ee8453609e050827fe784f43",
   "workflow": {
     "rounds_per_checkpoint": 10,
-    "target_rounds_per_run": 20,
-    "continue_while_resources_allow": true,
-    "executed_jupyter_required": true
+    "target_rounds_per_run": 0,
+    "continue_while_resources_allow": false,
+    "executed_jupyter_required": true,
+    "mode": "core_theory_review_only"
   },
   "remote_verification": {
     "source_main_sha": "069cf79fa1db895a96e13113d9b763dc815d8e65",
@@ -2294,5 +2295,21 @@
       "f8dd632",
       "31dd2bbb4f8f99880b8f692cfa2a45dee2fb1a06"
     ]
+  },
+  "core_theory_review": {
+    "start_date": "2026-12-31",
+    "end_date_inclusive": "2027-01-13",
+    "timezone": "Asia/Shanghai",
+    "base_main_sha": "cb4a6a37e297d7701e94c5835860eea321941341",
+    "baseline": "M42 / v16.57",
+    "status": "initial_draft_under_review",
+    "independent_identity_specific_lower_bound": "open",
+    "result_scope": "Exact static-register simulation for fixed orthogonal tags on separated mode groups with tag-blind interventions. No universal equivalence claim.",
+    "automatic_extension": false,
+    "automatic_batch_resumption": false,
+    "plan": "paper/core_hypothesis/PLAN.md",
+    "report": "paper/core_hypothesis/theory_report_zh.md",
+    "summary": "paper/core_hypothesis/technical_summary_en.pdf",
+    "check": "paper/core_hypothesis/verification/check.py"
   }
 }

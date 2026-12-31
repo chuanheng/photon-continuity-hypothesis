@@ -22,6 +22,21 @@ def read(r):
     return pulse(1, 2, r) @ pulse(5, 6, r)
 
 
+def check_exchange():
+    # Each column specifies the input port of label 1 and of label 2.
+    # Transform each label separately, keeping the two opposite-port rows.
+    splitter = np.array([[1, 1], [1, -1]]) / np.sqrt(2)
+    opposite = [1, 2]
+    amplitude = np.kron(splitter, splitter)[np.ix_(opposite, opposite)]
+    effect = amplitude.T @ amplitude
+    np.testing.assert_allclose(effect, (np.eye(2) - np.fliplr(np.eye(2))) / 2,
+                               rtol=0, atol=1e-14)
+    for z, expected in [(0.5, 0), (0, 0.5), (-0.5, 1), (0.5j, 0.5)]:
+        rho = np.array([[0.5, z], [np.conj(z), 0.5]])
+        np.testing.assert_allclose(np.trace(effect @ rho), expected,
+                                   rtol=0, atol=1e-14)
+
+
 def check():
     angles = [pi/2, pi/6]
     rates = [abs((read(t) @ write(t))[6, 0])**2 for t in angles]
@@ -58,3 +73,4 @@ def check():
 
 if __name__ == "__main__":
     check()
+    check_exchange()
